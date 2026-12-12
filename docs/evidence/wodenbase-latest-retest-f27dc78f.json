@@ -1,0 +1,4422 @@
+{
+  "date": "2026-12-10",
+  "scope": "100-source latest-value warm-cache reads on cloned million-level owned data; no writes/history/crash-recovery benchmark",
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "cpu_count": 10,
+    "parameters": {
+      "wodenbase_binary": "/tmp/mydb/dbclaw-retest-f27dc78f/wodenbase",
+      "postgres_bin": "/opt/homebrew/opt/postgresql@18/bin",
+      "work_dir": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest",
+      "datasource_rows": 1000000,
+      "host_rows": 250000,
+      "sources": 100,
+      "hosts": 25,
+      "batch": 500,
+      "query_seconds": 3.0,
+      "write_rows": 4000,
+      "hot_rows": 10000,
+      "query_timeout": 10.0,
+      "skip_queries": "",
+      "wodenbase_port": 18778,
+      "postgres_port": 18779,
+      "engines": "wodenbase,postgresql"
+    },
+    "cache_policy": "Warm reads after load/ANALYZE; process restarts preserve OS filesystem cache",
+    "scope": "SQLAlchemy Core + async driver; no HTTP, no TimescaleDB, no hard process memory/CPU caps",
+    "data_provenance": {
+      "cloned_from": "/tmp/mydb/dbclaw-retest-8cdc2355/dbclaw-metric-benchmark-latest",
+      "rows": {
+        "datasource_metric": 1026001,
+        "host_metric": 254000
+      },
+      "method": "APFS cp -cR of stopped owned clusters"
+    }
+  },
+  "runs": {
+    "latest_remaining": {
+      "identity": {
+        "wodenbase": {
+          "path": "/tmp/mydb/dbclaw-retest-f27dc78f/wodenbase",
+          "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+          "sha256": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee",
+          "version": "8.0.46-wodenbase-1.0.8-20261210"
+        },
+        "postgresql": {
+          "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+          "sha256": "9db6e7143ea47d44f207b0e979b6da3043002d845f1cf0fb007bff8361791d30"
+        },
+        "wodenbase_source_commit": "843e8e69ca2ac0ec268119e81df9ba5360290b42",
+        "identity_scope": "Observed clean source tree and immutable supplied binary; no rebuild; source revision does not attest build inputs"
+      },
+      "binary_sha256": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee",
+      "queries": [
+        {
+          "label": "canonical_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 30,
+          "elapsed_seconds": 0.136,
+          "operations_per_second": 219.943,
+          "p50_ms": 4.355,
+          "p95_ms": 5.923,
+          "max_ms": 6.14,
+          "counter_delta": {
+            "select_compiled_plan_hits": 30,
+            "select_operator_compiles": 30,
+            "Handler_read_rnd_next": 3000,
+            "Innodb_rows_read": 6000
+          },
+          "repeats": 30,
+          "timings_ms": [
+            3.7428,
+            4.7335,
+            3.823,
+            4.0161,
+            3.9406,
+            6.1395,
+            4.2629,
+            3.4698,
+            5.9225,
+            5.8659,
+            3.619,
+            4.8836,
+            5.4322,
+            4.494,
+            4.0284,
+            3.623,
+            3.982,
+            4.4907,
+            3.732,
+            5.3523,
+            5.7013,
+            3.6049,
+            5.854,
+            4.5874,
+            4.793,
+            4.649,
+            4.3552,
+            3.969,
+            3.5825,
+            5.7489
+          ]
+        },
+        {
+          "label": "aliased_100",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM datasource d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true WHERE d.is_deleted=false",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.078,
+          "operations_per_second": 191.778,
+          "p50_ms": 5.094,
+          "p95_ms": 6.785,
+          "max_ms": 6.785,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 1500,
+            "Innodb_rows_read": 3000
+          },
+          "repeats": 15,
+          "timings_ms": [
+            6.0809,
+            4.8734,
+            5.262,
+            4.396,
+            3.7053,
+            4.159,
+            6.7849,
+            5.9571,
+            6.4117,
+            6.5611,
+            5.2463,
+            5.0936,
+            4.7328,
+            4.364,
+            4.5876
+          ]
+        },
+        {
+          "label": "id_outer_json_1",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=1) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.026,
+          "operations_per_second": 580.045,
+          "p50_ms": 1.612,
+          "p95_ms": 2.595,
+          "max_ms": 2.595,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 30
+          },
+          "repeats": 15,
+          "timings_ms": [
+            1.418,
+            1.1855,
+            1.8193,
+            1.6115,
+            2.5949,
+            1.5842,
+            1.1705,
+            1.8559,
+            1.2395,
+            1.3717,
+            2.0249,
+            2.1904,
+            2.1677,
+            2.0225,
+            1.6035
+          ]
+        },
+        {
+          "label": "id_outer_json_5",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=5) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.026,
+          "operations_per_second": 585.918,
+          "p50_ms": 1.693,
+          "p95_ms": 2.44,
+          "max_ms": 2.44,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 150
+          },
+          "repeats": 15,
+          "timings_ms": [
+            1.4544,
+            1.5713,
+            1.4364,
+            1.4692,
+            1.5389,
+            2.4395,
+            1.8609,
+            1.7264,
+            1.9054,
+            1.8838,
+            1.5472,
+            1.4156,
+            1.797,
+            1.6931,
+            1.8617
+          ]
+        },
+        {
+          "label": "id_outer_json_20",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.036,
+          "operations_per_second": 412.302,
+          "p50_ms": 2.426,
+          "p95_ms": 3.585,
+          "max_ms": 3.585,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1800
+          },
+          "repeats": 15,
+          "timings_ms": [
+            2.1772,
+            2.8604,
+            2.6442,
+            3.3023,
+            2.9089,
+            2.1282,
+            2.426,
+            2.7427,
+            1.9293,
+            1.523,
+            1.4865,
+            1.4963,
+            3.1563,
+            3.5846,
+            2.0153
+          ]
+        },
+        {
+          "label": "id_outer_json_50",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=50) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.059,
+          "operations_per_second": 253.447,
+          "p50_ms": 4.034,
+          "p95_ms": 5.165,
+          "max_ms": 5.165,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 2250
+          },
+          "repeats": 15,
+          "timings_ms": [
+            3.0634,
+            3.2015,
+            2.9444,
+            4.0335,
+            4.9584,
+            5.1654,
+            3.6155,
+            3.4583,
+            4.9695,
+            5.085,
+            2.6386,
+            4.1983,
+            4.115,
+            3.4573,
+            4.28
+          ]
+        },
+        {
+          "label": "id_outer_json_100",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=100) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.082,
+          "operations_per_second": 183.159,
+          "p50_ms": 5.44,
+          "p95_ms": 7.311,
+          "max_ms": 7.311,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 3000
+          },
+          "repeats": 15,
+          "timings_ms": [
+            5.2229,
+            7.3111,
+            5.4398,
+            3.9295,
+            5.9825,
+            7.2472,
+            4.3056,
+            4.5605,
+            5.4094,
+            5.8223,
+            5.7169,
+            4.1908,
+            5.9544,
+            5.7599,
+            5.0433
+          ]
+        },
+        {
+          "label": "id_outer_id_100",
+          "sql": "SELECT d.id,x.mid FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=100) d JOIN LATERAL (SELECT m.id AS mid FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.077,
+          "operations_per_second": 194.814,
+          "p50_ms": 4.965,
+          "p95_ms": 7.555,
+          "max_ms": 7.555,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1500
+          },
+          "repeats": 15,
+          "timings_ms": [
+            4.6765,
+            3.9375,
+            6.0003,
+            3.3137,
+            7.5548,
+            7.1245,
+            4.9008,
+            4.965,
+            3.4309,
+            5.6337,
+            4.3623,
+            6.2309,
+            5.9208,
+            3.9233,
+            5.0217
+          ]
+        },
+        {
+          "label": "id_outer_json_outside_100",
+          "sql": "SELECT d.id,JSON_EXTRACT(x.data,'$.cpu_usage'),JSON_EXTRACT(x.data,'$.qps'),JSON_EXTRACT(x.data,'$.connections_active') FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=100) d JOIN LATERAL (SELECT m.data AS data FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.075,
+          "operations_per_second": 198.863,
+          "p50_ms": 5.112,
+          "p95_ms": 6.84,
+          "max_ms": 6.84,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 3000
+          },
+          "repeats": 15,
+          "timings_ms": [
+            4.8239,
+            3.9928,
+            4.447,
+            5.7722,
+            6.375,
+            3.9394,
+            5.1117,
+            5.466,
+            3.3822,
+            4.471,
+            6.8396,
+            5.2253,
+            4.9145,
+            5.185,
+            5.4833
+          ]
+        },
+        {
+          "label": "id_outer_fixed_inner_100",
+          "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=100) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.07,
+          "operations_per_second": 212.825,
+          "p50_ms": 4.534,
+          "p95_ms": 6.611,
+          "max_ms": 6.611,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 15,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 3000
+          },
+          "repeats": 15,
+          "timings_ms": [
+            4.3288,
+            4.782,
+            6.6113,
+            5.3984,
+            4.5053,
+            4.408,
+            5.5768,
+            3.1164,
+            5.8808,
+            5.4648,
+            3.5777,
+            4.927,
+            3.468,
+            4.5338,
+            3.9014
+          ]
+        },
+        {
+          "label": "scalar_lateral_100",
+          "sql": "SELECT d.id,x.mid FROM datasource d JOIN LATERAL (SELECT d.id AS mid) x ON true WHERE d.is_deleted=false",
+          "correct": true,
+          "samples": 15,
+          "elapsed_seconds": 0.036,
+          "operations_per_second": 417.473,
+          "p50_ms": 2.213,
+          "p95_ms": 4.325,
+          "max_ms": 4.325,
+          "counter_delta": {
+            "select_compiled_plan_hits": 15,
+            "select_operator_compiles": 0,
+            "Handler_read_rnd_next": 1500,
+            "Innodb_rows_read": 1500
+          },
+          "repeats": 15,
+          "timings_ms": [
+            2.1337,
+            2.3682,
+            1.8664,
+            1.8359,
+            1.5815,
+            2.056,
+            2.0842,
+            2.2718,
+            2.4062,
+            2.0304,
+            2.2125,
+            2.7441,
+            4.3247,
+            3.2296,
+            2.7853
+          ]
+        },
+        {
+          "label": "literal_point",
+          "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+          "correct": true,
+          "samples": 30,
+          "elapsed_seconds": 0.01,
+          "operations_per_second": 2960.076,
+          "p50_ms": 0.331,
+          "p95_ms": 0.446,
+          "max_ms": 0.557,
+          "counter_delta": {
+            "select_compiled_plan_hits": 30,
+            "select_operator_compiles": 0,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          "repeats": 30,
+          "timings_ms": [
+            0.5566,
+            0.3909,
+            0.4464,
+            0.3905,
+            0.3182,
+            0.3309,
+            0.34,
+            0.3211,
+            0.3866,
+            0.281,
+            0.3834,
+            0.4365,
+            0.3994,
+            0.3766,
+            0.3174,
+            0.3309,
+            0.2972,
+            0.267,
+            0.2832,
+            0.3573,
+            0.3197,
+            0.2748,
+            0.3207,
+            0.3887,
+            0.4357,
+            0.34,
+            0.2434,
+            0.2167,
+            0.2018,
+            0.1825
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "label": "raw_c1_r1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1830,
+          "elapsed_seconds": 3.0,
+          "operations_per_second": 609.947,
+          "p50_ms": 1.362,
+          "p95_ms": 1.833,
+          "max_ms": 7.383,
+          "worker_counts": [
+            1830
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1830,
+            "select_operator_compiles": 1830,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 366000
+          }
+        },
+        {
+          "label": "raw_c8_r1",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 5498,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1830.364,
+          "p50_ms": 3.91,
+          "p95_ms": 6.169,
+          "max_ms": 32.044,
+          "worker_counts": [
+            684,
+            684,
+            690,
+            690,
+            686,
+            683,
+            692,
+            689
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5498,
+            "select_operator_compiles": 5498,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1099600
+          }
+        },
+        {
+          "label": "core_c1_r1",
+          "concurrency": 1,
+          "sqlalchemy": true,
+          "profiled": false,
+          "correct": true,
+          "samples": 1681,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 560.114,
+          "p50_ms": 1.611,
+          "p95_ms": 2.334,
+          "max_ms": 6.706,
+          "worker_counts": [
+            1681
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1681,
+            "select_operator_compiles": 1681,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 336200
+          }
+        },
+        {
+          "label": "core_c8_r1",
+          "concurrency": 8,
+          "sqlalchemy": true,
+          "profiled": false,
+          "correct": true,
+          "samples": 5128,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1706.837,
+          "p50_ms": 4.455,
+          "p95_ms": 6.129,
+          "max_ms": 13.919,
+          "worker_counts": [
+            644,
+            642,
+            640,
+            642,
+            640,
+            640,
+            640,
+            640
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5128,
+            "select_operator_compiles": 5128,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1025600
+          }
+        },
+        {
+          "label": "core_c1_r2",
+          "concurrency": 1,
+          "sqlalchemy": true,
+          "profiled": false,
+          "correct": true,
+          "samples": 1687,
+          "elapsed_seconds": 3.002,
+          "operations_per_second": 562.017,
+          "p50_ms": 1.626,
+          "p95_ms": 2.23,
+          "max_ms": 10.892,
+          "worker_counts": [
+            1687
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1687,
+            "select_operator_compiles": 1687,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 337400
+          }
+        },
+        {
+          "label": "core_c8_r2",
+          "concurrency": 8,
+          "sqlalchemy": true,
+          "profiled": false,
+          "correct": true,
+          "samples": 4956,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1649.574,
+          "p50_ms": 4.611,
+          "p95_ms": 6.662,
+          "max_ms": 13.682,
+          "worker_counts": [
+            622,
+            620,
+            617,
+            623,
+            620,
+            619,
+            618,
+            617
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 4956,
+            "select_operator_compiles": 4956,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 991200
+          }
+        },
+        {
+          "label": "core_c1_r3",
+          "concurrency": 1,
+          "sqlalchemy": true,
+          "profiled": false,
+          "correct": true,
+          "samples": 1682,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 560.567,
+          "p50_ms": 1.614,
+          "p95_ms": 2.377,
+          "max_ms": 6.996,
+          "worker_counts": [
+            1682
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1682,
+            "select_operator_compiles": 1682,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 336400
+          }
+        },
+        {
+          "label": "core_c8_r3",
+          "concurrency": 8,
+          "sqlalchemy": true,
+          "profiled": false,
+          "correct": true,
+          "samples": 4924,
+          "elapsed_seconds": 3.005,
+          "operations_per_second": 1638.764,
+          "p50_ms": 4.66,
+          "p95_ms": 6.431,
+          "max_ms": 11.719,
+          "worker_counts": [
+            615,
+            616,
+            614,
+            614,
+            618,
+            613,
+            617,
+            617
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 4924,
+            "select_operator_compiles": 4924,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 984800
+          }
+        },
+        {
+          "label": "profile_raw_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": true,
+          "correct": true,
+          "samples": 2523,
+          "elapsed_seconds": 5.006,
+          "operations_per_second": 504.037,
+          "p50_ms": 1.583,
+          "p95_ms": 2.337,
+          "max_ms": 211.901,
+          "worker_counts": [
+            2523
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 2523,
+            "select_operator_compiles": 2523,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 504600
+          }
+        },
+        {
+          "label": "profile_raw_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": true,
+          "correct": true,
+          "samples": 6246,
+          "elapsed_seconds": 5.008,
+          "operations_per_second": 1247.302,
+          "p50_ms": 5.35,
+          "p95_ms": 8.877,
+          "max_ms": 203.959,
+          "worker_counts": [
+            770,
+            781,
+            783,
+            788,
+            778,
+            782,
+            783,
+            781
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 6246,
+            "select_operator_compiles": 6246,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1249200
+          }
+        }
+      ],
+      "profiles": [
+        {
+          "label": "profile_raw_c1",
+          "returncode": 0,
+          "output": "Sampling process 10021 for 3 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 10021 written to file /private/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_remaining/profile_raw_c1.sample.txt\n",
+          "stacks": {
+            "query_stack_samples": 1239,
+            "os_lock_wait_samples": 0,
+            "exclusive_buckets": {
+              "query_other": 523,
+              "compiled_execution": 548,
+              "planning_other": 58,
+              "planning_zone_estimation": 110
+            },
+            "inclusive_hotframes": [
+              [
+                "wodenbase::util::blocking_pool::worker_loop::hecb77db531fb411f",
+                1239
+              ],
+              [
+                "Thread_187133302: wodenbase-blk-1",
+                1239
+              ],
+              [
+                "std::sys::backtrace::__rust_begin_short_backtrace::hf4e5e8fe46f7e421",
+                1239
+              ],
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h7e60569e0c984c64",
+                1239
+              ],
+              [
+                "thread_start",
+                1239
+              ],
+              [
+                "_RNvNvMs0_NtNtNtCsg55jX0GwzBC_3std3sys6thread4unixNtB7_6Thread3new12thread_start",
+                1239
+              ],
+              [
+                "wodenbase::mysql::session::Session$LT$E$GT$::execute_engine_blocking_parsed::_$u7b$$u7b$closure$u7d$$u7d$::_$u7b$$u7b$closure$u7d$$u7d$::ha926f6c1419e180b",
+                1239
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail::he1160b927ec8cec0",
+                1239
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..StorageQueryEngine$u20$as$u20$wodenbase..engine..api..QueryEngine$GT$::execute_parsed::hb27c12b558fee072",
+                1239
+              ],
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h0db0b604fc6de8eb",
+                1239
+              ],
+              [
+                "_pthread_start",
+                1239
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_with_log_metadata_parsed::hfa19ba7a02168212",
+                1239
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail_with_binding::_$u7b$$u7b$closure$u7d$$u7d$::hab7e32010f4050d1",
+                1236
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_statement_with_lock_wait_mode::hea6a3f179857b924",
+                1236
+              ],
+              [
+                "wodenbase::engine::expr::with_session_expr_info_raw::h654eaa72ecbcec49",
+                1229
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_with_qualification::h6030867ccec1edf5",
+                1228
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement::h00f4758d773c6ff4",
+                1228
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h3f42d5536a1de750",
+                1227
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::h2f1f54e90b412cf8",
+                1227
+              ],
+              [
+                "wodenbase::engine::executor::mem_budget::with_query_budget::hb5e216dfb5cdca26",
+                1227
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::_$u7b$$u7b$closure$u7d$$u7d$::hcf59dab3ae50afdb",
+                1220
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::mdl::execute_mdl_protected_statement::h9b77ad2030703b83",
+                1214
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_qualified_statement::h05084267c3bc13eb",
+                1210
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::run_select_response::h1b72bf4f162dc144",
+                1203
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select::hd85558248467b5b0",
+                1201
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h0f7bc4f3852c953b",
+                1201
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h6879aa55b796585e",
+                1201
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_inner::ha416418cc627b4e8",
+                1200
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins::hd4ea511d7b7a5586",
+                1170
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h35d2060f278cafc6",
+                1170
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins_inner::hc000b927af218859",
+                1170
+              ],
+              [
+                "wodenbase::engine::executor::select::nested_loop_lateral_join::hf8b4ba91b3b3f9a1",
+                899
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::execute_compiled_select::h1a7127b54f388c3a",
+                548
+              ],
+              [
+                "wodenbase::engine::expr::with_rand_occurrence_namespace::h39559e8883c5e4ee",
+                547
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::execute_compact_range_recipe::h88b8542c5a5b47a9",
+                521
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::try_build_cached_subquery_plan_inner::h25296282d830522a",
+                260
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::scan::AnyRangeCursor::open::h6427ffbd58a73bae",
+                205
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_snapshot_reverse_cursor::hf2ce5fb124d63fb6",
+                203
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_entries_reverse_cursor::hd48e6a1d02e4cd23",
+                192
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                192
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::new::h7737066592ddc560",
+                170
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_reverse_range_start::h6884ae25b2268cb1",
+                169
+              ],
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                168
+              ],
+              [
+                "wodenbase::planner::with_planning_params::he3a50ddce2b4215c",
+                168
+              ],
+              [
+                "wodenbase::planner::plan_prepared_physical_select::build::h8016c84b42895eaa",
+                168
+              ],
+              [
+                "wodenbase::planner::build_physical_plan::hdbabf560b43b20e2",
+                168
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_in_bounds_span::h94756d667af7a2f9",
+                157
+              ],
+              [
+                "wodenbase::planner::choose_scan_for_source::h03ab69a720ea4592",
+                152
+              ],
+              [
+                "wodenbase::planner::choose_scan::h16edf17d38e649af",
+                152
+              ],
+              [
+                "wodenbase::engine::executor::select::materialize_join_source_with_derived::h4aad6296fb2076d3",
+                141
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize::hbb1384636e0f0372",
+                121
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize_preserving_precision::hbbfbcd54b0f30dfd",
+                121
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_row::h9d89e95818f8c364",
+                116
+              ],
+              [
+                "wodenbase::storage::core::Database::zone_map_cost_estimate_inner::h22c89df6cb909208",
+                110
+              ],
+              [
+                "wodenbase::storage::core::ZoneMap::visit_matches::h7062d62de663294a",
+                109
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::Reader::probe_batch::hb8b00c60675226de",
+                103
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::next_leaf_chunk_row_ids::h19fe20ace02d1797",
+                96
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::physical_read::h53c966e67be78ac3",
+                95
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_chunk::hb6c9a074e0ec875a",
+                91
+              ],
+              [
+                "std::sync::mpsc::Receiver$LT$T$GT$::recv::h232068869f2a08c0",
+                89
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::h4592921fd9f90f4f",
+                89
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                88
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::Reader::probe_leaf_mask::hdc53f699de16222c",
+                88
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::_$u7b$$u7b$closure$u7d$$u7d$::h088b153b0ff1d7b7",
+                88
+              ],
+              [
+                "_RNvMs_NtNtCsg55jX0GwzBC_3std6thread6threadNtB4_6Thread4park",
+                88
+              ],
+              [
+                "_dispatch_semaphore_wait_slow",
+                88
+              ],
+              [
+                "_dispatch_sema4_wait",
+                88
+              ],
+              [
+                "semaphore_wait_trap",
+                88
+              ],
+              [
+                "wodenbase::storage::core::PinnedFrame$LT$P$GT$::with_index_raw_bytes::h338be18711bc054e",
+                84
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::eval_plan_expr_legacy::hd736d375c4741561",
+                84
+              ],
+              [
+                "wodenbase::storage::core::Database::read_row_columns_many_with_handle_and_plan::ha18d4211f90da6c0",
+                83
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::directory::Root::visit_subtree::h161fdcc12fee5d42",
+                81
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::with_lob::had4f04616a3110c2",
+                80
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::read_mvcc_columns_many_cached_with_plan::h97ef8af08f25b414",
+                79
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::PageFile::visit::h8554f72142be2e95",
+                78
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::with_cached_heap_view_ref::h41677bac2984b9fb",
+                77
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::PageFile::visit::_$u7b$$u7b$closure$u7d$$u7d$::he59bf4a6827500c9",
+                75
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::compact_range_result::h7ef4a577e16f3600",
+                73
+              ],
+              [
+                "core::iter::adapters::try_process::h4b1356d900ee64c8",
+                73
+              ],
+              [
+                "wodenbase::storage::core::decode_heap_payload_columns_with_plan::h8e4f8ef673587ed8",
+                71
+              ],
+              [
+                "alloc::vec::in_place_collect::from_iter_in_place::h295790fa17c2298b",
+                71
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_key_upper_bound::h982e194bec789daa",
+                70
+              ],
+              [
+                "wodenbase::storage::core::decode_row_schema_columns_into_with_plan_ext_for_layout::hb62a8a369c2926bc",
+                69
+              ],
+              [
+                "_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::try_fold::h94745c2ac910f94f",
+                69
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::TableProjectionProgram::project_row_owned::h5455c2458d0e86c0",
+                69
+              ]
+            ],
+            "self_hotframes": [
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                153
+              ],
+              [
+                "semaphore_wait_trap",
+                88
+              ],
+              [
+                "_RNvNtNtCsl8K0bEFm1U0_4core3str8converts9from_utf8",
+                53
+              ],
+              [
+                "wodenbase::engine::executor::select::row_schema::resolve_linear::h0e87489bc4ead724",
+                45
+              ],
+              [
+                "_platform_memmove",
+                44
+              ],
+              [
+                "_platform_memcmp",
+                29
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                27
+              ],
+              [
+                "mi_malloc_aligned",
+                23
+              ],
+              [
+                "_$LT$wodenbase..types..Value$u20$as$u20$core..clone..Clone$GT$::clone::h66b6e4690e7e789b",
+                23
+              ],
+              [
+                "mi_free",
+                19
+              ],
+              [
+                "core::ptr::drop_in_place$LT$wodenbase..types..Value$GT$::hc04c8c86af364756",
+                16
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::validate::check::h02f155cf94bf8a70",
+                15
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::node_len::h3cc19708abb96037",
+                15
+              ],
+              [
+                "_tlv_get_addr",
+                12
+              ],
+              [
+                "wodenbase::engine::executor::mem_budget::charge_controlled_once::ha5380865ff9f08f3",
+                12
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                11
+              ],
+              [
+                "OUTLINED_FUNCTION_41",
+                11
+              ],
+              [
+                "_$LT$wodenbase..engine..json..jsonb..ObjectIter$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::next::h6cd1616b36e321ee",
+                10
+              ],
+              [
+                "_RNvXs4_NtCs1OjIl8oxbrv_5alloc6stringNtB5_6StringNtNtCsl8K0bEFm1U0_4core5clone5Clone5clone",
+                8
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::PageFile::visit::_$u7b$$u7b$closure$u7d$$u7d$::he59bf4a6827500c9",
+                8
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::View::key_at::h604faab43808974e",
+                8
+              ],
+              [
+                "madvise",
+                8
+              ],
+              [
+                "core::ops::function::FnOnce::call_once::hbb119361d305ed36",
+                7
+              ],
+              [
+                "wodenbase::storage::core::resolve_index_key::h50706e0d5d4a868d",
+                7
+              ],
+              [
+                "OUTLINED_FUNCTION_32",
+                7
+              ],
+              [
+                "<deduplicated_symbol>",
+                7
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::decode_bounds::ha8cd590f115eaebf",
+                7
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::ha20bbd9b4adcab1e",
+                7
+              ],
+              [
+                "wodenbase::engine::executor::vec::batch::ColumnVector::value_at::hf4e3a51d9d89c3fe",
+                7
+              ],
+              [
+                "wodenbase::storage::core::PinnedFrame$LT$P$GT$::with_index_raw_bytes::hb213c0151d766bdd",
+                6
+              ],
+              [
+                "_$LT$wodenbase..storage..core..SnapshotIndexRepairFeed$u20$as$u20$wodenbase..storage..core..IndexRepairFeed$GT$::rollback_epoch::h37dd4767e209c11f",
+                6
+              ],
+              [
+                "_$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h89c7eb9d433123b5",
+                6
+              ],
+              [
+                "_mi_malloc_generic",
+                6
+              ],
+              [
+                "lstat",
+                6
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_high_end::h6c8bf35113e949ca",
+                5
+              ],
+              [
+                "wodenbase::storage::core::read_tagged_index_bytes_ref::h1f9b0a880b77ba9c",
+                5
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::lookup_frame_ref::h08c9fc57776157f5",
+                5
+              ],
+              [
+                "wodenbase::engine::expr::json_extract_value_refs::h521808e4ac3e2e65",
+                5
+              ],
+              [
+                "wodenbase_charset::normalize_collation_name::ha2c59c7a5f14e8bb",
+                5
+              ],
+              [
+                "stacker::remaining_stack::hd4b370f22d388f10",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "label": "profile_raw_c8",
+          "returncode": 0,
+          "output": "Sampling process 10021 for 3 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 10021 written to file /private/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_remaining/profile_raw_c8.sample.txt\n",
+          "stacks": {
+            "query_stack_samples": 6717,
+            "os_lock_wait_samples": 6,
+            "exclusive_buckets": {
+              "query_other": 2504,
+              "compiled_execution": 2897,
+              "planning_other": 332,
+              "planning_zone_estimation": 984
+            },
+            "inclusive_hotframes": [
+              [
+                "wodenbase::util::blocking_pool::worker_loop::hecb77db531fb411f",
+                6717
+              ],
+              [
+                "std::sys::backtrace::__rust_begin_short_backtrace::hf4e5e8fe46f7e421",
+                6717
+              ],
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h7e60569e0c984c64",
+                6717
+              ],
+              [
+                "thread_start",
+                6717
+              ],
+              [
+                "_RNvNvMs0_NtNtNtCsg55jX0GwzBC_3std3sys6thread4unixNtB7_6Thread3new12thread_start",
+                6717
+              ],
+              [
+                "wodenbase::mysql::session::Session$LT$E$GT$::execute_engine_blocking_parsed::_$u7b$$u7b$closure$u7d$$u7d$::_$u7b$$u7b$closure$u7d$$u7d$::ha926f6c1419e180b",
+                6717
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail::he1160b927ec8cec0",
+                6717
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..StorageQueryEngine$u20$as$u20$wodenbase..engine..api..QueryEngine$GT$::execute_parsed::hb27c12b558fee072",
+                6717
+              ],
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h0db0b604fc6de8eb",
+                6717
+              ],
+              [
+                "_pthread_start",
+                6717
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_with_log_metadata_parsed::hfa19ba7a02168212",
+                6717
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail_with_binding::_$u7b$$u7b$closure$u7d$$u7d$::hab7e32010f4050d1",
+                6696
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_statement_with_lock_wait_mode::hea6a3f179857b924",
+                6694
+              ],
+              [
+                "wodenbase::engine::expr::with_session_expr_info_raw::h654eaa72ecbcec49",
+                6673
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_with_qualification::h6030867ccec1edf5",
+                6672
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement::h00f4758d773c6ff4",
+                6672
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h3f42d5536a1de750",
+                6669
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::h2f1f54e90b412cf8",
+                6668
+              ],
+              [
+                "wodenbase::engine::executor::mem_budget::with_query_budget::hb5e216dfb5cdca26",
+                6668
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::_$u7b$$u7b$closure$u7d$$u7d$::hcf59dab3ae50afdb",
+                6629
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::mdl::execute_mdl_protected_statement::h9b77ad2030703b83",
+                6611
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_qualified_statement::h05084267c3bc13eb",
+                6600
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::run_select_response::h1b72bf4f162dc144",
+                6549
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select::hd85558248467b5b0",
+                6542
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h0f7bc4f3852c953b",
+                6542
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h6879aa55b796585e",
+                6538
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_inner::ha416418cc627b4e8",
+                6535
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins::hd4ea511d7b7a5586",
+                6398
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h35d2060f278cafc6",
+                6396
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins_inner::hc000b927af218859",
+                6393
+              ],
+              [
+                "wodenbase::engine::executor::select::nested_loop_lateral_join::hf8b4ba91b3b3f9a1",
+                5154
+              ],
+              [
+                "wodenbase::engine::expr::with_rand_occurrence_namespace::h39559e8883c5e4ee",
+                2953
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::execute_compiled_select::h1a7127b54f388c3a",
+                2897
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::execute_compact_range_recipe::h88b8542c5a5b47a9",
+                2734
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::try_build_cached_subquery_plan_inner::h25296282d830522a",
+                1764
+              ],
+              [
+                "wodenbase::planner::with_planning_params::he3a50ddce2b4215c",
+                1319
+              ],
+              [
+                "wodenbase::planner::plan_prepared_physical_select::build::h8016c84b42895eaa",
+                1316
+              ],
+              [
+                "wodenbase::planner::build_physical_plan::hdbabf560b43b20e2",
+                1310
+              ],
+              [
+                "wodenbase::planner::choose_scan_for_source::h03ab69a720ea4592",
+                1213
+              ],
+              [
+                "wodenbase::planner::choose_scan::h16edf17d38e649af",
+                1212
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::scan::AnyRangeCursor::open::h6427ffbd58a73bae",
+                1090
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_snapshot_reverse_cursor::hf2ce5fb124d63fb6",
+                1076
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_entries_reverse_cursor::hd48e6a1d02e4cd23",
+                1004
+              ],
+              [
+                "wodenbase::storage::core::Database::zone_map_cost_estimate_inner::h22c89df6cb909208",
+                984
+              ],
+              [
+                "wodenbase::storage::core::ZoneMap::visit_matches::h7062d62de663294a",
+                967
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::Reader::probe_batch::hb8b00c60675226de",
+                933
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::new::h7737066592ddc560",
+                881
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_reverse_range_start::h6884ae25b2268cb1",
+                860
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::Reader::probe_leaf_mask::hdc53f699de16222c",
+                846
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                834
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::directory::Root::visit_subtree::h161fdcc12fee5d42",
+                764
+              ],
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                762
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::PageFile::visit::h8554f72142be2e95",
+                738
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::PageFile::visit::_$u7b$$u7b$closure$u7d$$u7d$::he59bf4a6827500c9",
+                723
+              ],
+              [
+                "wodenbase::engine::executor::select::materialize_join_source_with_derived::h4aad6296fb2076d3",
+                713
+              ],
+              [
+                "Thread_187133336: wodenbase-blk-6",
+                671
+              ],
+              [
+                "Thread_187133339: wodenbase-blk-9",
+                671
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_in_bounds_span::h94756d667af7a2f9",
+                653
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize::hbb1384636e0f0372",
+                633
+              ],
+              [
+                "Thread_187133337: wodenbase-blk-7",
+                633
+              ],
+              [
+                "Thread_187133302: wodenbase-blk-1",
+                627
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize_preserving_precision::hbbfbcd54b0f30dfd",
+                620
+              ],
+              [
+                "Thread_187133333: wodenbase-blk-3",
+                616
+              ],
+              [
+                "Thread_187133338: wodenbase-blk-8",
+                616
+              ],
+              [
+                "Thread_187133334: wodenbase-blk-5",
+                602
+              ],
+              [
+                "Thread_187133301: wodenbase-blk-0",
+                590
+              ],
+              [
+                "Thread_187133381: wodenbase-blk-10",
+                579
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_row::h9d89e95818f8c364",
+                559
+              ],
+              [
+                "Thread_187133335: wodenbase-blk-4",
+                558
+              ],
+              [
+                "Thread_187133313: wodenbase-blk-2",
+                554
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::next_leaf_chunk_row_ids::h19fe20ace02d1797",
+                494
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::physical_read::h53c966e67be78ac3",
+                494
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                452
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_chunk::hb6c9a074e0ec875a",
+                430
+              ],
+              [
+                "std::sync::mpsc::Receiver$LT$T$GT$::recv::h232068869f2a08c0",
+                427
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::h4592921fd9f90f4f",
+                427
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::_$u7b$$u7b$closure$u7d$$u7d$::h088b153b0ff1d7b7",
+                427
+              ],
+              [
+                "_RNvMs_NtNtCsg55jX0GwzBC_3std6thread6threadNtB4_6Thread4park",
+                427
+              ],
+              [
+                "_dispatch_semaphore_wait_slow",
+                427
+              ],
+              [
+                "_dispatch_sema4_wait",
+                427
+              ],
+              [
+                "semaphore_wait_trap",
+                427
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_key_upper_bound::h982e194bec789daa",
+                424
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::Reader::probe_mask::h437238d1f0122787",
+                404
+              ],
+              [
+                "wodenbase::storage::core::Database::read_row_columns_many_with_handle_and_plan::ha18d4211f90da6c0",
+                390
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::with_lob::had4f04616a3110c2",
+                355
+              ]
+            ],
+            "self_hotframes": [
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                654
+              ],
+              [
+                "semaphore_wait_trap",
+                427
+              ],
+              [
+                "_platform_memmove",
+                325
+              ],
+              [
+                "_platform_memcmp",
+                196
+              ],
+              [
+                "_RNvNtNtCsl8K0bEFm1U0_4core3str8converts9from_utf8",
+                194
+              ],
+              [
+                "wodenbase::engine::executor::select::row_schema::resolve_linear::h0e87489bc4ead724",
+                165
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::ha20bbd9b4adcab1e",
+                133
+              ],
+              [
+                "_$LT$wodenbase..types..Value$u20$as$u20$core..clone..Clone$GT$::clone::h66b6e4690e7e789b",
+                131
+              ],
+              [
+                "wodenbase::engine::executor::mem_budget::charge_controlled_once::ha5380865ff9f08f3",
+                114
+              ],
+              [
+                "mi_malloc_aligned",
+                108
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::validate::check::h02f155cf94bf8a70",
+                99
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                81
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::PageFile::visit::_$u7b$$u7b$closure$u7d$$u7d$::he59bf4a6827500c9",
+                80
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::lookup_frame_ref::h08c9fc57776157f5",
+                77
+              ],
+              [
+                "mi_free",
+                76
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::pin_frame_with_candidate::h5317f17229ef890c",
+                74
+              ],
+              [
+                "<deduplicated_symbol>",
+                73
+              ],
+              [
+                "wodenbase::storage::core::read_zone_scalar_v2::h93fa3f81b7132353",
+                61
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::node_len::h3cc19708abb96037",
+                54
+              ],
+              [
+                "wodenbase::storage::core::ZoneScalar::compare::hddebd2573e87d17a",
+                53
+              ],
+              [
+                "_tlv_get_addr",
+                52
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::decode_bounds::ha8cd590f115eaebf",
+                52
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::View::key_at::h604faab43808974e",
+                48
+              ],
+              [
+                "core::ops::function::FnOnce::call_once::hbb119361d305ed36",
+                45
+              ],
+              [
+                "mi_page_thread_collect_to_local",
+                44
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                42
+              ],
+              [
+                "madvise",
+                41
+              ],
+              [
+                "core::ptr::drop_in_place$LT$wodenbase..types..Value$GT$::hc04c8c86af364756",
+                40
+              ],
+              [
+                "_RNvXs4_NtCs1OjIl8oxbrv_5alloc6stringNtB5_6StringNtNtCsl8K0bEFm1U0_4core5clone5Clone5clone",
+                37
+              ],
+              [
+                "_$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h89c7eb9d433123b5",
+                37
+              ],
+              [
+                "wodenbase::storage::core::parse_leaf_payload_header::hb9615d0be2267f87",
+                36
+              ],
+              [
+                "wodenbase::storage::core::Frame::read_materialized_index_bytes::h041d8fa36bf10dd2",
+                33
+              ],
+              [
+                "wodenbase::storage::core::read_tagged_index_bytes_ref::h1f9b0a880b77ba9c",
+                33
+              ],
+              [
+                "_RNvCsfLfy6EI15iL_7___rustc14___rust_dealloc",
+                33
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::summary::Reader::probe_leaf_mask::hdc53f699de16222c",
+                33
+              ],
+              [
+                "DYLD-STUB$$memcpy",
+                30
+              ],
+              [
+                "wodenbase::storage::core::zone_map_page::View::entry::h734cb4207629f019",
+                30
+              ],
+              [
+                "_$LT$wodenbase..engine..json..jsonb..ObjectIter$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::next::h6cd1616b36e321ee",
+                29
+              ],
+              [
+                "_$LT$wodenbase..storage..core..SnapshotIndexRepairFeed$u20$as$u20$wodenbase..storage..core..IndexRepairFeed$GT$::rollback_epoch::h37dd4767e209c11f",
+                28
+              ],
+              [
+                "wodenbase::engine::executor::vec::batch::ColumnVector::value_at::hf4e3a51d9d89c3fe",
+                28
+              ]
+            ]
+          }
+        }
+      ],
+      "startup": {
+        "label": "latest_remaining",
+        "sql_ready_seconds": 0.9527,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-10 19:35:25.051] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      "counter_control_before": {
+        "select_compiled_plan_hits": 98,
+        "select_operator_compiles": 102,
+        "Handler_read_rnd_next": 0,
+        "Innodb_rows_read": 103
+      },
+      "counter_control_after": {
+        "select_compiled_plan_hits": 98,
+        "select_operator_compiles": 102,
+        "Handler_read_rnd_next": 0,
+        "Innodb_rows_read": 103
+      },
+      "postgresql_oracle_matches": true,
+      "postgresql_plan": [
+        {
+          "Plan": {
+            "Node Type": "Nested Loop",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 0.42,
+            "Total Cost": 432.98,
+            "Plan Rows": 100,
+            "Plan Width": 100,
+            "Actual Startup Time": 0.008,
+            "Actual Total Time": 0.345,
+            "Actual Rows": 100.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Shared Hit Blocks": 402,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datasource",
+                "Alias": "datasource",
+                "Startup Cost": 0.0,
+                "Total Cost": 3.0,
+                "Plan Rows": 100,
+                "Plan Width": 4,
+                "Actual Startup Time": 0.003,
+                "Actual Total Time": 0.008,
+                "Actual Rows": 100.0,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "(NOT is_deleted)",
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 2,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Limit",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 0.42,
+                "Total Cost": 4.28,
+                "Plan Rows": 1,
+                "Plan Width": 112,
+                "Actual Startup Time": 0.003,
+                "Actual Total Time": 0.003,
+                "Actual Rows": 1.0,
+                "Actual Loops": 100,
+                "Disabled": false,
+                "Shared Hit Blocks": 400,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "idx_datasource_metric_latest_lookup",
+                    "Relation Name": "datasource_metric",
+                    "Alias": "datasource_metric",
+                    "Startup Cost": 0.42,
+                    "Total Cost": 39554.33,
+                    "Plan Rows": 10261,
+                    "Plan Width": 112,
+                    "Actual Startup Time": 0.003,
+                    "Actual Total Time": 0.003,
+                    "Actual Rows": 1.0,
+                    "Actual Loops": 100,
+                    "Disabled": false,
+                    "Index Cond": "((datasource_id = datasource.id) AND ((metric_type)::text = 'db_status'::text))",
+                    "Rows Removed by Index Recheck": 0,
+                    "Index Searches": 100,
+                    "Shared Hit Blocks": 400,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.087,
+          "Triggers": [],
+          "Execution Time": 0.353
+        }
+      ],
+      "postgresql_loads": [
+        {
+          "round": 1,
+          "concurrency": 1,
+          "correct": true,
+          "samples": 4347,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 1448.705,
+          "p50_ms": 0.644,
+          "p95_ms": 0.736,
+          "max_ms": 1.503
+        },
+        {
+          "round": 1,
+          "concurrency": 8,
+          "correct": true,
+          "samples": 8597,
+          "elapsed_seconds": 3.002,
+          "operations_per_second": 2863.424,
+          "p50_ms": 2.507,
+          "p95_ms": 4.35,
+          "max_ms": 13.939
+        },
+        {
+          "round": 2,
+          "concurrency": 1,
+          "correct": true,
+          "samples": 4237,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 1411.935,
+          "p50_ms": 0.655,
+          "p95_ms": 0.794,
+          "max_ms": 3.568
+        },
+        {
+          "round": 2,
+          "concurrency": 8,
+          "correct": true,
+          "samples": 9604,
+          "elapsed_seconds": 3.002,
+          "operations_per_second": 3199.021,
+          "p50_ms": 2.372,
+          "p95_ms": 3.314,
+          "max_ms": 6.843
+        },
+        {
+          "round": 3,
+          "concurrency": 1,
+          "correct": true,
+          "samples": 4334,
+          "elapsed_seconds": 3.0,
+          "operations_per_second": 1444.484,
+          "p50_ms": 0.649,
+          "p95_ms": 0.738,
+          "max_ms": 1.51
+        },
+        {
+          "round": 3,
+          "concurrency": 8,
+          "correct": true,
+          "samples": 9838,
+          "elapsed_seconds": 3.002,
+          "operations_per_second": 3277.155,
+          "p50_ms": 2.333,
+          "p95_ms": 3.185,
+          "max_ms": 4.677
+        }
+      ],
+      "completed": true
+    },
+    "latest_zone_control": {
+      "identity": {
+        "wodenbase": {
+          "path": "/tmp/mydb/dbclaw-retest-f27dc78f/wodenbase",
+          "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+          "sha256": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee",
+          "version": "8.0.46-wodenbase-1.0.8-20261210"
+        },
+        "postgresql": {
+          "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+          "sha256": "9db6e7143ea47d44f207b0e979b6da3043002d845f1cf0fb007bff8361791d30"
+        },
+        "wodenbase_source_commit": "843e8e69ca2ac0ec268119e81df9ba5360290b42",
+        "identity_scope": "Observed clean source tree and immutable supplied binary; no rebuild; source revision does not attest build inputs"
+      },
+      "binary_sha256": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee",
+      "queries": [
+        {
+          "label": "canonical_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 40,
+          "elapsed_seconds": 0.189,
+          "operations_per_second": 211.806,
+          "p50_ms": 5.048,
+          "p95_ms": 6.195,
+          "max_ms": 6.629,
+          "counter_delta": {
+            "select_compiled_plan_hits": 40,
+            "select_operator_compiles": 40,
+            "Handler_read_rnd_next": 4000,
+            "Innodb_rows_read": 8000
+          },
+          "repeats": 40,
+          "timings_ms": [
+            6.195,
+            4.0,
+            3.9415,
+            5.9943,
+            6.036,
+            4.9722,
+            5.4441,
+            4.0198,
+            5.3387,
+            6.4038,
+            3.9678,
+            6.1057,
+            5.2459,
+            5.4535,
+            5.3325,
+            5.048,
+            4.3159,
+            4.9327,
+            4.2363,
+            4.2774,
+            6.1259,
+            5.1432,
+            5.6422,
+            3.5568,
+            6.0335,
+            4.4142,
+            3.6765,
+            5.8488,
+            4.6272,
+            4.0578,
+            3.391,
+            5.5892,
+            5.1896,
+            6.6293,
+            5.8165,
+            5.5174,
+            2.1502,
+            1.4471,
+            1.3582,
+            1.376
+          ]
+        },
+        {
+          "label": "no_zone_map_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT /*+ NO_ZONE_MAP(datasource_metric) */ JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 40,
+          "elapsed_seconds": 0.193,
+          "operations_per_second": 207.08,
+          "p50_ms": 4.939,
+          "p95_ms": 5.871,
+          "max_ms": 6.586,
+          "counter_delta": {
+            "select_compiled_plan_hits": 40,
+            "select_operator_compiles": 40,
+            "Handler_read_rnd_next": 4000,
+            "Innodb_rows_read": 8000
+          },
+          "repeats": 40,
+          "timings_ms": [
+            3.5187,
+            5.5947,
+            3.3883,
+            4.2405,
+            5.7346,
+            5.7338,
+            5.8709,
+            5.7326,
+            6.4256,
+            4.158,
+            4.5818,
+            4.5956,
+            4.12,
+            5.1126,
+            4.4488,
+            4.5312,
+            5.5403,
+            5.0357,
+            5.854,
+            5.3148,
+            4.939,
+            5.1539,
+            5.5468,
+            4.9205,
+            5.8464,
+            5.3392,
+            5.3465,
+            4.8164,
+            5.3207,
+            4.463,
+            3.836,
+            5.8059,
+            6.5858,
+            5.111,
+            4.0434,
+            4.5618,
+            3.8454,
+            4.0664,
+            1.9521,
+            2.1297
+          ]
+        },
+        {
+          "label": "canonical_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 40,
+          "elapsed_seconds": 0.173,
+          "operations_per_second": 231.051,
+          "p50_ms": 4.902,
+          "p95_ms": 6.988,
+          "max_ms": 8.193,
+          "counter_delta": {
+            "select_compiled_plan_hits": 40,
+            "select_operator_compiles": 40,
+            "Handler_read_rnd_next": 4000,
+            "Innodb_rows_read": 8000
+          },
+          "repeats": 40,
+          "timings_ms": [
+            4.0979,
+            3.8471,
+            4.571,
+            5.6618,
+            5.3873,
+            5.5377,
+            6.4975,
+            5.5661,
+            4.4423,
+            5.6033,
+            5.1835,
+            4.9016,
+            5.4441,
+            5.0412,
+            5.2349,
+            5.2475,
+            8.1931,
+            6.4662,
+            7.5444,
+            5.8818,
+            5.491,
+            4.3972,
+            6.9876,
+            5.3069,
+            5.2797,
+            4.995,
+            4.5919,
+            4.3398,
+            2.122,
+            1.6645,
+            1.8846,
+            2.1586,
+            1.6196,
+            1.7216,
+            1.522,
+            1.5584,
+            1.6529,
+            1.5944,
+            1.968,
+            1.9155
+          ]
+        },
+        {
+          "label": "no_zone_map_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT /*+ NO_ZONE_MAP(datasource_metric) */ JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 40,
+          "elapsed_seconds": 0.166,
+          "operations_per_second": 240.387,
+          "p50_ms": 4.304,
+          "p95_ms": 5.506,
+          "max_ms": 5.754,
+          "counter_delta": {
+            "select_compiled_plan_hits": 40,
+            "select_operator_compiles": 40,
+            "Handler_read_rnd_next": 4000,
+            "Innodb_rows_read": 8000
+          },
+          "repeats": 40,
+          "timings_ms": [
+            3.3065,
+            4.8827,
+            5.3743,
+            5.5097,
+            4.2916,
+            4.4365,
+            4.0601,
+            4.1213,
+            5.4744,
+            3.7499,
+            5.0375,
+            3.3714,
+            4.8374,
+            4.0278,
+            4.304,
+            5.506,
+            4.0419,
+            4.1365,
+            5.1126,
+            5.4208,
+            4.9088,
+            3.7093,
+            3.9568,
+            3.8735,
+            5.0484,
+            5.7542,
+            4.5647,
+            5.4434,
+            4.9615,
+            4.4186,
+            3.9355,
+            4.922,
+            5.0305,
+            5.0222,
+            2.8673,
+            1.7695,
+            1.4029,
+            1.2711,
+            1.2623,
+            1.2731
+          ]
+        },
+        {
+          "label": "canonical_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 40,
+          "elapsed_seconds": 0.188,
+          "operations_per_second": 212.891,
+          "p50_ms": 5.005,
+          "p95_ms": 6.133,
+          "max_ms": 6.288,
+          "counter_delta": {
+            "select_compiled_plan_hits": 40,
+            "select_operator_compiles": 40,
+            "Handler_read_rnd_next": 4000,
+            "Innodb_rows_read": 8000
+          },
+          "repeats": 40,
+          "timings_ms": [
+            5.035,
+            4.7526,
+            5.6044,
+            4.6302,
+            3.9044,
+            6.1325,
+            4.4476,
+            4.3466,
+            5.0252,
+            4.6987,
+            5.8966,
+            5.4095,
+            4.9064,
+            4.7011,
+            6.1966,
+            5.7078,
+            5.506,
+            5.7786,
+            5.0053,
+            5.5924,
+            5.2234,
+            4.9855,
+            5.2783,
+            4.6902,
+            5.3285,
+            5.1557,
+            5.8082,
+            6.2882,
+            5.1469,
+            5.4942,
+            5.8284,
+            4.8265,
+            4.467,
+            4.1116,
+            2.6961,
+            1.6624,
+            1.5596,
+            1.6063,
+            1.8941,
+            2.5612
+          ]
+        },
+        {
+          "label": "no_zone_map_100",
+          "sql": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT /*+ NO_ZONE_MAP(datasource_metric) */ JSON_EXTRACT(datasource_metric.data, '$.\"cpu_usage\"') AS cpu_usage, JSON_EXTRACT(datasource_metric.data, '$.\"qps\"') AS qps, JSON_EXTRACT(datasource_metric.data, '$.\"connections_active\"') AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = 'db_status' ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT 1) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+          "correct": true,
+          "samples": 40,
+          "elapsed_seconds": 0.17,
+          "operations_per_second": 235.195,
+          "p50_ms": 4.641,
+          "p95_ms": 5.718,
+          "max_ms": 6.074,
+          "counter_delta": {
+            "select_compiled_plan_hits": 40,
+            "select_operator_compiles": 40,
+            "Handler_read_rnd_next": 4000,
+            "Innodb_rows_read": 8000
+          },
+          "repeats": 40,
+          "timings_ms": [
+            4.8005,
+            5.7177,
+            5.2109,
+            3.6621,
+            3.9414,
+            6.0743,
+            5.6157,
+            5.0299,
+            4.7233,
+            4.321,
+            4.3686,
+            3.9994,
+            4.6321,
+            4.9762,
+            5.0613,
+            5.2851,
+            4.6075,
+            5.5643,
+            4.7859,
+            4.6931,
+            5.0916,
+            4.9974,
+            4.5618,
+            5.7289,
+            4.7043,
+            4.6409,
+            4.9072,
+            5.1163,
+            4.4639,
+            4.5455,
+            4.8537,
+            4.1962,
+            3.9605,
+            2.0664,
+            2.0818,
+            1.4182,
+            1.3272,
+            1.2709,
+            1.3104,
+            1.758
+          ]
+        },
+        {
+          "label": "point_no_zone_map",
+          "sql": "SELECT /*+ NO_ZONE_MAP(m) */ 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage,JSON_EXTRACT(m.data,'$.qps') AS qps,JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+          "correct": true,
+          "samples": 30,
+          "elapsed_seconds": 0.005,
+          "operations_per_second": 6085.4,
+          "p50_ms": 0.159,
+          "p95_ms": 0.215,
+          "max_ms": 0.248,
+          "counter_delta": {
+            "select_compiled_plan_hits": 30,
+            "select_operator_compiles": 0,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          "repeats": 30,
+          "timings_ms": [
+            0.2481,
+            0.2154,
+            0.1588,
+            0.1892,
+            0.1432,
+            0.1396,
+            0.1323,
+            0.1358,
+            0.1692,
+            0.1561,
+            0.1593,
+            0.1693,
+            0.1525,
+            0.1459,
+            0.1628,
+            0.1661,
+            0.1652,
+            0.1465,
+            0.1724,
+            0.1602,
+            0.1478,
+            0.1463,
+            0.1557,
+            0.1553,
+            0.1763,
+            0.1688,
+            0.1932,
+            0.159,
+            0.1745,
+            0.1651
+          ]
+        },
+        {
+          "label": "no_zone_id_only_100",
+          "sql": "SELECT d.id,x.mid FROM datasource d JOIN LATERAL (SELECT /*+ NO_ZONE_MAP(m) */ m.id AS mid FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true WHERE d.is_deleted=false",
+          "correct": true,
+          "samples": 30,
+          "elapsed_seconds": 0.128,
+          "operations_per_second": 233.918,
+          "p50_ms": 4.105,
+          "p95_ms": 5.584,
+          "max_ms": 5.853,
+          "counter_delta": {
+            "select_compiled_plan_hits": 30,
+            "select_operator_compiles": 30,
+            "Handler_read_rnd_next": 3000,
+            "Innodb_rows_read": 3000
+          },
+          "repeats": 30,
+          "timings_ms": [
+            4.0531,
+            3.2353,
+            3.9592,
+            3.8501,
+            4.6311,
+            5.8532,
+            4.1055,
+            3.4398,
+            3.4886,
+            4.0722,
+            4.0254,
+            3.5872,
+            5.5842,
+            3.3236,
+            3.2865,
+            4.9953,
+            3.8043,
+            5.4106,
+            4.1947,
+            4.707,
+            4.6005,
+            4.4877,
+            4.5754,
+            4.646,
+            3.4998,
+            4.8932,
+            4.8185,
+            4.5715,
+            3.8752,
+            4.6752
+          ]
+        }
+      ],
+      "loads": [
+        {
+          "label": "baseline_0_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1707,
+          "elapsed_seconds": 3.0,
+          "operations_per_second": 568.933,
+          "p50_ms": 1.412,
+          "p95_ms": 2.231,
+          "max_ms": 9.053,
+          "worker_counts": [
+            1707
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1707,
+            "select_operator_compiles": 1707,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 341400
+          }
+        },
+        {
+          "label": "nozone_0_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1972,
+          "elapsed_seconds": 3.0,
+          "operations_per_second": 657.305,
+          "p50_ms": 1.238,
+          "p95_ms": 1.791,
+          "max_ms": 11.238,
+          "worker_counts": [
+            1972
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1972,
+            "select_operator_compiles": 1972,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 394400
+          }
+        },
+        {
+          "label": "baseline_0_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 5593,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1861.93,
+          "p50_ms": 3.913,
+          "p95_ms": 5.553,
+          "max_ms": 12.143,
+          "worker_counts": [
+            699,
+            698,
+            701,
+            694,
+            700,
+            705,
+            698,
+            698
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5593,
+            "select_operator_compiles": 5593,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1118600
+          }
+        },
+        {
+          "label": "nozone_0_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 5632,
+          "elapsed_seconds": 3.005,
+          "operations_per_second": 1874.037,
+          "p50_ms": 3.94,
+          "p95_ms": 5.313,
+          "max_ms": 10.182,
+          "worker_counts": [
+            705,
+            704,
+            701,
+            704,
+            702,
+            706,
+            705,
+            705
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5632,
+            "select_operator_compiles": 5632,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1126400
+          }
+        },
+        {
+          "label": "baseline_1_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1759,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 586.17,
+          "p50_ms": 1.393,
+          "p95_ms": 2.091,
+          "max_ms": 6.983,
+          "worker_counts": [
+            1759
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1759,
+            "select_operator_compiles": 1759,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 351800
+          }
+        },
+        {
+          "label": "nozone_1_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1822,
+          "elapsed_seconds": 3.0,
+          "operations_per_second": 607.306,
+          "p50_ms": 1.306,
+          "p95_ms": 2.179,
+          "max_ms": 16.499,
+          "worker_counts": [
+            1822
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1822,
+            "select_operator_compiles": 1822,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 364400
+          }
+        },
+        {
+          "label": "baseline_1_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 5301,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1764.725,
+          "p50_ms": 4.133,
+          "p95_ms": 6.015,
+          "max_ms": 12.779,
+          "worker_counts": [
+            661,
+            664,
+            662,
+            662,
+            657,
+            663,
+            668,
+            664
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5301,
+            "select_operator_compiles": 5301,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1060200
+          }
+        },
+        {
+          "label": "nozone_1_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 4742,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1578.688,
+          "p50_ms": 4.328,
+          "p95_ms": 7.041,
+          "max_ms": 51.323,
+          "worker_counts": [
+            592,
+            591,
+            592,
+            593,
+            592,
+            596,
+            593,
+            593
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 4742,
+            "select_operator_compiles": 4742,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 948400
+          }
+        },
+        {
+          "label": "baseline_2_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1673,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 557.491,
+          "p50_ms": 1.442,
+          "p95_ms": 2.498,
+          "max_ms": 7.013,
+          "worker_counts": [
+            1673
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1673,
+            "select_operator_compiles": 1673,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 334600
+          }
+        },
+        {
+          "label": "nozone_2_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 1898,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 632.37,
+          "p50_ms": 1.277,
+          "p95_ms": 2.05,
+          "max_ms": 5.905,
+          "worker_counts": [
+            1898
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 1898,
+            "select_operator_compiles": 1898,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 379600
+          }
+        },
+        {
+          "label": "baseline_2_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 5025,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1672.827,
+          "p50_ms": 4.323,
+          "p95_ms": 6.39,
+          "max_ms": 12.014,
+          "worker_counts": [
+            626,
+            628,
+            626,
+            633,
+            626,
+            627,
+            631,
+            628
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5025,
+            "select_operator_compiles": 5025,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1005000
+          }
+        },
+        {
+          "label": "nozone_2_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": false,
+          "correct": true,
+          "samples": 5244,
+          "elapsed_seconds": 3.004,
+          "operations_per_second": 1745.539,
+          "p50_ms": 4.262,
+          "p95_ms": 5.547,
+          "max_ms": 10.921,
+          "worker_counts": [
+            653,
+            655,
+            658,
+            655,
+            655,
+            657,
+            655,
+            656
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 5244,
+            "select_operator_compiles": 5244,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1048800
+          }
+        },
+        {
+          "label": "profile_nozone_c1",
+          "concurrency": 1,
+          "sqlalchemy": false,
+          "profiled": true,
+          "correct": true,
+          "samples": 2605,
+          "elapsed_seconds": 5.004,
+          "operations_per_second": 520.609,
+          "p50_ms": 1.522,
+          "p95_ms": 2.708,
+          "max_ms": 39.921,
+          "worker_counts": [
+            2605
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 2605,
+            "select_operator_compiles": 2605,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 521000
+          }
+        },
+        {
+          "label": "profile_nozone_c8",
+          "concurrency": 8,
+          "sqlalchemy": false,
+          "profiled": true,
+          "correct": true,
+          "samples": 6542,
+          "elapsed_seconds": 5.008,
+          "operations_per_second": 1306.398,
+          "p50_ms": 5.374,
+          "p95_ms": 8.397,
+          "max_ms": 207.831,
+          "worker_counts": [
+            806,
+            815,
+            819,
+            821,
+            818,
+            824,
+            820,
+            819
+          ],
+          "counter_delta": {
+            "select_compiled_plan_hits": 6542,
+            "select_operator_compiles": 6542,
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1308400
+          }
+        }
+      ],
+      "profiles": [
+        {
+          "label": "profile_nozone_c1",
+          "returncode": 0,
+          "output": "Sampling process 10247 for 3 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 10247 written to file /private/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_zone_control/profile_nozone_c1.sample.txt\n",
+          "stacks": {
+            "query_stack_samples": 1321,
+            "os_lock_wait_samples": 0,
+            "exclusive_buckets": {
+              "query_other": 589,
+              "compiled_execution": 656,
+              "planning_other": 76
+            },
+            "inclusive_hotframes": [
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h0db0b604fc6de8eb",
+                1321
+              ],
+              [
+                "thread_start",
+                1321
+              ],
+              [
+                "wodenbase::util::blocking_pool::worker_loop::hecb77db531fb411f",
+                1321
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_with_log_metadata_parsed::hfa19ba7a02168212",
+                1321
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail::he1160b927ec8cec0",
+                1321
+              ],
+              [
+                "_pthread_start",
+                1321
+              ],
+              [
+                "std::sys::backtrace::__rust_begin_short_backtrace::hf4e5e8fe46f7e421",
+                1321
+              ],
+              [
+                "wodenbase::mysql::session::Session$LT$E$GT$::execute_engine_blocking_parsed::_$u7b$$u7b$closure$u7d$$u7d$::_$u7b$$u7b$closure$u7d$$u7d$::ha926f6c1419e180b",
+                1321
+              ],
+              [
+                "_RNvNvMs0_NtNtNtCsg55jX0GwzBC_3std3sys6thread4unixNtB7_6Thread3new12thread_start",
+                1321
+              ],
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h7e60569e0c984c64",
+                1321
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..StorageQueryEngine$u20$as$u20$wodenbase..engine..api..QueryEngine$GT$::execute_parsed::hb27c12b558fee072",
+                1321
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail_with_binding::_$u7b$$u7b$closure$u7d$$u7d$::hab7e32010f4050d1",
+                1316
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_statement_with_lock_wait_mode::hea6a3f179857b924",
+                1316
+              ],
+              [
+                "wodenbase::engine::expr::with_session_expr_info_raw::h654eaa72ecbcec49",
+                1314
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_with_qualification::h6030867ccec1edf5",
+                1314
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement::h00f4758d773c6ff4",
+                1314
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h3f42d5536a1de750",
+                1313
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::h2f1f54e90b412cf8",
+                1313
+              ],
+              [
+                "wodenbase::engine::executor::mem_budget::with_query_budget::hb5e216dfb5cdca26",
+                1313
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::_$u7b$$u7b$closure$u7d$$u7d$::hcf59dab3ae50afdb",
+                1308
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::mdl::execute_mdl_protected_statement::h9b77ad2030703b83",
+                1299
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_qualified_statement::h05084267c3bc13eb",
+                1292
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select::hd85558248467b5b0",
+                1277
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::run_select_response::h1b72bf4f162dc144",
+                1276
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h0f7bc4f3852c953b",
+                1275
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h6879aa55b796585e",
+                1274
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_inner::ha416418cc627b4e8",
+                1274
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins::hd4ea511d7b7a5586",
+                1236
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h35d2060f278cafc6",
+                1236
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins_inner::hc000b927af218859",
+                1236
+              ],
+              [
+                "Thread_187135175: wodenbase-blk-7",
+                1145
+              ],
+              [
+                "wodenbase::engine::executor::select::nested_loop_lateral_join::hf8b4ba91b3b3f9a1",
+                890
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::execute_compiled_select::h1a7127b54f388c3a",
+                656
+              ],
+              [
+                "wodenbase::engine::expr::with_rand_occurrence_namespace::h39559e8883c5e4ee",
+                655
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::execute_compact_range_recipe::h88b8542c5a5b47a9",
+                604
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                228
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::scan::AnyRangeCursor::open::h6427ffbd58a73bae",
+                215
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_snapshot_reverse_cursor::hf2ce5fb124d63fb6",
+                214
+              ],
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                214
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_entries_reverse_cursor::hd48e6a1d02e4cd23",
+                204
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_in_bounds_span::h94756d667af7a2f9",
+                189
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::new::h7737066592ddc560",
+                185
+              ],
+              [
+                "wodenbase::engine::executor::select::materialize_join_source_with_derived::h4aad6296fb2076d3",
+                181
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_reverse_range_start::h6884ae25b2268cb1",
+                180
+              ],
+              [
+                "Thread_187135173: wodenbase-blk-4",
+                176
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::try_build_cached_subquery_plan_inner::h25296282d830522a",
+                166
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize::hbb1384636e0f0372",
+                155
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize_preserving_precision::hbbfbcd54b0f30dfd",
+                153
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_row::h9d89e95818f8c364",
+                142
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::next_leaf_chunk_row_ids::h19fe20ace02d1797",
+                132
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::physical_read::h53c966e67be78ac3",
+                132
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                126
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_chunk::hb6c9a074e0ec875a",
+                111
+              ],
+              [
+                "std::sync::mpsc::Receiver$LT$T$GT$::recv::h232068869f2a08c0",
+                111
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::h4592921fd9f90f4f",
+                111
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::_$u7b$$u7b$closure$u7d$$u7d$::h088b153b0ff1d7b7",
+                111
+              ],
+              [
+                "_RNvMs_NtNtCsg55jX0GwzBC_3std6thread6threadNtB4_6Thread4park",
+                111
+              ],
+              [
+                "_dispatch_semaphore_wait_slow",
+                110
+              ],
+              [
+                "_dispatch_sema4_wait",
+                110
+              ],
+              [
+                "semaphore_wait_trap",
+                110
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::eval_plan_expr_legacy::hd736d375c4741561",
+                98
+              ],
+              [
+                "wodenbase::storage::core::Database::read_row_columns_many_with_handle_and_plan::ha18d4211f90da6c0",
+                97
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::compact_range_result::h7ef4a577e16f3600",
+                89
+              ],
+              [
+                "core::iter::adapters::try_process::h4b1356d900ee64c8",
+                88
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::with_lob::had4f04616a3110c2",
+                87
+              ],
+              [
+                "wodenbase::storage::core::PinnedFrame$LT$P$GT$::with_index_raw_bytes::h338be18711bc054e",
+                86
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::read_mvcc_columns_many_cached_with_plan::h97ef8af08f25b414",
+                86
+              ],
+              [
+                "alloc::vec::in_place_collect::from_iter_in_place::h295790fa17c2298b",
+                85
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::with_cached_heap_view_ref::h41677bac2984b9fb",
+                85
+              ],
+              [
+                "_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::try_fold::h94745c2ac910f94f",
+                83
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_key_upper_bound::h982e194bec789daa",
+                78
+              ],
+              [
+                "wodenbase::storage::core::decode_heap_payload_columns_with_plan::h8e4f8ef673587ed8",
+                78
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::TableProjectionProgram::project_row_owned::h5455c2458d0e86c0",
+                76
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::TableProjectionProgram::project_row::h8a409fcdf2e75e42",
+                76
+              ],
+              [
+                "wodenbase::planner::with_planning_params::he3a50ddce2b4215c",
+                76
+              ],
+              [
+                "wodenbase::planner::plan_prepared_physical_select::build::h8016c84b42895eaa",
+                76
+              ],
+              [
+                "wodenbase::planner::build_physical_plan::hdbabf560b43b20e2",
+                75
+              ],
+              [
+                "wodenbase::storage::core::decode_row_schema_columns_into_with_plan_ext_for_layout::hb62a8a369c2926bc",
+                73
+              ],
+              [
+                "wodenbase::engine::expr_program::CompiledTableExpr::eval::h3049f2da926888a6",
+                70
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::eval_plan_expr_legacy_inner::ha5319fb567119835",
+                70
+              ],
+              [
+                "wodenbase::engine::expr_program::ExprNode::eval::h61acca2107c1c836",
+                69
+              ],
+              [
+                "wodenbase::storage::core::decode_var_for_kind_into::h155d85a1d94968fa",
+                68
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_high_end::h6c8bf35113e949ca",
+                65
+              ],
+              [
+                "wodenbase::engine::expr_program::eval_json_extract::hbbf35bc527c1e8c8",
+                65
+              ],
+              [
+                "wodenbase::engine::executor::select::prepare_select_for_planning::hd81808d6382db52d",
+                60
+              ]
+            ],
+            "self_hotframes": [
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                191
+              ],
+              [
+                "semaphore_wait_trap",
+                110
+              ],
+              [
+                "_RNvNtNtCsl8K0bEFm1U0_4core3str8converts9from_utf8",
+                50
+              ],
+              [
+                "_platform_memmove",
+                49
+              ],
+              [
+                "wodenbase::engine::executor::select::row_schema::resolve_linear::h0e87489bc4ead724",
+                46
+              ],
+              [
+                "_platform_memcmp",
+                37
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                23
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::node_len::h3cc19708abb96037",
+                22
+              ],
+              [
+                "mi_malloc_aligned",
+                21
+              ],
+              [
+                "core::ptr::drop_in_place$LT$wodenbase..types..Value$GT$::hc04c8c86af364756",
+                21
+              ],
+              [
+                "<deduplicated_symbol>",
+                18
+              ],
+              [
+                "_$LT$wodenbase..types..Value$u20$as$u20$core..clone..Clone$GT$::clone::h66b6e4690e7e789b",
+                18
+              ],
+              [
+                "mi_free",
+                18
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::validate::check::h02f155cf94bf8a70",
+                17
+              ],
+              [
+                "_tlv_get_addr",
+                13
+              ],
+              [
+                "_RNvXs4_NtCs1OjIl8oxbrv_5alloc6stringNtB5_6StringNtNtCsl8K0bEFm1U0_4core5clone5Clone5clone",
+                12
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                11
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::pin_frame_with_candidate::h5317f17229ef890c",
+                10
+              ],
+              [
+                "DYLD-STUB$$memcpy",
+                9
+              ],
+              [
+                "_$LT$wodenbase..engine..json..jsonb..ObjectIter$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::next::h6cd1616b36e321ee",
+                8
+              ],
+              [
+                "OUTLINED_FUNCTION_41",
+                8
+              ],
+              [
+                "wodenbase::engine::expr::compare_values::hcbd028f25f84d2bf",
+                7
+              ],
+              [
+                "madvise",
+                7
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins_inner::hc000b927af218859",
+                6
+              ],
+              [
+                "wodenbase::engine::executor::select::nested_loop_lateral_join::hf8b4ba91b3b3f9a1",
+                6
+              ],
+              [
+                "wodenbase::engine::expr_program::eval_json_extract::hbbf35bc527c1e8c8",
+                6
+              ],
+              [
+                "stacker::remaining_stack::hd4b370f22d388f10",
+                6
+              ],
+              [
+                "wodenbase::planner::index_residual::covered::h0330815c496b0082",
+                6
+              ],
+              [
+                "_$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h89c7eb9d433123b5",
+                6
+              ],
+              [
+                "wodenbase::engine::expr_type::infer_expr_type_checked::hc41c0b6233c54730",
+                6
+              ],
+              [
+                "_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::next::h523e2529494095eb",
+                6
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_in_bounds_span::h94756d667af7a2f9",
+                5
+              ],
+              [
+                "wodenbase::storage::core::read_tagged_index_bytes_ref::h1f9b0a880b77ba9c",
+                5
+              ],
+              [
+                "core::ptr::drop_in_place$LT$wodenbase..storage..schema..KeyPart$GT$::h742501f3bb5cabf2",
+                5
+              ],
+              [
+                "_mi_malloc_generic",
+                5
+              ],
+              [
+                "mi_page_thread_collect_to_local",
+                5
+              ],
+              [
+                "wodenbase::engine::expr::with_session_view::hfc689ef30072b1b3",
+                5
+              ],
+              [
+                "wodenbase_charset::resolve_collation::ha6307d042983449a",
+                5
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::lookup_frame_ref::h08c9fc57776157f5",
+                5
+              ],
+              [
+                "_$LT$wodenbase..storage..core..SnapshotIndexRepairFeed$u20$as$u20$wodenbase..storage..core..IndexRepairFeed$GT$::rollback_epoch::h37dd4767e209c11f",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "label": "profile_nozone_c8",
+          "returncode": 0,
+          "output": "Sampling process 10247 for 3 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 10247 written to file /private/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_zone_control/profile_nozone_c8.sample.txt\n",
+          "stacks": {
+            "query_stack_samples": 6395,
+            "os_lock_wait_samples": 0,
+            "exclusive_buckets": {
+              "query_other": 2697,
+              "compiled_execution": 3382,
+              "planning_other": 316
+            },
+            "inclusive_hotframes": [
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h0db0b604fc6de8eb",
+                6395
+              ],
+              [
+                "thread_start",
+                6395
+              ],
+              [
+                "wodenbase::util::blocking_pool::worker_loop::hecb77db531fb411f",
+                6395
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_with_log_metadata_parsed::hfa19ba7a02168212",
+                6395
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail::he1160b927ec8cec0",
+                6395
+              ],
+              [
+                "_pthread_start",
+                6395
+              ],
+              [
+                "std::sys::backtrace::__rust_begin_short_backtrace::hf4e5e8fe46f7e421",
+                6395
+              ],
+              [
+                "wodenbase::mysql::session::Session$LT$E$GT$::execute_engine_blocking_parsed::_$u7b$$u7b$closure$u7d$$u7d$::_$u7b$$u7b$closure$u7d$$u7d$::ha926f6c1419e180b",
+                6395
+              ],
+              [
+                "_RNvNvMs0_NtNtNtCsg55jX0GwzBC_3std3sys6thread4unixNtB7_6Thread3new12thread_start",
+                6395
+              ],
+              [
+                "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::h7e60569e0c984c64",
+                6395
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..StorageQueryEngine$u20$as$u20$wodenbase..engine..api..QueryEngine$GT$::execute_parsed::hb27c12b558fee072",
+                6395
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_single_statement_tail_with_binding::_$u7b$$u7b$closure$u7d$$u7d$::hab7e32010f4050d1",
+                6388
+              ],
+              [
+                "wodenbase::engine::executor::StorageQueryEngine::execute_statement_with_lock_wait_mode::hea6a3f179857b924",
+                6388
+              ],
+              [
+                "wodenbase::engine::expr::with_session_expr_info_raw::h654eaa72ecbcec49",
+                6364
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_with_qualification::h6030867ccec1edf5",
+                6361
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement::h00f4758d773c6ff4",
+                6359
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h3f42d5536a1de750",
+                6357
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::h2f1f54e90b412cf8",
+                6355
+              ],
+              [
+                "wodenbase::engine::executor::mem_budget::with_query_budget::hb5e216dfb5cdca26",
+                6353
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_statement_inner::_$u7b$$u7b$closure$u7d$$u7d$::hcf59dab3ae50afdb",
+                6331
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::mdl::execute_mdl_protected_statement::h9b77ad2030703b83",
+                6305
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::execute_qualified_statement::h05084267c3bc13eb",
+                6290
+              ],
+              [
+                "wodenbase::engine::executor::dispatch::run_select_response::h1b72bf4f162dc144",
+                6267
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select::hd85558248467b5b0",
+                6259
+              ],
+              [
+                "std::thread::local::LocalKey$LT$T$GT$::with::h0f7bc4f3852c953b",
+                6258
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h6879aa55b796585e",
+                6256
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_inner::ha416418cc627b4e8",
+                6254
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins::hd4ea511d7b7a5586",
+                6097
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::with_subquery_context::h35d2060f278cafc6",
+                6097
+              ],
+              [
+                "wodenbase::engine::executor::select::execute_select_with_cte_joins_inner::hc000b927af218859",
+                6091
+              ],
+              [
+                "wodenbase::engine::executor::select::nested_loop_lateral_join::hf8b4ba91b3b3f9a1",
+                4778
+              ],
+              [
+                "wodenbase::engine::expr::with_rand_occurrence_namespace::h39559e8883c5e4ee",
+                3458
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::execute_compiled_select::h1a7127b54f388c3a",
+                3382
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::execute_compact_range_recipe::h88b8542c5a5b47a9",
+                3175
+              ],
+              [
+                "wodenbase::engine::executor::select::plan::scan::AnyRangeCursor::open::h6427ffbd58a73bae",
+                1196
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_snapshot_reverse_cursor::hf2ce5fb124d63fb6",
+                1177
+              ],
+              [
+                "wodenbase::storage::core::Database::range_index_entries_reverse_cursor::hd48e6a1d02e4cd23",
+                1083
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::new::h7737066592ddc560",
+                961
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                942
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_reverse_range_start::h6884ae25b2268cb1",
+                932
+              ],
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                866
+              ],
+              [
+                "wodenbase::engine::executor::select::eval::try_build_cached_subquery_plan_inner::h25296282d830522a",
+                808
+              ],
+              [
+                "wodenbase::engine::executor::select::materialize_join_source_with_derived::h4aad6296fb2076d3",
+                757
+              ],
+              [
+                "wodenbase::storage::core::raw_leaf_in_bounds_span::h94756d667af7a2f9",
+                742
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize::hbb1384636e0f0372",
+                689
+              ],
+              [
+                "Thread_187135041: wodenbase-blk-1",
+                676
+              ],
+              [
+                "wodenbase::engine::api::QueryResponse::materialize_preserving_precision::hbbfbcd54b0f30dfd",
+                665
+              ],
+              [
+                "Thread_187135174: wodenbase-blk-2",
+                620
+              ],
+              [
+                "Thread_187135173: wodenbase-blk-4",
+                608
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_row::h9d89e95818f8c364",
+                603
+              ],
+              [
+                "Thread_187135175: wodenbase-blk-7",
+                602
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::next_leaf_chunk_row_ids::h19fe20ace02d1797",
+                597
+              ],
+              [
+                "Thread_187135176: wodenbase-blk-6",
+                594
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::physical_read::h53c966e67be78ac3",
+                584
+              ],
+              [
+                "Thread_187135177: wodenbase-blk-5",
+                578
+              ],
+              [
+                "Thread_187135178: wodenbase-blk-8",
+                578
+              ],
+              [
+                "Thread_187135040: wodenbase-blk-0",
+                553
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                547
+              ],
+              [
+                "Thread_187135179: wodenbase-blk-9",
+                539
+              ],
+              [
+                "Thread_187135526: wodenbase-blk-10",
+                534
+              ],
+              [
+                "Thread_187135172: wodenbase-blk-3",
+                513
+              ],
+              [
+                "wodenbase::storage::core::Database::read_row_columns_many_with_handle_and_plan::ha18d4211f90da6c0",
+                498
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_key_upper_bound::h982e194bec789daa",
+                444
+              ],
+              [
+                "_$LT$wodenbase..engine..executor..select..stream..PlanStreamCursor$u20$as$u20$wodenbase..engine..api..ResultCursor$GT$::next_chunk::hb6c9a074e0ec875a",
+                444
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::with_lob::had4f04616a3110c2",
+                441
+              ],
+              [
+                "std::sync::mpsc::Receiver$LT$T$GT$::recv::h232068869f2a08c0",
+                439
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::h4592921fd9f90f4f",
+                438
+              ],
+              [
+                "std::sync::mpmc::array::Channel$LT$T$GT$::recv::_$u7b$$u7b$closure$u7d$$u7d$::h088b153b0ff1d7b7",
+                437
+              ],
+              [
+                "_RNvMs_NtNtCsg55jX0GwzBC_3std6thread6threadNtB4_6Thread4park",
+                436
+              ],
+              [
+                "_dispatch_semaphore_wait_slow",
+                436
+              ],
+              [
+                "_dispatch_sema4_wait",
+                436
+              ],
+              [
+                "semaphore_wait_trap",
+                436
+              ],
+              [
+                "wodenbase::storage::core::HeapFile::read_mvcc_columns_many_cached_with_plan::h97ef8af08f25b414",
+                422
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::with_cached_heap_view_ref::h41677bac2984b9fb",
+                415
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::compact_range_result::h7ef4a577e16f3600",
+                410
+              ],
+              [
+                "core::iter::adapters::try_process::h4b1356d900ee64c8",
+                404
+              ],
+              [
+                "alloc::vec::in_place_collect::from_iter_in_place::h295790fa17c2298b",
+                399
+              ],
+              [
+                "_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::try_fold::h94745c2ac910f94f",
+                394
+              ],
+              [
+                "wodenbase::storage::core::PinnedFrame$LT$P$GT$::with_index_raw_bytes::h338be18711bc054e",
+                384
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::TableProjectionProgram::project_row_owned::h5455c2458d0e86c0",
+                384
+              ],
+              [
+                "wodenbase::engine::executor::select::simple::TableProjectionProgram::project_row::h8a409fcdf2e75e42",
+                382
+              ],
+              [
+                "wodenbase::storage::core::decode_heap_payload_columns_with_plan::h8e4f8ef673587ed8",
+                367
+              ],
+              [
+                "wodenbase::engine::expr_program::ExprNode::eval::h61acca2107c1c836",
+                357
+              ],
+              [
+                "wodenbase::engine::expr_program::CompiledTableExpr::eval::h3049f2da926888a6",
+                345
+              ],
+              [
+                "wodenbase::storage::core::decode_row_schema_columns_into_with_plan_ext_for_layout::hb62a8a369c2926bc",
+                340
+              ]
+            ],
+            "self_hotframes": [
+              [
+                "wodenbase::storage::core::compare_generic_index_key_from_mode::h1572d23e6b3fba57",
+                764
+              ],
+              [
+                "semaphore_wait_trap",
+                436
+              ],
+              [
+                "_platform_memmove",
+                306
+              ],
+              [
+                "_RNvNtNtCsl8K0bEFm1U0_4core3str8converts9from_utf8",
+                183
+              ],
+              [
+                "_platform_memcmp",
+                170
+              ],
+              [
+                "wodenbase::engine::executor::select::row_schema::resolve_linear::h0e87489bc4ead724",
+                166
+              ],
+              [
+                "_$LT$wodenbase..types..Value$u20$as$u20$core..clone..Clone$GT$::clone::h66b6e4690e7e789b",
+                159
+              ],
+              [
+                "mi_malloc_aligned",
+                120
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::validate::check::h02f155cf94bf8a70",
+                110
+              ],
+              [
+                "<deduplicated_symbol>",
+                98
+              ],
+              [
+                "mi_free",
+                95
+              ],
+              [
+                "wodenbase::storage::core::compare_raw_leaf_slot_to_bound_key::h1fbbf554f08e541a",
+                83
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::lookup_frame_ref::h08c9fc57776157f5",
+                73
+              ],
+              [
+                "wodenbase::engine::json::jsonb::JsonbRef::node_len::h3cc19708abb96037",
+                69
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::pin_frame_with_candidate::h5317f17229ef890c",
+                67
+              ],
+              [
+                "wodenbase::storage::core::IndexRangeReverseCursor::fill_one_leaf::h015c9ed9d32551ec",
+                63
+              ],
+              [
+                "_RNvXs4_NtCs1OjIl8oxbrv_5alloc6stringNtB5_6StringNtNtCsl8K0bEFm1U0_4core5clone5Clone5clone",
+                60
+              ],
+              [
+                "_tlv_get_addr",
+                57
+              ],
+              [
+                "_$LT$wodenbase..engine..json..jsonb..ObjectIter$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::next::h6cd1616b36e321ee",
+                46
+              ],
+              [
+                "core::ops::function::FnOnce::call_once::hbb119361d305ed36",
+                44
+              ],
+              [
+                "_RNvCsfLfy6EI15iL_7___rustc14___rust_dealloc",
+                43
+              ],
+              [
+                "_$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h89c7eb9d433123b5",
+                43
+              ],
+              [
+                "wodenbase::storage::core::Database::read_row_columns_many_with_handle_and_plan::ha18d4211f90da6c0",
+                42
+              ],
+              [
+                "wodenbase::storage::core::parse_leaf_payload_header::hb9615d0be2267f87",
+                39
+              ],
+              [
+                "wodenbase::planner::index_residual::covered::h0330815c496b0082",
+                39
+              ],
+              [
+                "wodenbase::engine::executor::vec::batch::ColumnVector::value_at::hf4e3a51d9d89c3fe",
+                39
+              ],
+              [
+                "core::ptr::drop_in_place$LT$wodenbase..types..Value$GT$::hc04c8c86af364756",
+                38
+              ],
+              [
+                "mi_page_thread_collect_to_local",
+                38
+              ],
+              [
+                "madvise",
+                36
+              ],
+              [
+                "wodenbase::engine::expr_program::eval_json_extract::hbbf35bc527c1e8c8",
+                35
+              ],
+              [
+                "_$LT$wodenbase..storage..core..SnapshotIndexRepairFeed$u20$as$u20$wodenbase..storage..core..IndexRepairFeed$GT$::rollback_epoch::h37dd4767e209c11f",
+                31
+              ],
+              [
+                "_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$::from_iter::h176c47472e7a45b5",
+                31
+              ],
+              [
+                "wodenbase::storage::core::parse_raw_internal_route_page::h8cad952c6bcec358",
+                30
+              ],
+              [
+                "wodenbase::storage::core::Frame::read_materialized_index_bytes::h041d8fa36bf10dd2",
+                29
+              ],
+              [
+                "wodenbase_charset::normalize_collation_name::ha2c59c7a5f14e8bb",
+                28
+              ],
+              [
+                "wodenbase::engine::expr_program::ExprNode::eval::h61acca2107c1c836",
+                27
+              ],
+              [
+                "core::ptr::drop_in_place$LT$wodenbase..parser..ast..Expr$GT$::he8cb9bda815610fa",
+                27
+              ],
+              [
+                "_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..clone..Clone$GT$::clone::hab7d4a4781903efb",
+                27
+              ],
+              [
+                "wodenbase::storage::core::BufferPool::with_cached_heap_view_ref::h41677bac2984b9fb",
+                25
+              ],
+              [
+                "wodenbase::storage::core::IndexFile::find_leaf_for_key_upper_bound::h982e194bec789daa",
+                24
+              ]
+            ]
+          }
+        }
+      ],
+      "startup": {
+        "label": "latest_zone_control",
+        "sql_ready_seconds": 0.063,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-10 19:36:33.839] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      "counter_control_before": {
+        "select_compiled_plan_hits": 98,
+        "select_operator_compiles": 102,
+        "Handler_read_rnd_next": 0,
+        "Innodb_rows_read": 103
+      },
+      "counter_control_after": {
+        "select_compiled_plan_hits": 98,
+        "select_operator_compiles": 102,
+        "Handler_read_rnd_next": 0,
+        "Innodb_rows_read": 103
+      },
+      "hint_warnings": [
+        [
+          "Note",
+          1003,
+          "/* select#1 */ SELECT `datasource`.`id`, `latest_metric`.`cpu_usage`, `latest_metric`.`qps`, `latest_metric`.`connections_active` FROM `dbclaw_poc_metricbench`.`datasource` INNER JOIN LATERAL (SELECT JSON_EXTRACT(`datasource_metric`.`data`, '$.\"cpu_usage\"') AS `cpu_usage`, JSON_EXTRACT(`datasource_metric`.`data`, '$.\"qps\"') AS `qps`, JSON_EXTRACT(`datasource_metric`.`data`, '$.\"connections_active\"') AS `connections_active` FROM `dbclaw_poc_metricbench`.`datasource_metric` WHERE ((`datasource_metric`.`datasource_id` = `datasource`.`id`) AND (`datasource_metric`.`metric_type` = 'db_status')) ORDER BY `datasource_metric`.`collected_at` DESC, `datasource_metric`.`id` DESC LIMIT 1) AS `latest_metric` WHERE (`datasource`.`is_deleted` = FALSE)"
+        ]
+      ],
+      "postgresql_oracle_matches": true,
+      "postgresql_plan": [
+        {
+          "Plan": {
+            "Node Type": "Nested Loop",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 0.42,
+            "Total Cost": 432.98,
+            "Plan Rows": 100,
+            "Plan Width": 100,
+            "Actual Startup Time": 0.007,
+            "Actual Total Time": 0.322,
+            "Actual Rows": 100.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Shared Hit Blocks": 402,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datasource",
+                "Alias": "datasource",
+                "Startup Cost": 0.0,
+                "Total Cost": 3.0,
+                "Plan Rows": 100,
+                "Plan Width": 4,
+                "Actual Startup Time": 0.002,
+                "Actual Total Time": 0.007,
+                "Actual Rows": 100.0,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "(NOT is_deleted)",
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 2,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Limit",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 0.42,
+                "Total Cost": 4.28,
+                "Plan Rows": 1,
+                "Plan Width": 112,
+                "Actual Startup Time": 0.003,
+                "Actual Total Time": 0.003,
+                "Actual Rows": 1.0,
+                "Actual Loops": 100,
+                "Disabled": false,
+                "Shared Hit Blocks": 400,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "idx_datasource_metric_latest_lookup",
+                    "Relation Name": "datasource_metric",
+                    "Alias": "datasource_metric",
+                    "Startup Cost": 0.42,
+                    "Total Cost": 39554.33,
+                    "Plan Rows": 10261,
+                    "Plan Width": 112,
+                    "Actual Startup Time": 0.003,
+                    "Actual Total Time": 0.003,
+                    "Actual Rows": 1.0,
+                    "Actual Loops": 100,
+                    "Disabled": false,
+                    "Index Cond": "((datasource_id = datasource.id) AND ((metric_type)::text = 'db_status'::text))",
+                    "Rows Removed by Index Recheck": 0,
+                    "Index Searches": 100,
+                    "Shared Hit Blocks": 400,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.071,
+          "Triggers": [],
+          "Execution Time": 0.329
+        }
+      ],
+      "postgresql_loads": [
+        {
+          "round": 1,
+          "concurrency": 1,
+          "correct": true,
+          "samples": 4243,
+          "elapsed_seconds": 3.001,
+          "operations_per_second": 1413.918,
+          "p50_ms": 0.662,
+          "p95_ms": 0.752,
+          "max_ms": 1.636
+        },
+        {
+          "round": 1,
+          "concurrency": 8,
+          "correct": true,
+          "samples": 8877,
+          "elapsed_seconds": 3.002,
+          "operations_per_second": 2956.752,
+          "p50_ms": 2.581,
+          "p95_ms": 3.591,
+          "max_ms": 6.034
+        }
+      ],
+      "completed": true
+    },
+    "latest_inspection": {
+      "identity": {
+        "wodenbase": {
+          "path": "/tmp/mydb/dbclaw-retest-f27dc78f/wodenbase",
+          "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+          "sha256": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee",
+          "version": "8.0.46-wodenbase-1.0.8-20261210"
+        },
+        "postgresql": {
+          "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+          "sha256": "9db6e7143ea47d44f207b0e979b6da3043002d845f1cf0fb007bff8361791d30"
+        },
+        "wodenbase_source_commit": "843e8e69ca2ac0ec268119e81df9ba5360290b42",
+        "identity_scope": "Observed clean source tree and immutable supplied binary; no rebuild; source revision does not attest build inputs"
+      },
+      "binary_sha256": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee",
+      "queries": [],
+      "loads": [],
+      "profiles": [],
+      "startup": {
+        "label": "latest_inspection",
+        "sql_ready_seconds": 0.1145,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-10 19:37:48.164] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      "row_counts": {
+        "datasource": 100,
+        "datasource_metric": 1026001,
+        "host_metric": 254000
+      },
+      "memory_probes": [
+        {
+          "label": "control",
+          "repeats": 10,
+          "before": [
+            [
+              "memory/wodenbase/storage_scratch",
+              122291,
+              6584,
+              168058289,
+              167796145
+            ]
+          ],
+          "after": [
+            [
+              "memory/wodenbase/storage_scratch",
+              122291,
+              6584,
+              168058289,
+              167796145
+            ]
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "baseline",
+          "repeats": 10,
+          "before": [
+            [
+              "memory/wodenbase/storage_scratch",
+              125885,
+              6776,
+              172282001,
+              172019857
+            ]
+          ],
+          "after": [
+            [
+              "memory/wodenbase/storage_scratch",
+              137865,
+              7416,
+              186361041,
+              186098897
+            ]
+          ],
+          "delta": [
+            11980,
+            640,
+            14079040,
+            14079040
+          ]
+        },
+        {
+          "label": "nozone",
+          "repeats": 10,
+          "before": [
+            [
+              "memory/wodenbase/storage_scratch",
+              137865,
+              7416,
+              186361041,
+              186098897
+            ]
+          ],
+          "after": [
+            [
+              "memory/wodenbase/storage_scratch",
+              137865,
+              7416,
+              186361041,
+              186098897
+            ]
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "label": "baseline",
+          "prefix": "EXPLAIN ",
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "m",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (m.datasource_id=1 AND m.metric_type='db_status')"
+            ]
+          ]
+        },
+        {
+          "label": "baseline",
+          "prefix": "EXPLAIN FORMAT=TREE ",
+          "rows": [
+            [
+              "-> Limit 1\n    -> Index range scan on m using idx_datasource_metric_latest_lookup (cost=1.62 rows=1)  (heap fetch: mrr; planning mrr window: 131072; index condition: (datasource_id,metric_type) >= (const,const) AND (datasource_id,metric_type) <= (const,const); filter: m.datasource_id=1 AND m.metric_type='db_status')"
+            ]
+          ]
+        },
+        {
+          "label": "nozone",
+          "prefix": "EXPLAIN ",
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "m",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (m.datasource_id=1 AND m.metric_type='db_status')"
+            ]
+          ]
+        },
+        {
+          "label": "nozone",
+          "prefix": "EXPLAIN FORMAT=TREE ",
+          "rows": [
+            [
+              "-> Limit 1\n    -> Index range scan on m using idx_datasource_metric_latest_lookup (cost=1.62 rows=1)  (heap fetch: mrr; planning mrr window: 131072; index condition: (datasource_id,metric_type) >= (const,const) AND (datasource_id,metric_type) <= (const,const); filter: m.datasource_id=1 AND m.metric_type='db_status')"
+            ]
+          ]
+        }
+      ],
+      "optimizer_traces": [
+        {
+          "label": "baseline",
+          "rows": [
+            [
+              "{\"model\": \"v2\", \"events\": [{\"stage\": \"planning_started\", \"cbo_epoch\": 4, \"cbo_model\": \"v2\"}, {\"stage\": \"plan_selected\", \"detail\": {\"source\": \"cached_or_specialized_path\", \"cbo_epoch\": 4}}]}"
+            ]
+          ]
+        },
+        {
+          "label": "nozone",
+          "rows": [
+            [
+              "{\"model\": \"v2\", \"events\": [{\"stage\": \"planning_started\", \"cbo_epoch\": 4, \"cbo_model\": \"v2\"}, {\"stage\": \"plan_selected\", \"detail\": {\"source\": \"cached_or_specialized_path\", \"cbo_epoch\": 4}}]}"
+            ]
+          ]
+        }
+      ],
+      "compiled_counters": {
+        "select_compiled_plan_hits": 122,
+        "select_operator_compiles": 133,
+        "Handler_read_rnd_next": 2600,
+        "Innodb_rows_read": 1285305
+      },
+      "completed": true
+    }
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_remaining/report.json",
+      "sha256": "e24dce2fd8b1285c0a913d1fb46e269e756973ececcf7cf582f76175d14f3795",
+      "bytes": 396846
+    },
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_remaining/profile_raw_c1.sample.txt",
+      "sha256": "d74e167bb0845464768086247e009f12dfcd0c060613cb499fc6647ced72c9b4",
+      "bytes": 782977
+    },
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_remaining/profile_raw_c8.sample.txt",
+      "sha256": "745cde396849245c4409e53b7316180bb3fa719ab06d9c3f01566a94d691de27",
+      "bytes": 3626254
+    },
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_zone_control/report.json",
+      "sha256": "75560fabe3703fcaebf35e937e52cd165a343011b1dd269f3f46be50ca22fdae",
+      "bytes": 384901
+    },
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_zone_control/profile_nozone_c1.sample.txt",
+      "sha256": "6c2c9d0140a3899222c7d7303e4fc0ce816d1e1d7d68f6fb172c8223f5adf5ea",
+      "bytes": 910968
+    },
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_zone_control/profile_nozone_c8.sample.txt",
+      "sha256": "f9d281b4144cb6d844671bd81e753c3750c9985dcfaf3fce4c177102e8c09ebb",
+      "bytes": 3482182
+    },
+    {
+      "path": "/tmp/mydb/dbclaw-retest-f27dc78f/dbclaw-metric-benchmark-latest/latest_inspection/report.json",
+      "sha256": "8744b5503e0c8b155c3950f178679fd95f93210778709057242a9694579c5f85",
+      "bytes": 5486
+    },
+    {
+      "path": "scripts/profile_latest_remaining.py",
+      "sha256": "883eecd55deaa46d4404c4cc0f0503ce2ae59d07e0d17059c3341585c186521f"
+    }
+  ],
+  "comparison": {
+    "concurrency_1": {
+      "wodenbase_round_p95_median_ms": 2.334,
+      "postgresql_round_p95_median_ms": 0.738,
+      "ratio_of_round_p95_medians": 3.16260162601626
+    },
+    "concurrency_8": {
+      "wodenbase_round_p95_median_ms": 6.431,
+      "postgresql_round_p95_median_ms": 3.314,
+      "ratio_of_round_p95_medians": 1.9405552202776102
+    }
+  },
+  "historical_diagnostic_baseline": {
+    "identity": {
+      "wodenbase": {
+        "path": "/tmp/mydb/dbclaw-retest-8cdc2355/wodenbase",
+        "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+        "sha256": "ac6bc67a054fc00b72b1a464e94c2a27bd8189dbff8453909b67d461a02979a5"
+      },
+      "postgresql": {
+        "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+        "sha256": "9db6e7143ea47d44f207b0e979b6da3043002d845f1cf0fb007bff8361791d30"
+      },
+      "wodenbase_source_commit": "8cdc2355a6a4088ffc2d19a6e60305e9095df1cd",
+      "identity_scope": "observed clean core source tree plus immutable supplied binary, no rebuild performed"
+    },
+    "loads": [
+      {
+        "label": "core_c1",
+        "concurrency": 1,
+        "sqlalchemy": true,
+        "profiled": false,
+        "correct": true,
+        "samples": 150,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 49.974,
+        "p50_ms": 18.391,
+        "p95_ms": 19.789,
+        "max_ms": 93.473,
+        "worker_counts": [
+          150
+        ],
+        "counter_delta": {
+          "select_compiled_plan_hits": 150,
+          "select_operator_compiles": 15000,
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 30000
+        }
+      },
+      {
+        "label": "core_c8",
+        "concurrency": 8,
+        "sqlalchemy": true,
+        "profiled": false,
+        "correct": true,
+        "samples": 186,
+        "elapsed_seconds": 3.157,
+        "operations_per_second": 58.91,
+        "p50_ms": 142.49,
+        "p95_ms": 164.51,
+        "max_ms": 285.143,
+        "worker_counts": [
+          23,
+          22,
+          23,
+          23,
+          24,
+          25,
+          23,
+          23
+        ],
+        "counter_delta": {
+          "select_compiled_plan_hits": 186,
+          "select_operator_compiles": 18600,
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 37200
+        }
+      }
+    ]
+  },
+  "requested_binary_sha256_at_end": "f27dc78f984ad1a28dd77023997a1038f7a5154ae52549341ece6f3564a11bee"
+}

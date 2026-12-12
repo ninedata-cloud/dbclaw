@@ -1,0 +1,658 @@
+{
+  "queries": [
+    {
+      "label": "literal_point",
+      "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+      "timings_ms": [
+        0.872,
+        0.468,
+        0.325,
+        0.183,
+        0.16
+      ],
+      "plan": {
+        "columns": [
+          "id",
+          "select_type",
+          "table",
+          "partitions",
+          "type",
+          "possible_keys",
+          "key",
+          "key_len",
+          "ref",
+          "rows",
+          "filtered",
+          "Extra"
+        ],
+        "rows": [
+          [
+            1,
+            "SIMPLE",
+            "m",
+            null,
+            "range",
+            "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+            "idx_datasource_metric_latest_lookup",
+            "206",
+            null,
+            1,
+            100.0,
+            "Backward index scan; Using where (m.datasource_id=1 AND m.metric_type='db_status')"
+          ]
+        ]
+      },
+      "rows_returned": 1,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        }
+      ],
+      "median_ms": 0.325
+    },
+    {
+      "label": "typed_constant_point",
+      "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=__TYPED_CONST(1, '[\"Long\",1,null,null,null,null,null,null,2]') AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+      "timings_ms": [
+        243.391,
+        132.764,
+        170.582
+      ],
+      "plan": {
+        "columns": [
+          "id",
+          "select_type",
+          "table",
+          "partitions",
+          "type",
+          "possible_keys",
+          "key",
+          "key_len",
+          "ref",
+          "rows",
+          "filtered",
+          "Extra"
+        ],
+        "rows": [
+          [
+            1,
+            "SIMPLE",
+            "m",
+            null,
+            "ALL",
+            "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+            null,
+            null,
+            null,
+            1009996,
+            33.300000000000004,
+            "Parallel scan; workers=4; Using where (m.datasource_id=__TYPED_CONST(1,'[\"Long\",1,null,null,null,null,null,null,2]') AND m.metric_type='db_status')"
+          ],
+          [
+            2,
+            "SIMPLE",
+            "<exchange>",
+            null,
+            "ALL",
+            "",
+            "",
+            "",
+            "",
+            336329,
+            100.0,
+            "Exchange; workers=4; Using parallel top-K (k=1, workers=4)"
+          ]
+        ]
+      },
+      "rows_returned": 1,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 1026001,
+          "Innodb_rows_read": 1026001
+        },
+        {
+          "Handler_read_rnd_next": 1026001,
+          "Innodb_rows_read": 1026001
+        },
+        {
+          "Handler_read_rnd_next": 1026001,
+          "Innodb_rows_read": 1026001
+        }
+      ],
+      "median_ms": 170.582
+    },
+    {
+      "label": "typed_plus_literal_point",
+      "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=__TYPED_CONST(1, '[\"Long\",1,null,null,null,null,null,null,2]') AND m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+      "timings_ms": [
+        1.294,
+        0.286,
+        0.255
+      ],
+      "plan": {
+        "columns": [
+          "id",
+          "select_type",
+          "table",
+          "partitions",
+          "type",
+          "possible_keys",
+          "key",
+          "key_len",
+          "ref",
+          "rows",
+          "filtered",
+          "Extra"
+        ],
+        "rows": [
+          [
+            1,
+            "SIMPLE",
+            "m",
+            null,
+            "range",
+            "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+            "idx_datasource_metric_latest_lookup",
+            "206",
+            null,
+            4,
+            25.0,
+            "Backward index scan; Using where (m.datasource_id=__TYPED_CONST(1,'[\"Long\",1,null,null,null,null,null,null,2]') AND m.datasource_id=1 AND m.metric_type='db_status')"
+          ]
+        ]
+      },
+      "rows_returned": 1,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 1
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 1
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 1
+        }
+      ],
+      "median_ms": 0.286
+    },
+    {
+      "label": "lateral_json_1",
+      "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=1) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+      "timings_ms": [
+        122.795
+      ],
+      "rows_returned": 1,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 1026001,
+          "Innodb_rows_read": 1026002
+        }
+      ],
+      "median_ms": 122.795
+    },
+    {
+      "label": "lateral_json_5",
+      "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=5) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+      "timings_ms": [
+        591.777
+      ],
+      "rows_returned": 5,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 5130005,
+          "Innodb_rows_read": 5130010
+        }
+      ],
+      "median_ms": 591.777
+    },
+    {
+      "label": "lateral_json_20",
+      "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+      "timings_ms": [
+        2471.213
+      ],
+      "rows_returned": 20,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 20520020,
+          "Innodb_rows_read": 20520120
+        }
+      ],
+      "median_ms": 2471.213
+    },
+    {
+      "label": "lateral_one_plus_literal",
+      "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=1) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+      "timings_ms": [
+        3.998,
+        1.176,
+        0.676
+      ],
+      "rows_returned": 1,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 2
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 2
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 2
+        }
+      ],
+      "median_ms": 1.176
+    },
+    {
+      "label": "lateral_id_only_20",
+      "sql": "SELECT d.id,x.mid FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT m.id AS mid FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+      "timings_ms": [
+        615.082
+      ],
+      "rows_returned": 20,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 20520020,
+          "Innodb_rows_read": 20520120
+        }
+      ],
+      "median_ms": 615.082
+    },
+    {
+      "label": "lateral_json_outside_20",
+      "sql": "SELECT d.id,JSON_EXTRACT(x.data,'$.cpu_usage'),JSON_EXTRACT(x.data,'$.qps'),JSON_EXTRACT(x.data,'$.connections_active') FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT m.data AS data FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+      "timings_ms": [
+        2605.904
+      ],
+      "rows_returned": 20,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 20520020,
+          "Innodb_rows_read": 20520120
+        }
+      ],
+      "median_ms": 2605.904
+    },
+    {
+      "label": "literal_union_100",
+      "sql": "(SELECT 1 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 2 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=2 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 3 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=3 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 4 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=4 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 5 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=5 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 6 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=6 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 7 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=7 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 8 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=8 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 9 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=9 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 10 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=10 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 11 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=11 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 12 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=12 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 13 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=13 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 14 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=14 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 15 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=15 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 16 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=16 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 17 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=17 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 18 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=18 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 19 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=19 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 20 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=20 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 21 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=21 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 22 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=22 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 23 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=23 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 24 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=24 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 25 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=25 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 26 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=26 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 27 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=27 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 28 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=28 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 29 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=29 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 30 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=30 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 31 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=31 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 32 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=32 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 33 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=33 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 34 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=34 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 35 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=35 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 36 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=36 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 37 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=37 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 38 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=38 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 39 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=39 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 40 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=40 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 41 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=41 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 42 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=42 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 43 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=43 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 44 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=44 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 45 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=45 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 46 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=46 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 47 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=47 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 48 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=48 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 49 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=49 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 50 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=50 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 51 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=51 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 52 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=52 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 53 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=53 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 54 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=54 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 55 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=55 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 56 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=56 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 57 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=57 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 58 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=58 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 59 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=59 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 60 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=60 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 61 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=61 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 62 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=62 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 63 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=63 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 64 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=64 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 65 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=65 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 66 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=66 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 67 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=67 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 68 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=68 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 69 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=69 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 70 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=70 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 71 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=71 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 72 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=72 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 73 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=73 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 74 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=74 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 75 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=75 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 76 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=76 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 77 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=77 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 78 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=78 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 79 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=79 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 80 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=80 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 81 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=81 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 82 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=82 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 83 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=83 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 84 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=84 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 85 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=85 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 86 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=86 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 87 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=87 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 88 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=88 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 89 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=89 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 90 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=90 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 91 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=91 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 92 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=92 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 93 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=93 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 94 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=94 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 95 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=95 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 96 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=96 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 97 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=97 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 98 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=98 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 99 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=99 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 100 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=100 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1)",
+      "timings_ms": [
+        67.296,
+        62.322,
+        62.532,
+        73.285,
+        75.334
+      ],
+      "rows_returned": 100,
+      "correct": true,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        },
+        {
+          "Handler_read_rnd_next": 0,
+          "Innodb_rows_read": 0
+        }
+      ],
+      "median_ms": 67.296
+    },
+    {
+      "label": "original_lateral_100_profiled",
+      "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM datasource d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true WHERE d.is_deleted=false",
+      "timings_ms": [],
+      "error": "OperationalError(3024, 'Query execution was interrupted, maximum statement execution time exceeded')",
+      "failed_after_ms": 10029.739,
+      "scan_counters": [
+        {
+          "Handler_read_rnd_next": 64365923,
+          "Innodb_rows_read": 64365923
+        }
+      ]
+    }
+  ],
+  "source_revision": "a17ae15a96384f350591b253378c681888dbf895",
+  "startup": {
+    "label": "latest_diagnosis",
+    "sql_ready_seconds": 0.9802,
+    "index_rebuild_messages": 0,
+    "recovery_log": [
+      "[2026-12-09 16:06:39.486] wodenbase recovery completed: wal_records=44934, redo=5, undo=0, prepared_xa=0"
+    ],
+    "index_redo_fallback_messages": 0
+  },
+  "server_pid": 43511,
+  "metric_rows": 1026001,
+  "profile": {
+    "returncode": 0,
+    "output": "Sampling process 43511 for 2 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 43511 written to file /private/tmp/dbclaw-metric-benchmark-million-v2/latest_cpu_sample.txt\n"
+  },
+  "completed": true,
+  "postgresql_startup": {
+    "label": "latest_diagnosis",
+    "sql_ready_seconds": 0.129,
+    "index_rebuild_messages": 0,
+    "recovery_log": [],
+    "index_redo_fallback_messages": 0
+  },
+  "postgresql_analyze": {
+    "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active\n        FROM datasource d JOIN LATERAL (\n            SELECT m.data['cpu_usage'] AS cpu_usage,m.data['qps'] AS qps,\n                   m.data['connections_active'] AS connections_active\n            FROM datasource_metric m\n            WHERE m.datasource_id=d.id AND m.metric_type='db_status'\n            ORDER BY m.collected_at DESC,m.id DESC LIMIT 1\n        ) x ON true WHERE d.is_deleted=false",
+    "plans": [
+      [
+        {
+          "Plan": {
+            "Node Type": "Nested Loop",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 0.42,
+            "Total Cost": 432.98,
+            "Plan Rows": 100,
+            "Plan Width": 100,
+            "Actual Startup Time": 0.351,
+            "Actual Total Time": 11.143,
+            "Actual Rows": 100.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Shared Hit Blocks": 219,
+            "Shared Read Blocks": 183,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datasource",
+                "Alias": "d",
+                "Startup Cost": 0.0,
+                "Total Cost": 3.0,
+                "Plan Rows": 100,
+                "Plan Width": 4,
+                "Actual Startup Time": 0.071,
+                "Actual Total Time": 0.089,
+                "Actual Rows": 100.0,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "(NOT is_deleted)",
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 2,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Limit",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 0.42,
+                "Total Cost": 4.28,
+                "Plan Rows": 1,
+                "Plan Width": 112,
+                "Actual Startup Time": 0.11,
+                "Actual Total Time": 0.11,
+                "Actual Rows": 1.0,
+                "Actual Loops": 100,
+                "Disabled": false,
+                "Shared Hit Blocks": 219,
+                "Shared Read Blocks": 181,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "idx_datasource_metric_latest_lookup",
+                    "Relation Name": "datasource_metric",
+                    "Alias": "m",
+                    "Startup Cost": 0.42,
+                    "Total Cost": 39550.31,
+                    "Plan Rows": 10260,
+                    "Plan Width": 112,
+                    "Actual Startup Time": 0.11,
+                    "Actual Total Time": 0.11,
+                    "Actual Rows": 1.0,
+                    "Actual Loops": 100,
+                    "Disabled": false,
+                    "Index Cond": "((datasource_id = d.id) AND ((metric_type)::text = 'db_status'::text))",
+                    "Rows Removed by Index Recheck": 0,
+                    "Index Searches": 100,
+                    "Shared Hit Blocks": 219,
+                    "Shared Read Blocks": 181,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 290,
+            "Shared Read Blocks": 35,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 3.643,
+          "Triggers": [],
+          "Execution Time": 11.165
+        }
+      ],
+      [
+        {
+          "Plan": {
+            "Node Type": "Nested Loop",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Inner",
+            "Startup Cost": 0.42,
+            "Total Cost": 432.98,
+            "Plan Rows": 100,
+            "Plan Width": 100,
+            "Actual Startup Time": 0.013,
+            "Actual Total Time": 0.461,
+            "Actual Rows": 100.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Shared Hit Blocks": 402,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datasource",
+                "Alias": "d",
+                "Startup Cost": 0.0,
+                "Total Cost": 3.0,
+                "Plan Rows": 100,
+                "Plan Width": 4,
+                "Actual Startup Time": 0.007,
+                "Actual Total Time": 0.012,
+                "Actual Rows": 100.0,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "(NOT is_deleted)",
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 2,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Limit",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 0.42,
+                "Total Cost": 4.28,
+                "Plan Rows": 1,
+                "Plan Width": 112,
+                "Actual Startup Time": 0.004,
+                "Actual Total Time": 0.004,
+                "Actual Rows": 1.0,
+                "Actual Loops": 100,
+                "Disabled": false,
+                "Shared Hit Blocks": 400,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "idx_datasource_metric_latest_lookup",
+                    "Relation Name": "datasource_metric",
+                    "Alias": "m",
+                    "Startup Cost": 0.42,
+                    "Total Cost": 39550.31,
+                    "Plan Rows": 10260,
+                    "Plan Width": 112,
+                    "Actual Startup Time": 0.004,
+                    "Actual Total Time": 0.004,
+                    "Actual Rows": 1.0,
+                    "Actual Loops": 100,
+                    "Disabled": false,
+                    "Index Cond": "((datasource_id = d.id) AND ((metric_type)::text = 'db_status'::text))",
+                    "Rows Removed by Index Recheck": 0,
+                    "Index Searches": 100,
+                    "Shared Hit Blocks": 400,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.131,
+          "Triggers": [],
+          "Execution Time": 0.475
+        }
+      ]
+    ]
+  },
+  "evidence_checks_passed": true,
+  "diagnostic_script_sha256": "75161c62c5015ac4e0f82d5b4c0cbc604d2edb9cb2c1da0bc1def9a2130e6724"
+}

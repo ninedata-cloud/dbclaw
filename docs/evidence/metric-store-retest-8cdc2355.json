@@ -1,0 +1,2793 @@
+{
+  "date": "2026-12-09",
+  "identity": {
+    "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+    "snapshot_path": "/tmp/mydb/dbclaw-retest-8cdc2355/wodenbase",
+    "sha256": "ac6bc67a054fc00b72b1a464e94c2a27bd8189dbff8453909b67d461a02979a5",
+    "source_commit_observed": "8cdc2355a6a4088ffc2d19a6e60305e9095df1cd",
+    "source_file_mtime_ns": 1796819127257514912,
+    "postgresql_version": "postgres (PostgreSQL) 18.3 (Homebrew)",
+    "test_policy": "same workload and durability settings as original million-v2; new isolated clusters",
+    "requested_path_end_sha256": "ac6bc67a054fc00b72b1a464e94c2a27bd8189dbff8453909b67d461a02979a5",
+    "requested_artifact_unchanged_during_run": true
+  },
+  "binaries": {
+    "wodenbase": {
+      "path": "/tmp/mydb/dbclaw-retest-8cdc2355/wodenbase",
+      "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+      "sha256": "ac6bc67a054fc00b72b1a464e94c2a27bd8189dbff8453909b67d461a02979a5"
+    },
+    "postgresql": {
+      "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+      "sha256": "9db6e7143ea47d44f207b0e979b6da3043002d845f1cf0fb007bff8361791d30"
+    },
+    "wodenbase_source_commit": "8cdc2355a6a4088ffc2d19a6e60305e9095df1cd",
+    "identity_scope": "observed clean core source tree plus immutable supplied binary, no rebuild performed"
+  },
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "cpu_count": 10,
+    "parameters": {
+      "wodenbase_binary": "/private/tmp/mydb/dbclaw-retest-8cdc2355/wodenbase",
+      "postgres_bin": "/opt/homebrew/opt/postgresql@18/bin",
+      "work_dir": "/private/tmp/mydb/dbclaw-retest-8cdc2355/dbclaw-metric-benchmark-latest",
+      "datasource_rows": 1000000,
+      "host_rows": 250000,
+      "sources": 100,
+      "hosts": 25,
+      "batch": 500,
+      "query_seconds": 3.0,
+      "write_rows": 4000,
+      "hot_rows": 10000,
+      "query_timeout": 10.0,
+      "skip_queries": "",
+      "wodenbase_port": 18768,
+      "postgres_port": 18769,
+      "engines": "wodenbase,postgresql"
+    },
+    "cache_policy": "Warm reads after load/ANALYZE; process restarts preserve OS filesystem cache",
+    "scope": "SQLAlchemy Core + async driver; no HTTP, no TimescaleDB, no hard process memory/CPU caps"
+  },
+  "workload_equivalence": {
+    "workload_ast_matches_original": {
+      "canonical": true,
+      "Digest": true,
+      "summary": true,
+      "Benchmark": true
+    },
+    "server_method_changes": [
+      "initialize"
+    ],
+    "change_scope": "Unix socket path fallback only; workload connects via TCP"
+  },
+  "setup_note": {
+    "postgresql": "initial socket path exceeded Darwin length; shortened in same test directory before any database workload",
+    "connections": "TCP unchanged",
+    "resumed_from": "initialized empty PostgreSQL cluster",
+    "resumed_script_sha256": "0f22ac685289cc34c442183f425653f21c875ba26720ba420c0098649e67f562"
+  },
+  "socket_fallback_smoke": {
+    "passed": true,
+    "socket_path": "/private/tmp/mydb/dbclaw-retest-8cdc2355/dbclaw-metric-benchmark-socket-check/pgsocket/.s.PGSQL.18779",
+    "bytes": 101
+  },
+  "wodenbase": {
+    "engine": "wodenbase",
+    "load": [
+      {
+        "samples": 200,
+        "elapsed_seconds": 5.807,
+        "operations_per_second": 34.444,
+        "p50_ms": 103.503,
+        "p95_ms": 131.804,
+        "max_ms": 165.324,
+        "label": "100k",
+        "table": "datasource",
+        "rows": 100000,
+        "rows_per_second": 17221.89,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 50,
+        "elapsed_seconds": 1.75,
+        "operations_per_second": 28.566,
+        "p50_ms": 122.16,
+        "p95_ms": 153.939,
+        "max_ms": 182.3,
+        "label": "100k",
+        "table": "host",
+        "rows": 25000,
+        "rows_per_second": 14282.91,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 1800,
+        "elapsed_seconds": 54.097,
+        "operations_per_second": 33.273,
+        "p50_ms": 106.407,
+        "p95_ms": 139.009,
+        "max_ms": 286.145,
+        "label": "full",
+        "table": "datasource",
+        "rows": 900000,
+        "rows_per_second": 16636.67,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 450,
+        "elapsed_seconds": 15.966,
+        "operations_per_second": 28.185,
+        "p50_ms": 127.636,
+        "p95_ms": 161.433,
+        "max_ms": 221.305,
+        "label": "full",
+        "table": "host",
+        "rows": 225000,
+        "rows_per_second": 14092.73,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      }
+    ],
+    "queries": [
+      {
+        "samples": 2467,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 822.265,
+        "p50_ms": 1.085,
+        "p95_ms": 1.731,
+        "max_ms": 45.171,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 4534,
+        "elapsed_seconds": 3.004,
+        "operations_per_second": 1509.456,
+        "p50_ms": 5.423,
+        "p95_ms": 8.11,
+        "max_ms": 11.091,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 17619,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 5872.356,
+        "p50_ms": 0.155,
+        "p95_ms": 0.202,
+        "max_ms": 33.99,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 30651,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 10214.111,
+        "p50_ms": 0.757,
+        "p95_ms": 0.937,
+        "max_ms": 2.65,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 278,
+        "elapsed_seconds": 3.005,
+        "operations_per_second": 92.511,
+        "p50_ms": 10.249,
+        "p95_ms": 11.52,
+        "max_ms": 40.849,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 842,
+        "elapsed_seconds": 3.036,
+        "operations_per_second": 277.354,
+        "p50_ms": 27.312,
+        "p95_ms": 36.178,
+        "max_ms": 110.97,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 1545,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 514.571,
+        "p50_ms": 1.867,
+        "p95_ms": 2.448,
+        "max_ms": 4.104,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 3734,
+        "elapsed_seconds": 3.005,
+        "operations_per_second": 1242.418,
+        "p50_ms": 6.278,
+        "p95_ms": 7.587,
+        "max_ms": 12.607,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 228,
+        "elapsed_seconds": 3.008,
+        "operations_per_second": 75.801,
+        "p50_ms": 12.767,
+        "p95_ms": 13.822,
+        "max_ms": 35.859,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 257,
+        "elapsed_seconds": 3.055,
+        "operations_per_second": 84.133,
+        "p50_ms": 90.036,
+        "p95_ms": 122.827,
+        "max_ms": 132.844,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 206,
+        "elapsed_seconds": 3.009,
+        "operations_per_second": 68.456,
+        "p50_ms": 13.819,
+        "p95_ms": 15.593,
+        "max_ms": 39.297,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 224,
+        "elapsed_seconds": 3.098,
+        "operations_per_second": 72.307,
+        "p50_ms": 101.455,
+        "p95_ms": 141.065,
+        "max_ms": 145.196,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 10766,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 3588.123,
+        "p50_ms": 0.266,
+        "p95_ms": 0.335,
+        "max_ms": 1.139,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 18654,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 6215.128,
+        "p50_ms": 1.09,
+        "p95_ms": 2.16,
+        "max_ms": 23.995,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 17736,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 5911.239,
+        "p50_ms": 0.16,
+        "p95_ms": 0.205,
+        "max_ms": 0.726,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 28054,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 9348.378,
+        "p50_ms": 0.797,
+        "p95_ms": 1.127,
+        "max_ms": 10.015,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 145,
+        "elapsed_seconds": 3.006,
+        "operations_per_second": 48.242,
+        "p50_ms": 18.634,
+        "p95_ms": 29.428,
+        "max_ms": 77.744,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 179,
+        "elapsed_seconds": 3.172,
+        "operations_per_second": 56.428,
+        "p50_ms": 138.227,
+        "p95_ms": 189.508,
+        "max_ms": 232.677,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 1423,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 474.21,
+        "p50_ms": 1.792,
+        "p95_ms": 3.452,
+        "max_ms": 21.994,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 3540,
+        "elapsed_seconds": 3.006,
+        "operations_per_second": 1177.754,
+        "p50_ms": 6.535,
+        "p95_ms": 7.676,
+        "max_ms": 69.566,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 154,
+        "elapsed_seconds": 3.013,
+        "operations_per_second": 51.106,
+        "p50_ms": 19.116,
+        "p95_ms": 20.345,
+        "max_ms": 40.849,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 245,
+        "elapsed_seconds": 3.068,
+        "operations_per_second": 79.854,
+        "p50_ms": 96.322,
+        "p95_ms": 123.303,
+        "max_ms": 142.585,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 208,
+        "elapsed_seconds": 3.005,
+        "operations_per_second": 69.213,
+        "p50_ms": 13.519,
+        "p95_ms": 15.069,
+        "max_ms": 40.091,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 224,
+        "elapsed_seconds": 3.092,
+        "operations_per_second": 72.453,
+        "p50_ms": 98.014,
+        "p95_ms": 141.426,
+        "max_ms": 266.668,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      }
+    ],
+    "writes": [
+      {
+        "samples": 4000,
+        "elapsed_seconds": 24.897,
+        "operations_per_second": 160.663,
+        "p50_ms": 5.98,
+        "p95_ms": 7.133,
+        "max_ms": 54.842,
+        "table": "datasource",
+        "concurrency": 1,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 160.66,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.955,
+        "operations_per_second": 446.684,
+        "p50_ms": 8.235,
+        "p95_ms": 12.627,
+        "max_ms": 245.571,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 446.68,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 4.379,
+        "operations_per_second": 913.412,
+        "p50_ms": 8.319,
+        "p95_ms": 11.97,
+        "max_ms": 19.316,
+        "table": "datasource",
+        "concurrency": 8,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 913.41,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.911,
+        "operations_per_second": 448.879,
+        "p50_ms": 8.233,
+        "p95_ms": 11.321,
+        "max_ms": 155.962,
+        "table": "host",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 448.88,
+        "errors": []
+      },
+      {
+        "samples": 100,
+        "elapsed_seconds": 0.698,
+        "operations_per_second": 143.325,
+        "p50_ms": 24.09,
+        "p95_ms": 30.151,
+        "max_ms": 45.799,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 100,
+        "label": "pre_crash_hot_wal",
+        "acknowledged_rows": 10000,
+        "rows_per_second": 14332.47,
+        "errors": []
+      }
+    ],
+    "verification": [
+      {
+        "label": "before_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 26.925,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "before_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 7.322,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 26.995,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 8.809,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 27.873,
+        "expected": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "actual": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 7.786,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      }
+    ],
+    "starts": [
+      {
+        "label": "initial",
+        "sql_ready_seconds": 2.1718,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-09 20:42:00.867] wodenbase recovery completed: wal_records=0, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      {
+        "label": "clean_restart",
+        "sql_ready_seconds": 0.9159,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-09 20:45:54.990] wodenbase recovery completed: wal_records=183288, redo=8, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0,
+        "first_metric_query_seconds": 0.0063,
+        "first_metric_query_passed": true
+      },
+      {
+        "label": "crash_restart",
+        "sql_ready_seconds": 1.9186,
+        "index_rebuild_messages": 5,
+        "recovery_log": [
+          "[2026-12-09 20:46:34.138] wodenbase recovery completed: wal_records=2365, redo=1464, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 5,
+        "first_metric_query_seconds": 0.0064,
+        "first_metric_query_passed": true
+      }
+    ],
+    "launch_settings": {
+      "WB_MEMORY_TARGET": "2147483648",
+      "WB_DURABILITY": "strict",
+      "WB_WAL_SYNC_METHOD": "fullfsync"
+    },
+    "version": "8.0.46-wodenbase-1.0.8-20261209",
+    "settings": {
+      "wb_durability": [],
+      "wb_wal_sync_method": [
+        [
+          "wb_wal_sync_method",
+          "fullfsync"
+        ]
+      ],
+      "wb_memory_target_mb": [
+        [
+          "wb_memory_target_mb",
+          "2147483648"
+        ]
+      ],
+      "transaction_isolation": [
+        [
+          "transaction_isolation",
+          "READ-COMMITTED"
+        ]
+      ]
+    },
+    "mean_payload_bytes_sample": 437.57,
+    "query_sql": {
+      "latest_by_id": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.metric_type = %s ORDER BY datasource_metric.id DESC \n LIMIT %s",
+      "latest_by_time": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.metric_type = %s ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT %s",
+      "latest_batch": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT JSON_EXTRACT(datasource_metric.data, %s) AS cpu_usage, JSON_EXTRACT(datasource_metric.data, %s) AS qps, JSON_EXTRACT(datasource_metric.data, %s) AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = %s ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT %s) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+      "history_ds_1h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.collected_at >= %s ORDER BY datasource_metric.collected_at DESC \n LIMIT %s",
+      "history_ds_24h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.collected_at >= %s ORDER BY datasource_metric.collected_at DESC \n LIMIT %s",
+      "history_host_24h": "SELECT host_metric.id, host_metric.host_id, host_metric.cpu_usage, host_metric.memory_usage, host_metric.disk_usage, host_metric.data, host_metric.collected_at, host_metric.created_at, host_metric.updated_at \nFROM host_metric \nWHERE host_metric.host_id = %s AND host_metric.collected_at >= %s ORDER BY host_metric.collected_at DESC \n LIMIT %s"
+    },
+    "query_plans": {
+      "100k": {
+        "latest_by_id": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "ref",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              "const,const",
+              1000,
+              100.0,
+              "Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status'); Using top-K (k=1)"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status')"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "PRIMARY",
+              "dbclaw_poc_metricbench.datasource",
+              null,
+              "ALL",
+              "",
+              "",
+              "",
+              "",
+              100,
+              100.0,
+              null
+            ],
+            [
+              2,
+              "PRIMARY",
+              "latest_metric",
+              null,
+              "DEPENDENT",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "LATERAL derived: latest_metric; access path chosen after binding each outer row"
+            ],
+            [
+              3,
+              "DEPENDENT DERIVED",
+              "dbclaw_poc_metricbench.datasource_metric",
+              null,
+              "DEPENDENT",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "LATERAL; access path chosen after binding each outer row; WHERE datasource_metric.datasource_id=datasource.id AND datasource_metric.metric_type='db_status'; ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC; LIMIT 1"
+            ]
+          ]
+        },
+        "history_ds_1h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "ref",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "4",
+              "const",
+              1000,
+              5.872428384399316,
+              "Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2026-01-01 15:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "ref",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "4",
+              "const",
+              1000,
+              100.0,
+              "Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2025-12-31 16:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "host_metric",
+              null,
+              "ref",
+              "idx_host_metric_host_id_collected_at,ix_host_metric_collected_at,ix_host_metric_host_id",
+              "ix_host_metric_host_id",
+              "4",
+              "const",
+              1000,
+              100.0,
+              "Using where (host_metric.host_id=18 AND host_metric.collected_at>='2025-12-31 16:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        }
+      },
+      "full": {
+        "latest_by_id": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "PRIMARY",
+              "13",
+              null,
+              16384,
+              0.01,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status')"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status')"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "PRIMARY",
+              "dbclaw_poc_metricbench.datasource",
+              null,
+              "ALL",
+              "",
+              "",
+              "",
+              "",
+              100,
+              100.0,
+              null
+            ],
+            [
+              2,
+              "PRIMARY",
+              "latest_metric",
+              null,
+              "DEPENDENT",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "LATERAL derived: latest_metric; access path chosen after binding each outer row"
+            ],
+            [
+              3,
+              "DEPENDENT DERIVED",
+              "dbclaw_poc_metricbench.datasource_metric",
+              null,
+              "DEPENDENT",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "LATERAL; access path chosen after binding each outer row; WHERE datasource_metric.datasource_id=datasource.id AND datasource_metric.metric_type='db_status'; ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC; LIMIT 1"
+            ]
+          ]
+        },
+        "history_ds_1h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "ix_datasource_metric_collected_at",
+              "5",
+              null,
+              1869,
+              0.9955484972217712,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2026-01-07 21:39:01')"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "index_merge",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup,ix_datasource_metric_collected_at",
+              "4,5",
+              null,
+              1626,
+              100.0,
+              "Using intersect(idx_datasource_metric_latest_lookup,ix_datasource_metric_collected_at); Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2026-01-06 22:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "host_metric",
+              null,
+              "range",
+              "idx_host_metric_host_id_collected_at,ix_host_metric_collected_at,ix_host_metric_host_id",
+              "idx_host_metric_host_id_collected_at",
+              "9",
+              null,
+              1000,
+              100.0,
+              "Backward index scan; Using where (host_metric.host_id=18 AND host_metric.collected_at>='2026-01-06 22:39:01')"
+            ]
+          ]
+        }
+      }
+    },
+    "clean_shutdown_seconds": 0.1185,
+    "data_directory_allocated_bytes_after_shutdown": 2282045440,
+    "recovery_index_reads": [
+      {
+        "label": "after_clean_restart",
+        "successful_checks": 51,
+        "known_slow_queries_skipped": [],
+        "errors": []
+      },
+      {
+        "label": "after_crash_restart",
+        "successful_checks": 51,
+        "known_slow_queries_skipped": [],
+        "errors": []
+      }
+    ],
+    "uncommitted_probe": {
+      "insert_id": 1022101,
+      "updated_id": 1
+    },
+    "acknowledged_ids_file": "acknowledged_ids.json",
+    "post_recovery_pk_and_write_passed": true,
+    "completed": true,
+    "correctness_passed": true,
+    "query_error_count": 0
+  },
+  "postgresql": {
+    "engine": "postgresql",
+    "load": [
+      {
+        "samples": 200,
+        "elapsed_seconds": 6.266,
+        "operations_per_second": 31.916,
+        "p50_ms": 108.856,
+        "p95_ms": 164.285,
+        "max_ms": 215.261,
+        "label": "100k",
+        "table": "datasource",
+        "rows": 100000,
+        "rows_per_second": 15958.07,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 50,
+        "elapsed_seconds": 1.938,
+        "operations_per_second": 25.799,
+        "p50_ms": 135.797,
+        "p95_ms": 193.786,
+        "max_ms": 205.213,
+        "label": "100k",
+        "table": "host",
+        "rows": 25000,
+        "rows_per_second": 12899.32,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 1800,
+        "elapsed_seconds": 57.702,
+        "operations_per_second": 31.195,
+        "p50_ms": 112.195,
+        "p95_ms": 177.602,
+        "max_ms": 244.16,
+        "label": "full",
+        "table": "datasource",
+        "rows": 900000,
+        "rows_per_second": 15597.39,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 450,
+        "elapsed_seconds": 17.478,
+        "operations_per_second": 25.747,
+        "p50_ms": 136.075,
+        "p95_ms": 201.934,
+        "max_ms": 259.389,
+        "label": "full",
+        "table": "host",
+        "rows": 225000,
+        "rows_per_second": 12873.41,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      }
+    ],
+    "queries": [
+      {
+        "samples": 28215,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 9403.936,
+        "p50_ms": 0.103,
+        "p95_ms": 0.122,
+        "max_ms": 0.914,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 64585,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 21524.702,
+        "p50_ms": 0.354,
+        "p95_ms": 0.47,
+        "max_ms": 3.063,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 27127,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 9041.713,
+        "p50_ms": 0.106,
+        "p95_ms": 0.13,
+        "max_ms": 0.763,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 63721,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 21236.088,
+        "p50_ms": 0.357,
+        "p95_ms": 0.491,
+        "max_ms": 1.563,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 4212,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 1403.727,
+        "p50_ms": 0.684,
+        "p95_ms": 0.767,
+        "max_ms": 1.522,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 11469,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 3820.191,
+        "p50_ms": 2.002,
+        "p95_ms": 2.686,
+        "max_ms": 11.003,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 6090,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 2029.476,
+        "p50_ms": 0.461,
+        "p95_ms": 0.623,
+        "max_ms": 2.824,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 8415,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 2802.353,
+        "p50_ms": 2.736,
+        "p95_ms": 3.41,
+        "max_ms": 8.319,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 231,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 76.948,
+        "p50_ms": 15.207,
+        "p95_ms": 16.362,
+        "max_ms": 32.235,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 456,
+        "elapsed_seconds": 3.041,
+        "operations_per_second": 149.972,
+        "p50_ms": 47.626,
+        "p95_ms": 83.423,
+        "max_ms": 89.314,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 398,
+        "elapsed_seconds": 3.008,
+        "operations_per_second": 132.327,
+        "p50_ms": 6.784,
+        "p95_ms": 8.361,
+        "max_ms": 32.409,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 344,
+        "elapsed_seconds": 3.045,
+        "operations_per_second": 112.966,
+        "p50_ms": 58.314,
+        "p95_ms": 108.148,
+        "max_ms": 153.011,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 24446,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 8148.064,
+        "p50_ms": 0.108,
+        "p95_ms": 0.144,
+        "max_ms": 37.161,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 53545,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 17844.701,
+        "p50_ms": 0.395,
+        "p95_ms": 0.654,
+        "max_ms": 12.278,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 25492,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 8496.591,
+        "p50_ms": 0.108,
+        "p95_ms": 0.148,
+        "max_ms": 12.066,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 35986,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 11989.294,
+        "p50_ms": 0.46,
+        "p95_ms": 1.465,
+        "max_ms": 123.794,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 4078,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 1359.184,
+        "p50_ms": 0.701,
+        "p95_ms": 0.797,
+        "max_ms": 2.158,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 9711,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 3235.1,
+        "p50_ms": 2.323,
+        "p95_ms": 3.531,
+        "max_ms": 6.462,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 6132,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 2043.549,
+        "p50_ms": 0.466,
+        "p95_ms": 0.547,
+        "max_ms": 7.207,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 8576,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 2856.544,
+        "p50_ms": 2.739,
+        "p95_ms": 3.153,
+        "max_ms": 6.477,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 412,
+        "elapsed_seconds": 3.006,
+        "operations_per_second": 137.062,
+        "p50_ms": 6.629,
+        "p95_ms": 8.99,
+        "max_ms": 58.11,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 448,
+        "elapsed_seconds": 3.03,
+        "operations_per_second": 147.836,
+        "p50_ms": 47.932,
+        "p95_ms": 84.655,
+        "max_ms": 86.618,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 390,
+        "elapsed_seconds": 3.008,
+        "operations_per_second": 129.659,
+        "p50_ms": 6.82,
+        "p95_ms": 8.319,
+        "max_ms": 34.833,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 328,
+        "elapsed_seconds": 3.034,
+        "operations_per_second": 108.096,
+        "p50_ms": 61.557,
+        "p95_ms": 114.283,
+        "max_ms": 125.838,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      }
+    ],
+    "writes": [
+      {
+        "samples": 4000,
+        "elapsed_seconds": 22.218,
+        "operations_per_second": 180.037,
+        "p50_ms": 5.178,
+        "p95_ms": 6.751,
+        "max_ms": 69.913,
+        "table": "datasource",
+        "concurrency": 1,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 180.04,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.724,
+        "operations_per_second": 458.495,
+        "p50_ms": 8.318,
+        "p95_ms": 12.073,
+        "max_ms": 35.556,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 458.5,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 4.618,
+        "operations_per_second": 866.199,
+        "p50_ms": 8.362,
+        "p95_ms": 12.551,
+        "max_ms": 163.042,
+        "table": "datasource",
+        "concurrency": 8,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 866.2,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.789,
+        "operations_per_second": 455.127,
+        "p50_ms": 8.273,
+        "p95_ms": 12.101,
+        "max_ms": 39.514,
+        "table": "host",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 455.13,
+        "errors": []
+      },
+      {
+        "samples": 100,
+        "elapsed_seconds": 0.724,
+        "operations_per_second": 138.17,
+        "p50_ms": 26.11,
+        "p95_ms": 41.242,
+        "max_ms": 47.155,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 100,
+        "label": "pre_crash_hot_wal",
+        "acknowledged_rows": 10000,
+        "rows_per_second": 13817.04,
+        "errors": []
+      }
+    ],
+    "verification": [
+      {
+        "label": "before_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 22.856,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "before_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 6.339,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 23.109,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 6.41,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 23.573,
+        "expected": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "actual": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 6.415,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      }
+    ],
+    "starts": [
+      {
+        "label": "initial",
+        "sql_ready_seconds": 0.127,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0
+      },
+      {
+        "label": "clean_restart",
+        "sql_ready_seconds": 0.1179,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0,
+        "first_metric_query_seconds": 0.0147,
+        "first_metric_query_passed": true
+      },
+      {
+        "label": "crash_restart",
+        "sql_ready_seconds": 0.2729,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "2026-12-09 20:55:14.705 CST [94268] LOG:  redo done at 0/5ADD2680 system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.01 s"
+        ],
+        "index_redo_fallback_messages": 0,
+        "first_metric_query_seconds": 0.0082,
+        "first_metric_query_passed": true
+      }
+    ],
+    "version": "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+    "settings": {
+      "shared_buffers": "1GB",
+      "work_mem": "16MB",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "full_page_writes": "on",
+      "wal_sync_method": "fsync_writethrough",
+      "max_parallel_workers_per_gather": "2",
+      "jit": "off"
+    },
+    "mean_payload_bytes_sample": 437.57,
+    "query_sql": {
+      "latest_by_id": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.metric_type = $2::VARCHAR ORDER BY datasource_metric.id DESC \n LIMIT $3::INTEGER",
+      "latest_by_time": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.metric_type = $2::VARCHAR ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT $3::INTEGER",
+      "latest_batch": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource JOIN LATERAL (SELECT datasource_metric.data[$1::TEXT] AS cpu_usage, datasource_metric.data[$2::TEXT] AS qps, datasource_metric.data[$3::TEXT] AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = $4::VARCHAR ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT $5::INTEGER) AS latest_metric ON true \nWHERE datasource.is_deleted = false",
+      "history_ds_1h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.collected_at >= $2::TIMESTAMP WITH TIME ZONE ORDER BY datasource_metric.collected_at DESC \n LIMIT $3::INTEGER",
+      "history_ds_24h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.collected_at >= $2::TIMESTAMP WITH TIME ZONE ORDER BY datasource_metric.collected_at DESC \n LIMIT $3::INTEGER",
+      "history_host_24h": "SELECT host_metric.id, host_metric.host_id, host_metric.cpu_usage, host_metric.memory_usage, host_metric.disk_usage, host_metric.data, host_metric.collected_at, host_metric.created_at, host_metric.updated_at \nFROM host_metric \nWHERE host_metric.host_id = $1::INTEGER AND host_metric.collected_at >= $2::TIMESTAMP WITH TIME ZONE ORDER BY host_metric.collected_at DESC \n LIMIT $3::INTEGER"
+    },
+    "query_plans": {
+      "100k": {
+        "latest_by_id": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..26.15 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan Backward using datasource_metric_pkey on datasource_metric  (cost=0.42..25215.78 rows=980 width=660)"
+            ],
+            [
+              "        Filter: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..4.28 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..3783.84 rows=980 width=660)"
+            ],
+            [
+              "        Index Cond: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Nested Loop  (cost=0.42..53.13 rows=10 width=100)"
+            ],
+            [
+              "  ->  Seq Scan on datasource  (cost=0.00..10.20 rows=10 width=4)"
+            ],
+            [
+              "        Filter: (NOT is_deleted)"
+            ],
+            [
+              "  ->  Limit  (cost=0.42..4.27 rows=1 width=112)"
+            ],
+            [
+              "        ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..3856.23 rows=1000 width=112)"
+            ],
+            [
+              "              Index Cond: ((datasource_id = datasource.id) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "history_ds_1h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=241.18..241.34 rows=61 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=241.18..241.34 rows=61 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=9.45..239.37 rows=61 width=660)"
+            ],
+            [
+              "              Recheck Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-01 15:39:01+00'::timestamp with time zone))"
+            ],
+            [
+              "              ->  Bitmap Index Scan on idx_datasource_metric_composite  (cost=0.00..9.44 rows=61 width=0)"
+            ],
+            [
+              "                    Index Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-01 15:39:01+00'::timestamp with time zone))"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=2902.87..2905.32 rows=980 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=2902.87..2905.32 rows=980 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=11.89..2854.18 rows=980 width=660)"
+            ],
+            [
+              "              Recheck Cond: (datasource_id = 18)"
+            ],
+            [
+              "              Filter: (collected_at >= '2025-12-31 16:39:01+00'::timestamp with time zone)"
+            ],
+            [
+              "              ->  Bitmap Index Scan on ix_datasource_metric_datasource_id  (cost=0.00..11.64 rows=980 width=0)"
+            ],
+            [
+              "                    Index Cond: (datasource_id = 18)"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=1883.32..1885.82 rows=1000 width=666)"
+            ],
+            [
+              "  ->  Sort  (cost=1883.32..1885.82 rows=1000 width=666)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on host_metric  (cost=16.04..1833.49 rows=1000 width=666)"
+            ],
+            [
+              "              Recheck Cond: (host_id = 18)"
+            ],
+            [
+              "              Filter: (collected_at >= '2025-12-31 16:39:01+00'::timestamp with time zone)"
+            ],
+            [
+              "              ->  Bitmap Index Scan on ix_host_metric_host_id  (cost=0.00..15.79 rows=1000 width=0)"
+            ],
+            [
+              "                    Index Cond: (host_id = 18)"
+            ]
+          ]
+        }
+      },
+      "full": {
+        "latest_by_id": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..25.73 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan Backward using datasource_metric_pkey on datasource_metric  (cost=0.42..252262.12 rows=9967 width=660)"
+            ],
+            [
+              "        Filter: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..4.28 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..38428.54 rows=9967 width=660)"
+            ],
+            [
+              "        Index Cond: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Nested Loop  (cost=0.42..432.95 rows=100 width=100)"
+            ],
+            [
+              "  ->  Seq Scan on datasource  (cost=0.00..3.00 rows=100 width=4)"
+            ],
+            [
+              "        Filter: (NOT is_deleted)"
+            ],
+            [
+              "  ->  Limit  (cost=0.42..4.28 rows=1 width=112)"
+            ],
+            [
+              "        ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..38545.19 rows=10000 width=112)"
+            ],
+            [
+              "              Index Cond: ((datasource_id = datasource.id) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "history_ds_1h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=231.72..231.86 rows=56 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=231.72..231.86 rows=56 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=9.42..230.09 rows=56 width=660)"
+            ],
+            [
+              "              Recheck Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-07 21:39:01+00'::timestamp with time zone))"
+            ],
+            [
+              "              ->  Bitmap Index Scan on idx_datasource_metric_composite  (cost=0.00..9.41 rows=56 width=0)"
+            ],
+            [
+              "                    Index Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-07 21:39:01+00'::timestamp with time zone))"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=5290.91..5293.41 rows=1000 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=5290.91..5294.47 rows=1424 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=71.45..5216.32 rows=1424 width=660)"
+            ],
+            [
+              "              Recheck Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-06 22:39:01+00'::timestamp with time zone))"
+            ],
+            [
+              "              ->  Bitmap Index Scan on idx_datasource_metric_composite  (cost=0.00..71.09 rows=1424 width=0)"
+            ],
+            [
+              "                    Index Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-06 22:39:01+00'::timestamp with time zone))"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..3125.38 rows=1000 width=668)"
+            ],
+            [
+              "  ->  Index Scan Backward using ix_host_metric_collected_at on host_metric  (cost=0.42..4609.74 rows=1475 width=668)"
+            ],
+            [
+              "        Index Cond: (collected_at >= '2026-01-06 22:39:01+00'::timestamp with time zone)"
+            ],
+            [
+              "        Filter: (host_id = 18)"
+            ]
+          ]
+        }
+      }
+    },
+    "clean_shutdown_seconds": 3.8,
+    "data_directory_allocated_bytes_after_shutdown": 2788220928,
+    "recovery_index_reads": [
+      {
+        "label": "after_clean_restart",
+        "successful_checks": 51,
+        "known_slow_queries_skipped": [],
+        "errors": []
+      },
+      {
+        "label": "after_crash_restart",
+        "successful_checks": 51,
+        "known_slow_queries_skipped": [],
+        "errors": []
+      }
+    ],
+    "uncommitted_probe": {
+      "insert_id": 1022101,
+      "updated_id": 1
+    },
+    "acknowledged_ids_file": "acknowledged_ids.json",
+    "post_recovery_pk_and_write_passed": true,
+    "completed": true,
+    "correctness_passed": true,
+    "query_error_count": 0
+  },
+  "orm_supplement": {
+    "wodenbase": {
+      "engine": "wodenbase",
+      "rows": 4000,
+      "concurrency": 8,
+      "startup": {
+        "label": "orm_insert_supplement",
+        "sql_ready_seconds": 0.9659,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-09 20:57:05.765] wodenbase recovery completed: wal_records=2409, redo=4, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      "samples": 4000,
+      "elapsed_seconds": 4.554,
+      "operations_per_second": 878.266,
+      "p50_ms": 8.393,
+      "p95_ms": 12.346,
+      "max_ms": 83.352,
+      "rows_per_second": 878.27,
+      "statements": {
+        "INSERT": 4000,
+        "SELECT": 4000
+      },
+      "expected": {
+        "rows": 4000,
+        "sha256_xor": "2fce4a0cadddce958370608be7fcd4a707340c91e89d0cab80daa1c0e00e38fe",
+        "sha256_sum": "e54a0d9e565a387d0ee534255a0f92cb45307827fd559892156c674c183f65fc"
+      },
+      "actual": {
+        "rows": 4000,
+        "sha256_xor": "2fce4a0cadddce958370608be7fcd4a707340c91e89d0cab80daa1c0e00e38fe",
+        "sha256_sum": "e54a0d9e565a387d0ee534255a0f92cb45307827fd559892156c674c183f65fc"
+      },
+      "correctness_passed": true
+    },
+    "postgresql": {
+      "engine": "postgresql",
+      "rows": 4000,
+      "concurrency": 8,
+      "startup": {
+        "label": "orm_insert_supplement",
+        "sql_ready_seconds": 0.1131,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0
+      },
+      "samples": 4000,
+      "elapsed_seconds": 4.497,
+      "operations_per_second": 889.487,
+      "p50_ms": 8.473,
+      "p95_ms": 12.569,
+      "max_ms": 38.231,
+      "rows_per_second": 889.49,
+      "statements": {
+        "INSERT": 4000
+      },
+      "expected": {
+        "rows": 4000,
+        "sha256_xor": "6c4eebaaa11ec52d6ab48d25c1dd1ba7bfa5d9f793d6b3c7fb066f4c1e70fbd3",
+        "sha256_sum": "50bf8afe4ea47a5b8c31f60c6893fbedb4aceea8f452ae9d23b2f109ef231b41"
+      },
+      "actual": {
+        "rows": 4000,
+        "sha256_xor": "6c4eebaaa11ec52d6ab48d25c1dd1ba7bfa5d9f793d6b3c7fb066f4c1e70fbd3",
+        "sha256_sum": "50bf8afe4ea47a5b8c31f60c6893fbedb4aceea8f452ae9d23b2f109ef231b41"
+      },
+      "correctness_passed": true
+    }
+  },
+  "cross_engine": [
+    {
+      "label": "before_restart",
+      "table": "datasource",
+      "rows": 1012000,
+      "passed": true
+    },
+    {
+      "label": "before_restart",
+      "table": "host",
+      "rows": 254000,
+      "passed": true
+    },
+    {
+      "label": "after_clean_restart",
+      "table": "datasource",
+      "rows": 1012000,
+      "passed": true
+    },
+    {
+      "label": "after_clean_restart",
+      "table": "host",
+      "rows": 254000,
+      "passed": true
+    },
+    {
+      "label": "after_crash_restart",
+      "table": "datasource",
+      "rows": 1022000,
+      "passed": true
+    },
+    {
+      "label": "after_crash_restart",
+      "table": "host",
+      "rows": 254000,
+      "passed": true
+    }
+  ],
+  "matches_original_six_business_digests": true,
+  "latest_diagnosis": {
+    "queries": [
+      {
+        "label": "literal_point",
+        "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+        "timings_ms": [
+          0.82,
+          0.179,
+          0.199,
+          0.172,
+          0.21
+        ],
+        "plan": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "m",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (m.datasource_id=1 AND m.metric_type='db_status')"
+            ]
+          ]
+        },
+        "rows_returned": 1,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          }
+        ],
+        "median_ms": 0.199
+      },
+      {
+        "label": "typed_constant_point",
+        "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=__TYPED_CONST(1, '[\"Long\",1,null,null,null,null,null,null,2]') AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+        "timings_ms": [
+          0.969,
+          0.196,
+          0.193
+        ],
+        "plan": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "m",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (m.datasource_id=__TYPED_CONST(1,'[\"Long\",1,null,null,null,null,null,null,2]') AND m.metric_type='db_status')"
+            ]
+          ]
+        },
+        "rows_returned": 1,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 1
+          }
+        ],
+        "median_ms": 0.196
+      },
+      {
+        "label": "typed_plus_literal_point",
+        "sql": "SELECT 1,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=__TYPED_CONST(1, '[\"Long\",1,null,null,null,null,null,null,2]') AND m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1",
+        "timings_ms": [
+          65.711,
+          11.238,
+          10.061
+        ],
+        "plan": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "m",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (m.datasource_id=__TYPED_CONST(1,'[\"Long\",1,null,null,null,null,null,null,2]') AND m.datasource_id=1 AND m.metric_type='db_status')"
+            ]
+          ]
+        },
+        "rows_returned": 1,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 10261
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 10261
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 10261
+          }
+        ],
+        "median_ms": 11.238
+      },
+      {
+        "label": "lateral_json_1",
+        "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=1) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+        "timings_ms": [
+          12.08
+        ],
+        "rows_returned": 1,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 2
+          }
+        ],
+        "median_ms": 12.08
+      },
+      {
+        "label": "lateral_json_5",
+        "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=5) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+        "timings_ms": [
+          6.267
+        ],
+        "rows_returned": 5,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 10
+          }
+        ],
+        "median_ms": 6.267
+      },
+      {
+        "label": "lateral_json_20",
+        "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+        "timings_ms": [
+          18.036
+        ],
+        "rows_returned": 20,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 120
+          }
+        ],
+        "median_ms": 18.036
+      },
+      {
+        "label": "lateral_one_plus_literal",
+        "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=1) d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+        "timings_ms": [
+          2.121,
+          1.026,
+          0.946
+        ],
+        "rows_returned": 1,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 2
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 2
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 2
+          }
+        ],
+        "median_ms": 1.026
+      },
+      {
+        "label": "lateral_id_only_20",
+        "sql": "SELECT d.id,x.mid FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT m.id AS mid FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+        "timings_ms": [
+          7.169
+        ],
+        "rows_returned": 20,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 100
+          }
+        ],
+        "median_ms": 7.169
+      },
+      {
+        "label": "lateral_json_outside_20",
+        "sql": "SELECT d.id,JSON_EXTRACT(x.data,'$.cpu_usage'),JSON_EXTRACT(x.data,'$.qps'),JSON_EXTRACT(x.data,'$.connections_active') FROM (SELECT id FROM datasource WHERE is_deleted=false AND id<=20) d JOIN LATERAL (SELECT m.data AS data FROM datasource_metric m WHERE m.datasource_id=d.id  AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true",
+        "timings_ms": [
+          20.941
+        ],
+        "rows_returned": 20,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 120
+          }
+        ],
+        "median_ms": 20.941
+      },
+      {
+        "label": "literal_union_100",
+        "sql": "(SELECT 1 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=1 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 2 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=2 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 3 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=3 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 4 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=4 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 5 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=5 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 6 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=6 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 7 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=7 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 8 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=8 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 9 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=9 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 10 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=10 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 11 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=11 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 12 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=12 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 13 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=13 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 14 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=14 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 15 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=15 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 16 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=16 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 17 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=17 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 18 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=18 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 19 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=19 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 20 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=20 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 21 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=21 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 22 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=22 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 23 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=23 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 24 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=24 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 25 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=25 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 26 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=26 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 27 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=27 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 28 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=28 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 29 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=29 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 30 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=30 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 31 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=31 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 32 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=32 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 33 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=33 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 34 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=34 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 35 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=35 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 36 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=36 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 37 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=37 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 38 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=38 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 39 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=39 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 40 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=40 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 41 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=41 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 42 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=42 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 43 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=43 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 44 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=44 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 45 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=45 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 46 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=46 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 47 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=47 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 48 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=48 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 49 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=49 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 50 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=50 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 51 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=51 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 52 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=52 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 53 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=53 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 54 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=54 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 55 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=55 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 56 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=56 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 57 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=57 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 58 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=58 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 59 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=59 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 60 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=60 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 61 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=61 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 62 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=62 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 63 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=63 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 64 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=64 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 65 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=65 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 66 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=66 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 67 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=67 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 68 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=68 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 69 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=69 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 70 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=70 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 71 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=71 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 72 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=72 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 73 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=73 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 74 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=74 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 75 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=75 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 76 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=76 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 77 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=77 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 78 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=78 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 79 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=79 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 80 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=80 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 81 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=81 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 82 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=82 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 83 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=83 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 84 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=84 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 85 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=85 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 86 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=86 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 87 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=87 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 88 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=88 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 89 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=89 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 90 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=90 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 91 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=91 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 92 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=92 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 93 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=93 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 94 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=94 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 95 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=95 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 96 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=96 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 97 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=97 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 98 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=98 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 99 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=99 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) UNION ALL (SELECT 100 AS datasource_id,JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=100 AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1)",
+        "timings_ms": [
+          84.431,
+          73.729,
+          76.11,
+          80.672,
+          79.383
+        ],
+        "rows_returned": 100,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          },
+          {
+            "Handler_read_rnd_next": 0,
+            "Innodb_rows_read": 0
+          }
+        ],
+        "median_ms": 79.383
+      },
+      {
+        "label": "original_lateral_100_profiled",
+        "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active FROM datasource d JOIN LATERAL (SELECT JSON_EXTRACT(m.data,'$.cpu_usage') AS cpu_usage, JSON_EXTRACT(m.data,'$.qps') AS qps, JSON_EXTRACT(m.data,'$.connections_active') AS connections_active FROM datasource_metric m WHERE m.datasource_id=d.id AND m.metric_type='db_status' ORDER BY m.collected_at DESC,m.id DESC LIMIT 1) x ON true WHERE d.is_deleted=false",
+        "timings_ms": [
+          90.927
+        ],
+        "rows_returned": 100,
+        "correct": true,
+        "scan_counters": [
+          {
+            "Handler_read_rnd_next": 100,
+            "Innodb_rows_read": 200
+          }
+        ],
+        "median_ms": 90.927
+      }
+    ],
+    "source_revision": "8cdc2355a6a4088ffc2d19a6e60305e9095df1cd",
+    "binary_identity": {
+      "path": "/tmp/mydb/dbclaw-retest-8cdc2355/wodenbase",
+      "requested_path": "/Users/william/prog/mydb/target/release/wodenbase",
+      "sha256": "ac6bc67a054fc00b72b1a464e94c2a27bd8189dbff8453909b67d461a02979a5"
+    },
+    "startup": {
+      "label": "latest_diagnosis",
+      "sql_ready_seconds": 0.4561,
+      "index_rebuild_messages": 0,
+      "recovery_log": [
+        "[2026-12-09 20:57:16.284] wodenbase recovery completed: wal_records=44891, redo=5, undo=0, prepared_xa=0"
+      ],
+      "index_redo_fallback_messages": 0
+    },
+    "server_pid": 94539,
+    "metric_rows": 1026001,
+    "profile": {
+      "skipped": "query completed before the sampling window; no idle-process profile used"
+    },
+    "completed": true,
+    "postgresql_startup": {
+      "label": "latest_diagnosis",
+      "sql_ready_seconds": 0.1226,
+      "index_rebuild_messages": 0,
+      "recovery_log": [],
+      "index_redo_fallback_messages": 0
+    },
+    "postgresql_analyze": {
+      "sql": "SELECT d.id,x.cpu_usage,x.qps,x.connections_active\n        FROM datasource d JOIN LATERAL (\n            SELECT m.data['cpu_usage'] AS cpu_usage,m.data['qps'] AS qps,\n                   m.data['connections_active'] AS connections_active\n            FROM datasource_metric m\n            WHERE m.datasource_id=d.id AND m.metric_type='db_status'\n            ORDER BY m.collected_at DESC,m.id DESC LIMIT 1\n        ) x ON true WHERE d.is_deleted=false",
+      "plans": [
+        [
+          {
+            "Plan": {
+              "Node Type": "Nested Loop",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Inner",
+              "Startup Cost": 0.42,
+              "Total Cost": 432.98,
+              "Plan Rows": 100,
+              "Plan Width": 100,
+              "Actual Startup Time": 0.076,
+              "Actual Total Time": 4.29,
+              "Actual Rows": 100.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Inner Unique": false,
+              "Shared Hit Blocks": 218,
+              "Shared Read Blocks": 184,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "datasource",
+                  "Alias": "d",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 3.0,
+                  "Plan Rows": 100,
+                  "Plan Width": 4,
+                  "Actual Startup Time": 0.051,
+                  "Actual Total Time": 0.064,
+                  "Actual Rows": 100.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Filter": "(NOT is_deleted)",
+                  "Rows Removed by Filter": 0,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 2,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                {
+                  "Node Type": "Limit",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.42,
+                  "Total Cost": 4.28,
+                  "Plan Rows": 1,
+                  "Plan Width": 112,
+                  "Actual Startup Time": 0.042,
+                  "Actual Total Time": 0.042,
+                  "Actual Rows": 1.0,
+                  "Actual Loops": 100,
+                  "Disabled": false,
+                  "Shared Hit Blocks": 218,
+                  "Shared Read Blocks": 182,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "idx_datasource_metric_latest_lookup",
+                      "Relation Name": "datasource_metric",
+                      "Alias": "m",
+                      "Startup Cost": 0.42,
+                      "Total Cost": 39554.33,
+                      "Plan Rows": 10261,
+                      "Plan Width": 112,
+                      "Actual Startup Time": 0.042,
+                      "Actual Total Time": 0.042,
+                      "Actual Rows": 1.0,
+                      "Actual Loops": 100,
+                      "Disabled": false,
+                      "Index Cond": "((datasource_id = d.id) AND ((metric_type)::text = 'db_status'::text))",
+                      "Rows Removed by Index Recheck": 0,
+                      "Index Searches": 100,
+                      "Shared Hit Blocks": 218,
+                      "Shared Read Blocks": 182,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 291,
+              "Shared Read Blocks": 34,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 1.525,
+            "Triggers": [],
+            "Execution Time": 4.307
+          }
+        ],
+        [
+          {
+            "Plan": {
+              "Node Type": "Nested Loop",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Inner",
+              "Startup Cost": 0.42,
+              "Total Cost": 432.98,
+              "Plan Rows": 100,
+              "Plan Width": 100,
+              "Actual Startup Time": 0.009,
+              "Actual Total Time": 0.356,
+              "Actual Rows": 100.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Inner Unique": false,
+              "Shared Hit Blocks": 402,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "datasource",
+                  "Alias": "d",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 3.0,
+                  "Plan Rows": 100,
+                  "Plan Width": 4,
+                  "Actual Startup Time": 0.003,
+                  "Actual Total Time": 0.008,
+                  "Actual Rows": 100.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Filter": "(NOT is_deleted)",
+                  "Rows Removed by Filter": 0,
+                  "Shared Hit Blocks": 2,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                {
+                  "Node Type": "Limit",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.42,
+                  "Total Cost": 4.28,
+                  "Plan Rows": 1,
+                  "Plan Width": 112,
+                  "Actual Startup Time": 0.003,
+                  "Actual Total Time": 0.003,
+                  "Actual Rows": 1.0,
+                  "Actual Loops": 100,
+                  "Disabled": false,
+                  "Shared Hit Blocks": 400,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "idx_datasource_metric_latest_lookup",
+                      "Relation Name": "datasource_metric",
+                      "Alias": "m",
+                      "Startup Cost": 0.42,
+                      "Total Cost": 39554.33,
+                      "Plan Rows": 10261,
+                      "Plan Width": 112,
+                      "Actual Startup Time": 0.003,
+                      "Actual Total Time": 0.003,
+                      "Actual Rows": 1.0,
+                      "Actual Loops": 100,
+                      "Disabled": false,
+                      "Index Cond": "((datasource_id = d.id) AND ((metric_type)::text = 'db_status'::text))",
+                      "Rows Removed by Index Recheck": 0,
+                      "Index Searches": 100,
+                      "Shared Hit Blocks": 400,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.073,
+            "Triggers": [],
+            "Execution Time": 0.366
+          }
+        ]
+      ]
+    }
+  },
+  "regression_log_tail": "400 passed, 6 skipped, 19 warnings in 3.30s"
+}

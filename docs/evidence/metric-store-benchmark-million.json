@@ -1,0 +1,2103 @@
+{
+  "date": "2026-12-09",
+  "binaries": {
+    "wodenbase": {
+      "path": "/tmp/dbclaw-wodenbase-poc/target/release/wodenbase",
+      "sha256": "8e0e6b84e440f58bf4d687083058c5a5d7dd12d112d9e399c5e5939682015a9f"
+    },
+    "postgresql": {
+      "path": "/opt/homebrew/opt/postgresql@18/bin/postgres",
+      "sha256": "9db6e7143ea47d44f207b0e979b6da3043002d845f1cf0fb007bff8361791d30"
+    },
+    "wodenbase_source_commit": "a17ae15a96384f350591b253378c681888dbf895",
+    "cpu": "Apple M4",
+    "memory_bytes": 34359738368
+  },
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "cpu_count": 10,
+    "parameters": {
+      "wodenbase_binary": "/private/tmp/dbclaw-wodenbase-poc/target/release/wodenbase",
+      "postgres_bin": "/opt/homebrew/opt/postgresql@18/bin",
+      "work_dir": "/private/tmp/dbclaw-metric-benchmark-million-v2",
+      "datasource_rows": 1000000,
+      "host_rows": 250000,
+      "sources": 100,
+      "hosts": 25,
+      "batch": 500,
+      "query_seconds": 3.0,
+      "write_rows": 4000,
+      "hot_rows": 10000,
+      "query_timeout": 10.0,
+      "skip_queries": "",
+      "wodenbase_port": 18768,
+      "postgres_port": 18769,
+      "engines": "wodenbase,postgresql"
+    },
+    "cache_policy": "Warm reads after load/ANALYZE; process restarts preserve OS filesystem cache",
+    "scope": "SQLAlchemy Core + async driver; no HTTP, no TimescaleDB, no hard process memory/CPU caps"
+  },
+  "source_hashes": {
+    "scripts/benchmark_metric_stores.py": "eed668122a0c148703b89695ad028d2dbdbbf453dffc29c62b990690010abcf4",
+    "backend/models/datasource_metric.py": "1592341328dc33b750f6e198e8897afc790096fbcffa64b24512a65edc9bf016",
+    "backend/models/host_metric.py": "81bcfa5f437bceeef5c9cabeecdbd8447674a2b9d777fa4653474841f652b41a",
+    "backend/models/datasource.py": "2c51d759254bffc7184fc2d19cd78536f925238f392b3f97d018744945168d9f",
+    "backend/storage_types.py": "10b434d5f0cf424b43f3be1deeee542d9a5fafcfc35b5f5572c0e5cbbab2df7b",
+    "scripts/benchmark_metric_orm.py": "c577f96e19769d27089fa4ed433cbfffeb2f95982887cbe075d2d961b27478af"
+  },
+  "schema": {
+    "wodenbase": {
+      "datasource": {
+        "create_table": "\nCREATE TABLE datasource (\n\tid INTEGER NOT NULL AUTO_INCREMENT, \n\tname VARCHAR(100) NOT NULL, \n\tdb_type VARCHAR(20) NOT NULL, \n\thost VARCHAR(255) NOT NULL, \n\tport INTEGER NOT NULL, \n\tusername VARCHAR(100), \n\tpassword_encrypted LONGTEXT, \n\t`database` VARCHAR(100), \n\thost_id INTEGER, \n\textra_params JSON, \n\ttags JSON NOT NULL, \n\tis_active BOOL, \n\tremark LONGTEXT, \n\tmetric_source VARCHAR(20) NOT NULL, \n\texternal_instance_id VARCHAR(255), \n\tinbound_source JSON, \n\tsilence_until DATETIME(6), \n\tsilence_reason VARCHAR(500), \n\tdb_version VARCHAR(255), \n\tconnection_status VARCHAR(20), \n\tconnection_error LONGTEXT, \n\tconnection_checked_at DATETIME(6), \n\tcreated_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6), \n\tupdated_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6), \n\tis_deleted BOOL NOT NULL, \n\tdeleted_at DATETIME(6), \n\tdeleted_by INTEGER, \n\tPRIMARY KEY (id)\n)\n\n",
+        "create_indexes": [
+          "CREATE INDEX ix_datasource_is_deleted ON datasource (is_deleted)"
+        ]
+      },
+      "datasource_metric": {
+        "create_table": "\nCREATE TABLE datasource_metric (\n\tid BIGINT NOT NULL AUTO_INCREMENT, \n\tdatasource_id INTEGER NOT NULL, \n\tmetric_type VARCHAR(50) NOT NULL, \n\tdata JSON NOT NULL, \n\tcollected_at DATETIME(6) NOT NULL, \n\tcreated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), \n\tupdated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), \n\tCONSTRAINT datasource_metric_pkey PRIMARY KEY (id, collected_at)\n)\n\n",
+        "create_indexes": [
+          "CREATE INDEX idx_datasource_metric_composite ON datasource_metric (datasource_id, metric_type, collected_at)",
+          "CREATE INDEX idx_datasource_metric_latest_lookup ON datasource_metric (datasource_id, metric_type, collected_at DESC, id DESC)",
+          "CREATE INDEX ix_datasource_metric_collected_at ON datasource_metric (collected_at)",
+          "CREATE INDEX ix_datasource_metric_datasource_id ON datasource_metric (datasource_id)"
+        ]
+      },
+      "host_metric": {
+        "create_table": "\nCREATE TABLE host_metric (\n\tid BIGINT NOT NULL AUTO_INCREMENT, \n\thost_id INTEGER NOT NULL, \n\tcpu_usage NUMERIC(22, 4), \n\tmemory_usage NUMERIC(22, 4), \n\tdisk_usage NUMERIC(22, 4), \n\tdata JSON, \n\tcollected_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), \n\tcreated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), \n\tupdated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), \n\tCONSTRAINT host_metric_pkey PRIMARY KEY (id, collected_at)\n)\n\n",
+        "create_indexes": [
+          "CREATE INDEX idx_host_metric_host_id_collected_at ON host_metric (host_id, collected_at)",
+          "CREATE INDEX ix_host_metric_collected_at ON host_metric (collected_at)",
+          "CREATE INDEX ix_host_metric_host_id ON host_metric (host_id)"
+        ]
+      }
+    },
+    "postgresql": {
+      "datasource": {
+        "create_table": "\nCREATE TABLE datasource (\n\tid SERIAL NOT NULL, \n\tname VARCHAR(100) NOT NULL, \n\tdb_type VARCHAR(20) NOT NULL, \n\thost VARCHAR(255) NOT NULL, \n\tport INTEGER NOT NULL, \n\tusername VARCHAR(100), \n\tpassword_encrypted TEXT, \n\tdatabase VARCHAR(100), \n\thost_id INTEGER, \n\textra_params JSONB, \n\ttags JSONB NOT NULL, \n\tis_active BOOLEAN, \n\tremark TEXT, \n\tmetric_source VARCHAR(20) NOT NULL, \n\texternal_instance_id VARCHAR(255), \n\tinbound_source JSONB, \n\tsilence_until TIMESTAMP WITH TIME ZONE, \n\tsilence_reason VARCHAR(500), \n\tdb_version VARCHAR(255), \n\tconnection_status VARCHAR(20), \n\tconnection_error TEXT, \n\tconnection_checked_at TIMESTAMP WITH TIME ZONE, \n\tcreated_at TIMESTAMP WITH TIME ZONE DEFAULT now(), \n\tupdated_at TIMESTAMP WITH TIME ZONE DEFAULT now(), \n\tis_deleted BOOLEAN NOT NULL, \n\tdeleted_at TIMESTAMP WITH TIME ZONE, \n\tdeleted_by INTEGER, \n\tPRIMARY KEY (id)\n)\n\n",
+        "create_indexes": [
+          "CREATE INDEX ix_datasource_is_deleted ON datasource (is_deleted)"
+        ]
+      },
+      "datasource_metric": {
+        "create_table": "\nCREATE TABLE datasource_metric (\n\tid BIGSERIAL NOT NULL, \n\tdatasource_id INTEGER NOT NULL, \n\tmetric_type VARCHAR(50) NOT NULL, \n\tdata JSONB NOT NULL, \n\tcollected_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n\tCONSTRAINT datasource_metric_pkey PRIMARY KEY (id, collected_at)\n)\n\n",
+        "create_indexes": [
+          "CREATE INDEX idx_datasource_metric_composite ON datasource_metric (datasource_id, metric_type, collected_at)",
+          "CREATE INDEX idx_datasource_metric_latest_lookup ON datasource_metric (datasource_id, metric_type, collected_at DESC, id DESC)",
+          "CREATE INDEX ix_datasource_metric_collected_at ON datasource_metric (collected_at)",
+          "CREATE INDEX ix_datasource_metric_datasource_id ON datasource_metric (datasource_id)"
+        ]
+      },
+      "host_metric": {
+        "create_table": "\nCREATE TABLE host_metric (\n\tid BIGSERIAL NOT NULL, \n\thost_id INTEGER NOT NULL, \n\tcpu_usage NUMERIC(22, 4), \n\tmemory_usage NUMERIC(22, 4), \n\tdisk_usage NUMERIC(22, 4), \n\tdata JSONB, \n\tcollected_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n\tCONSTRAINT host_metric_pkey PRIMARY KEY (id, collected_at)\n)\n\n",
+        "create_indexes": [
+          "CREATE INDEX idx_host_metric_host_id_collected_at ON host_metric (host_id, collected_at)",
+          "CREATE INDEX ix_host_metric_collected_at ON host_metric (collected_at)",
+          "CREATE INDEX ix_host_metric_host_id ON host_metric (host_id)"
+        ]
+      }
+    }
+  },
+  "verification_fields": {
+    "datasource": [
+      "id",
+      "datasource_id",
+      "metric_type",
+      "collected_at",
+      "data"
+    ],
+    "host": [
+      "id",
+      "host_id",
+      "cpu_usage",
+      "memory_usage",
+      "disk_usage",
+      "collected_at",
+      "data"
+    ]
+  },
+  "excluded_from_cross_engine_digest": [
+    "created_at",
+    "updated_at"
+  ],
+  "wodenbase": {
+    "engine": "wodenbase",
+    "load": [
+      {
+        "samples": 200,
+        "elapsed_seconds": 7.17,
+        "operations_per_second": 27.895,
+        "p50_ms": 133.81,
+        "p95_ms": 167.821,
+        "max_ms": 194.063,
+        "label": "100k",
+        "table": "datasource",
+        "rows": 100000,
+        "rows_per_second": 13947.65,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 50,
+        "elapsed_seconds": 2.374,
+        "operations_per_second": 21.062,
+        "p50_ms": 166.899,
+        "p95_ms": 213.997,
+        "max_ms": 223.331,
+        "label": "100k",
+        "table": "host",
+        "rows": 25000,
+        "rows_per_second": 10531.13,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 1800,
+        "elapsed_seconds": 81.46,
+        "operations_per_second": 22.097,
+        "p50_ms": 162.553,
+        "p95_ms": 209.008,
+        "max_ms": 405.815,
+        "label": "full",
+        "table": "datasource",
+        "rows": 900000,
+        "rows_per_second": 11048.34,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 450,
+        "elapsed_seconds": 25.884,
+        "operations_per_second": 17.386,
+        "p50_ms": 205.707,
+        "p95_ms": 262.301,
+        "max_ms": 301.642,
+        "label": "full",
+        "table": "host",
+        "rows": 225000,
+        "rows_per_second": 8692.76,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      }
+    ],
+    "queries": [
+      {
+        "samples": 2339,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 779.334,
+        "p50_ms": 1.225,
+        "p95_ms": 1.727,
+        "max_ms": 4.067,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 3701,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 1232.32,
+        "p50_ms": 6.538,
+        "p95_ms": 9.737,
+        "max_ms": 13.147,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 15641,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 5213.193,
+        "p50_ms": 0.178,
+        "p95_ms": 0.25,
+        "max_ms": 1.035,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 22070,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 7353.792,
+        "p50_ms": 1.049,
+        "p95_ms": 1.341,
+        "max_ms": 5.767,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 2,
+        "elapsed_seconds": 3.529,
+        "operations_per_second": 0.567,
+        "p50_ms": 1732.069,
+        "p95_ms": 1796.209,
+        "max_ms": 1796.209,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 8,
+        "elapsed_seconds": 10.008,
+        "operations_per_second": 0.799,
+        "p50_ms": 6434.933,
+        "p95_ms": 10006.359,
+        "max_ms": 10006.359,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 1340,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 446.466,
+        "p50_ms": 2.031,
+        "p95_ms": 3.538,
+        "max_ms": 7.269,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 2340,
+        "elapsed_seconds": 3.01,
+        "operations_per_second": 777.453,
+        "p50_ms": 10.269,
+        "p95_ms": 11.85,
+        "max_ms": 42.247,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 157,
+        "elapsed_seconds": 3.011,
+        "operations_per_second": 52.142,
+        "p50_ms": 18.7,
+        "p95_ms": 21.511,
+        "max_ms": 47.788,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 192,
+        "elapsed_seconds": 3.124,
+        "operations_per_second": 61.45,
+        "p50_ms": 124.104,
+        "p95_ms": 156.9,
+        "max_ms": 165.287,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 155,
+        "elapsed_seconds": 3.017,
+        "operations_per_second": 51.37,
+        "p50_ms": 17.882,
+        "p95_ms": 25.34,
+        "max_ms": 68.839,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 172,
+        "elapsed_seconds": 3.135,
+        "operations_per_second": 54.864,
+        "p50_ms": 136.672,
+        "p95_ms": 173.798,
+        "max_ms": 182.646,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 7133,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 2377.356,
+        "p50_ms": 0.397,
+        "p95_ms": 0.533,
+        "max_ms": 2.048,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 13102,
+        "elapsed_seconds": 3.002,
+        "operations_per_second": 4364.588,
+        "p50_ms": 1.694,
+        "p95_ms": 2.707,
+        "max_ms": 5.954,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 11861,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 3952.76,
+        "p50_ms": 0.22,
+        "p95_ms": 0.376,
+        "max_ms": 8.793,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 17234,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 5741.819,
+        "p50_ms": 1.308,
+        "p95_ms": 2.002,
+        "max_ms": 4.316,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 0,
+        "elapsed_seconds": 10.01,
+        "operations_per_second": 0.0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": [
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")"
+        ]
+      },
+      {
+        "samples": 0,
+        "elapsed_seconds": 10.01,
+        "operations_per_second": 0.0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": [
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")",
+          "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")"
+        ]
+      },
+      {
+        "samples": 1247,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 415.6,
+        "p50_ms": 2.127,
+        "p95_ms": 3.958,
+        "max_ms": 20.398,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 2220,
+        "elapsed_seconds": 3.012,
+        "operations_per_second": 737.081,
+        "p50_ms": 10.902,
+        "p95_ms": 12.749,
+        "max_ms": 15.213,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 108,
+        "elapsed_seconds": 3.006,
+        "operations_per_second": 35.926,
+        "p50_ms": 26.295,
+        "p95_ms": 32.706,
+        "max_ms": 50.468,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 149,
+        "elapsed_seconds": 3.119,
+        "operations_per_second": 47.766,
+        "p50_ms": 162.48,
+        "p95_ms": 211.377,
+        "max_ms": 217.012,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 118,
+        "elapsed_seconds": 3.004,
+        "operations_per_second": 39.281,
+        "p50_ms": 22.418,
+        "p95_ms": 40.47,
+        "max_ms": 72.28,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 123,
+        "elapsed_seconds": 3.101,
+        "operations_per_second": 39.668,
+        "p50_ms": 188.436,
+        "p95_ms": 286.119,
+        "max_ms": 340.679,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      }
+    ],
+    "writes": [
+      {
+        "samples": 4000,
+        "elapsed_seconds": 25.991,
+        "operations_per_second": 153.9,
+        "p50_ms": 6.08,
+        "p95_ms": 7.621,
+        "max_ms": 25.791,
+        "table": "datasource",
+        "concurrency": 1,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 153.9,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.775,
+        "operations_per_second": 455.86,
+        "p50_ms": 8.167,
+        "p95_ms": 11.967,
+        "max_ms": 135.402,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 455.86,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 4.347,
+        "operations_per_second": 920.102,
+        "p50_ms": 8.255,
+        "p95_ms": 11.881,
+        "max_ms": 39.433,
+        "table": "datasource",
+        "concurrency": 8,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 920.1,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.504,
+        "operations_per_second": 470.391,
+        "p50_ms": 8.148,
+        "p95_ms": 10.376,
+        "max_ms": 134.898,
+        "table": "host",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 470.39,
+        "errors": []
+      },
+      {
+        "samples": 100,
+        "elapsed_seconds": 0.895,
+        "operations_per_second": 111.684,
+        "p50_ms": 30.987,
+        "p95_ms": 41.371,
+        "max_ms": 52.918,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 100,
+        "label": "pre_crash_hot_wal",
+        "acknowledged_rows": 10000,
+        "rows_per_second": 11168.41,
+        "errors": []
+      }
+    ],
+    "verification": [
+      {
+        "label": "before_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 37.287,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "before_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 11.356,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 39.899,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 10.122,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 33.138,
+        "expected": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "actual": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 8.717,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      }
+    ],
+    "starts": [
+      {
+        "label": "initial",
+        "sql_ready_seconds": 0.6415,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-09 15:36:23.662] wodenbase recovery completed: wal_records=0, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      {
+        "label": "clean_restart",
+        "sql_ready_seconds": 0.0659,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-09 15:41:44.313] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0,
+        "first_metric_query_seconds": 0.0083,
+        "first_metric_query_passed": true
+      },
+      {
+        "label": "crash_restart",
+        "sql_ready_seconds": 1.9926,
+        "index_rebuild_messages": 5,
+        "recovery_log": [
+          "[2026-12-09 15:42:37.896] wodenbase recovery completed: wal_records=2354, redo=1453, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 5,
+        "first_metric_query_seconds": 0.0091,
+        "first_metric_query_passed": true
+      }
+    ],
+    "launch_settings": {
+      "WB_MEMORY_TARGET": "2147483648",
+      "WB_DURABILITY": "strict",
+      "WB_WAL_SYNC_METHOD": "fullfsync"
+    },
+    "version": "8.0.46-wodenbase-1.0.8-20261209",
+    "settings": {
+      "wb_durability": [],
+      "wb_wal_sync_method": [
+        [
+          "wb_wal_sync_method",
+          "fullfsync"
+        ]
+      ],
+      "wb_memory_target_mb": [
+        [
+          "wb_memory_target_mb",
+          "2147483648"
+        ]
+      ],
+      "transaction_isolation": [
+        [
+          "transaction_isolation",
+          "READ-COMMITTED"
+        ]
+      ]
+    },
+    "mean_payload_bytes_sample": 437.57,
+    "query_sql": {
+      "latest_by_id": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.metric_type = %s ORDER BY datasource_metric.id DESC \n LIMIT %s",
+      "latest_by_time": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.metric_type = %s ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT %s",
+      "latest_batch": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource INNER JOIN LATERAL (SELECT JSON_EXTRACT(datasource_metric.data, %s) AS cpu_usage, JSON_EXTRACT(datasource_metric.data, %s) AS qps, JSON_EXTRACT(datasource_metric.data, %s) AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = %s ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT %s) AS latest_metric ON true = 1 \nWHERE datasource.is_deleted = false",
+      "history_ds_1h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.collected_at >= %s ORDER BY datasource_metric.collected_at DESC \n LIMIT %s",
+      "history_ds_24h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = %s AND datasource_metric.collected_at >= %s ORDER BY datasource_metric.collected_at DESC \n LIMIT %s",
+      "history_host_24h": "SELECT host_metric.id, host_metric.host_id, host_metric.cpu_usage, host_metric.memory_usage, host_metric.disk_usage, host_metric.data, host_metric.collected_at, host_metric.created_at, host_metric.updated_at \nFROM host_metric \nWHERE host_metric.host_id = %s AND host_metric.collected_at >= %s ORDER BY host_metric.collected_at DESC \n LIMIT %s"
+    },
+    "query_plans": {
+      "100k": {
+        "latest_by_id": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "ref",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              "const,const",
+              1000,
+              100.0,
+              "Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status'); Using top-K (k=1)"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status')"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "error": "OperationalError('(pymysql.err.OperationalError) (1054, \"Unknown column \\'datasource.id\\' in \\'field list\\'\")')"
+        },
+        "history_ds_1h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "ref",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "4",
+              "const",
+              1000,
+              5.872428384399316,
+              "Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2026-01-01 15:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "ref",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "4",
+              "const",
+              1000,
+              100.0,
+              "Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2025-12-31 16:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "host_metric",
+              null,
+              "ref",
+              "idx_host_metric_host_id_collected_at,ix_host_metric_collected_at,ix_host_metric_host_id",
+              "ix_host_metric_host_id",
+              "4",
+              "const",
+              1000,
+              100.0,
+              "Using where (host_metric.host_id=18 AND host_metric.collected_at>='2025-12-31 16:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        }
+      },
+      "full": {
+        "latest_by_id": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "PRIMARY",
+              "13",
+              null,
+              16384,
+              0.01,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status')"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup",
+              "206",
+              null,
+              1,
+              100.0,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.metric_type='db_status')"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "error": "OperationalError('(pymysql.err.OperationalError) (1054, \"Unknown column \\'datasource.id\\' in \\'field list\\'\")')"
+        },
+        "history_ds_1h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "range",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "ix_datasource_metric_collected_at",
+              "5",
+              null,
+              1869,
+              0.9955484972217712,
+              "Backward index scan; Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2026-01-07 21:39:01')"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "datasource_metric",
+              null,
+              "index_merge",
+              "idx_datasource_metric_latest_lookup,idx_datasource_metric_composite,ix_datasource_metric_collected_at,ix_datasource_metric_datasource_id",
+              "idx_datasource_metric_latest_lookup,ix_datasource_metric_collected_at",
+              "4,5",
+              null,
+              1626,
+              100.0,
+              "Using intersect(idx_datasource_metric_latest_lookup,ix_datasource_metric_collected_at); Using where (datasource_metric.datasource_id=18 AND datasource_metric.collected_at>='2026-01-06 22:39:01'); Using top-K (k=1000)"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "id",
+            "select_type",
+            "table",
+            "partitions",
+            "type",
+            "possible_keys",
+            "key",
+            "key_len",
+            "ref",
+            "rows",
+            "filtered",
+            "Extra"
+          ],
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "host_metric",
+              null,
+              "range",
+              "idx_host_metric_host_id_collected_at,ix_host_metric_collected_at,ix_host_metric_host_id",
+              "idx_host_metric_host_id_collected_at",
+              "9",
+              null,
+              1000,
+              100.0,
+              "Backward index scan; Using where (host_metric.host_id=18 AND host_metric.collected_at>='2026-01-06 22:39:01')"
+            ]
+          ]
+        }
+      }
+    },
+    "warmup_errors": [
+      {
+        "stage": "full",
+        "query": "latest_batch",
+        "error": "OperationalError(\"(pymysql.err.OperationalError) (3024, 'Query execution was interrupted, maximum statement execution time exceeded')\")"
+      }
+    ],
+    "clean_shutdown_seconds": 0.1226,
+    "data_directory_allocated_bytes_after_shutdown": 2163040256,
+    "recovery_index_reads": [
+      {
+        "label": "after_clean_restart",
+        "successful_checks": 50,
+        "known_slow_queries_skipped": [
+          "latest_batch"
+        ],
+        "errors": []
+      },
+      {
+        "label": "after_crash_restart",
+        "successful_checks": 50,
+        "known_slow_queries_skipped": [
+          "latest_batch"
+        ],
+        "errors": []
+      }
+    ],
+    "uncommitted_probe": {
+      "insert_id": 1022101,
+      "updated_id": 1
+    },
+    "acknowledged_ids_file": "acknowledged_ids.json",
+    "post_recovery_pk_and_write_passed": true,
+    "completed": true,
+    "correctness_passed": true,
+    "query_error_count": 9
+  },
+  "postgresql": {
+    "engine": "postgresql",
+    "load": [
+      {
+        "samples": 200,
+        "elapsed_seconds": 7.288,
+        "operations_per_second": 27.442,
+        "p50_ms": 129.124,
+        "p95_ms": 196.78,
+        "max_ms": 236.746,
+        "label": "100k",
+        "table": "datasource",
+        "rows": 100000,
+        "rows_per_second": 13721.23,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 50,
+        "elapsed_seconds": 2.252,
+        "operations_per_second": 22.199,
+        "p50_ms": 157.398,
+        "p95_ms": 203.517,
+        "max_ms": 263.856,
+        "label": "100k",
+        "table": "host",
+        "rows": 25000,
+        "rows_per_second": 11099.38,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 1800,
+        "elapsed_seconds": 65.905,
+        "operations_per_second": 27.312,
+        "p50_ms": 128.175,
+        "p95_ms": 211.298,
+        "max_ms": 401.137,
+        "label": "full",
+        "table": "datasource",
+        "rows": 900000,
+        "rows_per_second": 13655.99,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      },
+      {
+        "samples": 450,
+        "elapsed_seconds": 20.009,
+        "operations_per_second": 22.49,
+        "p50_ms": 154.924,
+        "p95_ms": 227.732,
+        "max_ms": 342.389,
+        "label": "full",
+        "table": "host",
+        "rows": 225000,
+        "rows_per_second": 11245.04,
+        "batch_rows": 500,
+        "concurrency": 4,
+        "errors": []
+      }
+    ],
+    "queries": [
+      {
+        "samples": 27555,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 9184.129,
+        "p50_ms": 0.104,
+        "p95_ms": 0.127,
+        "max_ms": 0.723,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 49151,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 16379.324,
+        "p50_ms": 0.47,
+        "p95_ms": 0.634,
+        "max_ms": 2.519,
+        "stage": "100k",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 26748,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 8915.192,
+        "p50_ms": 0.107,
+        "p95_ms": 0.13,
+        "max_ms": 2.424,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 49160,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 16383.056,
+        "p50_ms": 0.471,
+        "p95_ms": 0.633,
+        "max_ms": 3.593,
+        "stage": "100k",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 3913,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 1304.004,
+        "p50_ms": 0.729,
+        "p95_ms": 0.846,
+        "max_ms": 2.883,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 7760,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 2584.399,
+        "p50_ms": 3.052,
+        "p95_ms": 4.125,
+        "max_ms": 6.687,
+        "stage": "100k",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 5869,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 1955.985,
+        "p50_ms": 0.488,
+        "p95_ms": 0.608,
+        "max_ms": 1.441,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 7298,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 2430.053,
+        "p50_ms": 3.282,
+        "p95_ms": 3.846,
+        "max_ms": 6.149,
+        "stage": "100k",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 214,
+        "elapsed_seconds": 3.017,
+        "operations_per_second": 70.925,
+        "p50_ms": 16.245,
+        "p95_ms": 17.041,
+        "max_ms": 31.775,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 384,
+        "elapsed_seconds": 3.045,
+        "operations_per_second": 126.126,
+        "p50_ms": 57.567,
+        "p95_ms": 97.4,
+        "max_ms": 99.648,
+        "stage": "100k",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 327,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 108.909,
+        "p50_ms": 8.18,
+        "p95_ms": 10.356,
+        "max_ms": 36.412,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 312,
+        "elapsed_seconds": 3.023,
+        "operations_per_second": 103.198,
+        "p50_ms": 65.471,
+        "p95_ms": 114.78,
+        "max_ms": 118.785,
+        "stage": "100k",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 27743,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 9246.837,
+        "p50_ms": 0.104,
+        "p95_ms": 0.129,
+        "max_ms": 0.631,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 46950,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 15646.472,
+        "p50_ms": 0.478,
+        "p95_ms": 0.702,
+        "max_ms": 2.842,
+        "stage": "full",
+        "query": "latest_by_id",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 26394,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 8797.033,
+        "p50_ms": 0.109,
+        "p95_ms": 0.135,
+        "max_ms": 1.138,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 45588,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 15192.846,
+        "p50_ms": 0.489,
+        "p95_ms": 0.733,
+        "max_ms": 8.816,
+        "stage": "full",
+        "query": "latest_by_time",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 3867,
+        "elapsed_seconds": 3.0,
+        "operations_per_second": 1288.872,
+        "p50_ms": 0.742,
+        "p95_ms": 0.855,
+        "max_ms": 1.71,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 7599,
+        "elapsed_seconds": 3.003,
+        "operations_per_second": 2530.833,
+        "p50_ms": 3.028,
+        "p95_ms": 4.35,
+        "max_ms": 6.454,
+        "stage": "full",
+        "query": "latest_batch",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 5735,
+        "elapsed_seconds": 3.001,
+        "operations_per_second": 1911.191,
+        "p50_ms": 0.501,
+        "p95_ms": 0.619,
+        "max_ms": 1.945,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 7168,
+        "elapsed_seconds": 3.004,
+        "operations_per_second": 2386.313,
+        "p50_ms": 3.307,
+        "p95_ms": 3.909,
+        "max_ms": 5.623,
+        "stage": "full",
+        "query": "history_ds_1h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 384,
+        "elapsed_seconds": 3.006,
+        "operations_per_second": 127.73,
+        "p50_ms": 7.274,
+        "p95_ms": 8.15,
+        "max_ms": 33.347,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 400,
+        "elapsed_seconds": 3.04,
+        "operations_per_second": 131.599,
+        "p50_ms": 55.163,
+        "p95_ms": 95.879,
+        "max_ms": 100.521,
+        "stage": "full",
+        "query": "history_ds_24h",
+        "concurrency": 8,
+        "errors": []
+      },
+      {
+        "samples": 308,
+        "elapsed_seconds": 3.005,
+        "operations_per_second": 102.481,
+        "p50_ms": 8.638,
+        "p95_ms": 10.44,
+        "max_ms": 38.163,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 1,
+        "errors": []
+      },
+      {
+        "samples": 248,
+        "elapsed_seconds": 3.081,
+        "operations_per_second": 80.489,
+        "p50_ms": 86.448,
+        "p95_ms": 148.873,
+        "max_ms": 196.412,
+        "stage": "full",
+        "query": "history_host_24h",
+        "concurrency": 8,
+        "errors": []
+      }
+    ],
+    "writes": [
+      {
+        "samples": 4000,
+        "elapsed_seconds": 25.664,
+        "operations_per_second": 155.861,
+        "p50_ms": 5.774,
+        "p95_ms": 7.921,
+        "max_ms": 204.052,
+        "table": "datasource",
+        "concurrency": 1,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 155.86,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 9.062,
+        "operations_per_second": 441.387,
+        "p50_ms": 8.238,
+        "p95_ms": 12.418,
+        "max_ms": 135.635,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 441.39,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 4.329,
+        "operations_per_second": 923.967,
+        "p50_ms": 8.282,
+        "p95_ms": 12.116,
+        "max_ms": 18.032,
+        "table": "datasource",
+        "concurrency": 8,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 923.97,
+        "errors": []
+      },
+      {
+        "samples": 4000,
+        "elapsed_seconds": 8.644,
+        "operations_per_second": 462.758,
+        "p50_ms": 8.151,
+        "p95_ms": 11.993,
+        "max_ms": 20.272,
+        "table": "host",
+        "concurrency": 4,
+        "batch_rows": 1,
+        "label": "steady",
+        "acknowledged_rows": 4000,
+        "rows_per_second": 462.76,
+        "errors": []
+      },
+      {
+        "samples": 100,
+        "elapsed_seconds": 0.769,
+        "operations_per_second": 129.991,
+        "p50_ms": 27.255,
+        "p95_ms": 44.029,
+        "max_ms": 52.978,
+        "table": "datasource",
+        "concurrency": 4,
+        "batch_rows": 100,
+        "label": "pre_crash_hot_wal",
+        "acknowledged_rows": 10000,
+        "rows_per_second": 12999.07,
+        "errors": []
+      }
+    ],
+    "verification": [
+      {
+        "label": "before_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 23.588,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "before_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 6.781,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 25.853,
+        "expected": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "actual": {
+          "rows": 1012000,
+          "sha256_xor": "6504ee710fdd0106f0ea851cfa2e065e0c3252efe6798b16e9b395e027ec96be",
+          "sha256_sum": "a5f6ea24b4719255d8dd38face283e0a2d68b7924be69cea17bc7fb0d1d4ec5a"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_clean_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 6.871,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "datasource",
+        "scan_and_hash_seconds": 24.657,
+        "expected": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "actual": {
+          "rows": 1022000,
+          "sha256_xor": "2c0783f8140006def48b27e8ee0c195c12afe56d3364e87d50938683220711da",
+          "sha256_sum": "d0aa31c9ece25e89bf8413403b60f5ac14d3caa938fbc12485a4e9531210b570"
+        },
+        "passed": true
+      },
+      {
+        "label": "after_crash_restart",
+        "table": "host",
+        "scan_and_hash_seconds": 6.772,
+        "expected": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "actual": {
+          "rows": 254000,
+          "sha256_xor": "af26e1d429a59848b1cba52c1785d2c266940b81bfe961b0b81adbe18cbb5f86",
+          "sha256_sum": "920be43bc260378b1bb611d242043f5be42e98afd3f2760e30d4f549c710c1dc"
+        },
+        "passed": true
+      }
+    ],
+    "starts": [
+      {
+        "label": "initial",
+        "sql_ready_seconds": 0.115,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0
+      },
+      {
+        "label": "clean_restart",
+        "sql_ready_seconds": 0.1169,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0,
+        "first_metric_query_seconds": 0.0175,
+        "first_metric_query_passed": true
+      },
+      {
+        "label": "crash_restart",
+        "sql_ready_seconds": 0.2709,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "2026-12-09 15:48:05.265 CST [40364] LOG:  redo done at 0/5ACDBCB8 system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.01 s"
+        ],
+        "index_redo_fallback_messages": 0,
+        "first_metric_query_seconds": 0.0083,
+        "first_metric_query_passed": true
+      }
+    ],
+    "version": "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+    "settings": {
+      "shared_buffers": "1GB",
+      "work_mem": "16MB",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "full_page_writes": "on",
+      "wal_sync_method": "fsync_writethrough",
+      "max_parallel_workers_per_gather": "2",
+      "jit": "off"
+    },
+    "mean_payload_bytes_sample": 437.57,
+    "query_sql": {
+      "latest_by_id": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.metric_type = $2::VARCHAR ORDER BY datasource_metric.id DESC \n LIMIT $3::INTEGER",
+      "latest_by_time": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.metric_type = $2::VARCHAR ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT $3::INTEGER",
+      "latest_batch": "SELECT datasource.id, latest_metric.cpu_usage, latest_metric.qps, latest_metric.connections_active \nFROM datasource JOIN LATERAL (SELECT datasource_metric.data[$1::TEXT] AS cpu_usage, datasource_metric.data[$2::TEXT] AS qps, datasource_metric.data[$3::TEXT] AS connections_active \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = datasource.id AND datasource_metric.metric_type = $4::VARCHAR ORDER BY datasource_metric.collected_at DESC, datasource_metric.id DESC \n LIMIT $5::INTEGER) AS latest_metric ON true \nWHERE datasource.is_deleted = false",
+      "history_ds_1h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.collected_at >= $2::TIMESTAMP WITH TIME ZONE ORDER BY datasource_metric.collected_at DESC \n LIMIT $3::INTEGER",
+      "history_ds_24h": "SELECT datasource_metric.id, datasource_metric.datasource_id, datasource_metric.metric_type, datasource_metric.data, datasource_metric.collected_at, datasource_metric.created_at, datasource_metric.updated_at \nFROM datasource_metric \nWHERE datasource_metric.datasource_id = $1::INTEGER AND datasource_metric.collected_at >= $2::TIMESTAMP WITH TIME ZONE ORDER BY datasource_metric.collected_at DESC \n LIMIT $3::INTEGER",
+      "history_host_24h": "SELECT host_metric.id, host_metric.host_id, host_metric.cpu_usage, host_metric.memory_usage, host_metric.disk_usage, host_metric.data, host_metric.collected_at, host_metric.created_at, host_metric.updated_at \nFROM host_metric \nWHERE host_metric.host_id = $1::INTEGER AND host_metric.collected_at >= $2::TIMESTAMP WITH TIME ZONE ORDER BY host_metric.collected_at DESC \n LIMIT $3::INTEGER"
+    },
+    "query_plans": {
+      "100k": {
+        "latest_by_id": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..24.92 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan Backward using datasource_metric_pkey on datasource_metric  (cost=0.42..25167.36 rows=1027 width=660)"
+            ],
+            [
+              "        Filter: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..4.27 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..3956.66 rows=1027 width=660)"
+            ],
+            [
+              "        Index Cond: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Nested Loop  (cost=0.42..53.13 rows=10 width=100)"
+            ],
+            [
+              "  ->  Seq Scan on datasource  (cost=0.00..10.20 rows=10 width=4)"
+            ],
+            [
+              "        Filter: (NOT is_deleted)"
+            ],
+            [
+              "  ->  Limit  (cost=0.42..4.27 rows=1 width=112)"
+            ],
+            [
+              "        ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..3856.12 rows=1000 width=112)"
+            ],
+            [
+              "              Index Cond: ((datasource_id = datasource.id) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "history_ds_1h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=248.57..248.72 rows=63 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=248.57..248.72 rows=63 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=9.47..246.68 rows=63 width=660)"
+            ],
+            [
+              "              Recheck Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-01 15:39:01+00'::timestamp with time zone))"
+            ],
+            [
+              "              ->  Bitmap Index Scan on idx_datasource_metric_composite  (cost=0.00..9.46 rows=63 width=0)"
+            ],
+            [
+              "                    Index Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-01 15:39:01+00'::timestamp with time zone))"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=3020.12..3022.62 rows=1000 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=3020.12..3022.69 rows=1027 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=16.25..2968.75 rows=1027 width=660)"
+            ],
+            [
+              "              Recheck Cond: (datasource_id = 18)"
+            ],
+            [
+              "              Filter: (collected_at >= '2025-12-31 16:39:01+00'::timestamp with time zone)"
+            ],
+            [
+              "              ->  Bitmap Index Scan on ix_datasource_metric_datasource_id  (cost=0.00..16.00 rows=1027 width=0)"
+            ],
+            [
+              "                    Index Cond: (datasource_id = 18)"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=1883.32..1885.82 rows=1000 width=666)"
+            ],
+            [
+              "  ->  Sort  (cost=1883.32..1885.82 rows=1000 width=666)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on host_metric  (cost=16.04..1833.49 rows=1000 width=666)"
+            ],
+            [
+              "              Recheck Cond: (host_id = 18)"
+            ],
+            [
+              "              Filter: (collected_at >= '2025-12-31 16:39:01+00'::timestamp with time zone)"
+            ],
+            [
+              "              ->  Bitmap Index Scan on ix_host_metric_host_id  (cost=0.00..15.79 rows=1000 width=0)"
+            ],
+            [
+              "                    Index Cond: (host_id = 18)"
+            ]
+          ]
+        }
+      },
+      "full": {
+        "latest_by_id": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..24.75 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan Backward using datasource_metric_pkey on datasource_metric  (cost=0.42..252144.03 rows=10367 width=660)"
+            ],
+            [
+              "        Filter: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_by_time": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..4.27 rows=1 width=660)"
+            ],
+            [
+              "  ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..39884.42 rows=10367 width=660)"
+            ],
+            [
+              "        Index Cond: ((datasource_id = 18) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "latest_batch": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Nested Loop  (cost=0.42..432.95 rows=100 width=100)"
+            ],
+            [
+              "  ->  Seq Scan on datasource  (cost=0.00..3.00 rows=100 width=4)"
+            ],
+            [
+              "        Filter: (NOT is_deleted)"
+            ],
+            [
+              "  ->  Limit  (cost=0.42..4.28 rows=1 width=112)"
+            ],
+            [
+              "        ->  Index Scan using idx_datasource_metric_latest_lookup on datasource_metric  (cost=0.42..38545.20 rows=10000 width=112)"
+            ],
+            [
+              "              Index Cond: ((datasource_id = datasource.id) AND ((metric_type)::text = 'db_status'::text))"
+            ]
+          ]
+        },
+        "history_ds_1h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=259.36..259.52 rows=63 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=259.36..259.52 rows=63 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=9.51..257.48 rows=63 width=660)"
+            ],
+            [
+              "              Recheck Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-07 21:39:01+00'::timestamp with time zone))"
+            ],
+            [
+              "              ->  Bitmap Index Scan on idx_datasource_metric_composite  (cost=0.00..9.49 rows=63 width=0)"
+            ],
+            [
+              "                    Index Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-07 21:39:01+00'::timestamp with time zone))"
+            ]
+          ]
+        },
+        "history_ds_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=5516.12..5518.62 rows=1000 width=660)"
+            ],
+            [
+              "  ->  Sort  (cost=5516.12..5519.84 rows=1489 width=660)"
+            ],
+            [
+              "        Sort Key: collected_at DESC"
+            ],
+            [
+              "        ->  Bitmap Heap Scan on datasource_metric  (cost=72.10..5437.65 rows=1489 width=660)"
+            ],
+            [
+              "              Recheck Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-06 22:39:01+00'::timestamp with time zone))"
+            ],
+            [
+              "              ->  Bitmap Index Scan on idx_datasource_metric_composite  (cost=0.00..71.73 rows=1489 width=0)"
+            ],
+            [
+              "                    Index Cond: ((datasource_id = 18) AND (collected_at >= '2026-01-06 22:39:01+00'::timestamp with time zone))"
+            ]
+          ]
+        },
+        "history_host_24h": {
+          "columns": [
+            "QUERY PLAN"
+          ],
+          "rows": [
+            [
+              "Limit  (cost=0.42..3058.19 rows=1000 width=668)"
+            ],
+            [
+              "  ->  Index Scan Backward using ix_host_metric_collected_at on host_metric  (cost=0.42..4590.13 rows=1501 width=668)"
+            ],
+            [
+              "        Index Cond: (collected_at >= '2026-01-06 22:39:01+00'::timestamp with time zone)"
+            ],
+            [
+              "        Filter: (host_id = 18)"
+            ]
+          ]
+        }
+      }
+    },
+    "clean_shutdown_seconds": 3.6055,
+    "data_directory_allocated_bytes_after_shutdown": 2785804288,
+    "recovery_index_reads": [
+      {
+        "label": "after_clean_restart",
+        "successful_checks": 51,
+        "known_slow_queries_skipped": [],
+        "errors": []
+      },
+      {
+        "label": "after_crash_restart",
+        "successful_checks": 51,
+        "known_slow_queries_skipped": [],
+        "errors": []
+      }
+    ],
+    "uncommitted_probe": {
+      "insert_id": 1022101,
+      "updated_id": 1
+    },
+    "acknowledged_ids_file": "acknowledged_ids.json",
+    "post_recovery_pk_and_write_passed": true,
+    "completed": true,
+    "correctness_passed": true,
+    "query_error_count": 0
+  },
+  "cross_engine": [
+    {
+      "label": "before_restart",
+      "table": "datasource",
+      "rows": 1012000,
+      "passed": true
+    },
+    {
+      "label": "before_restart",
+      "table": "host",
+      "rows": 254000,
+      "passed": true
+    },
+    {
+      "label": "after_clean_restart",
+      "table": "datasource",
+      "rows": 1012000,
+      "passed": true
+    },
+    {
+      "label": "after_clean_restart",
+      "table": "host",
+      "rows": 254000,
+      "passed": true
+    },
+    {
+      "label": "after_crash_restart",
+      "table": "datasource",
+      "rows": 1022000,
+      "passed": true
+    },
+    {
+      "label": "after_crash_restart",
+      "table": "host",
+      "rows": 254000,
+      "passed": true
+    }
+  ],
+  "regression": {
+    "passed": 400,
+    "skipped": 6,
+    "failed": 0
+  },
+  "orm_supplement": {
+    "wodenbase": {
+      "engine": "wodenbase",
+      "rows": 4000,
+      "concurrency": 8,
+      "startup": {
+        "label": "orm_insert_supplement",
+        "sql_ready_seconds": 0.891,
+        "index_rebuild_messages": 0,
+        "recovery_log": [
+          "[2026-12-09 15:56:01.002] wodenbase recovery completed: wal_records=2398, redo=4, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      },
+      "samples": 4000,
+      "elapsed_seconds": 4.321,
+      "operations_per_second": 925.733,
+      "p50_ms": 8.368,
+      "p95_ms": 11.921,
+      "max_ms": 45.906,
+      "rows_per_second": 925.73,
+      "statements": {
+        "INSERT": 4000,
+        "SELECT": 4000
+      },
+      "expected": {
+        "rows": 4000,
+        "sha256_xor": "539d6c7cbef685e9c4be062a1f0058b013c3afcd7387c7e0f9216d1636d3b061",
+        "sha256_sum": "a20aa0e46e7c5d3471ed080ba75b2372aff654e8d95608fb456f740ceac79d71"
+      },
+      "actual": {
+        "rows": 4000,
+        "sha256_xor": "539d6c7cbef685e9c4be062a1f0058b013c3afcd7387c7e0f9216d1636d3b061",
+        "sha256_sum": "a20aa0e46e7c5d3471ed080ba75b2372aff654e8d95608fb456f740ceac79d71"
+      },
+      "correctness_passed": true
+    },
+    "postgresql": {
+      "engine": "postgresql",
+      "rows": 4000,
+      "concurrency": 8,
+      "startup": {
+        "label": "orm_insert_supplement",
+        "sql_ready_seconds": 0.1191,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0
+      },
+      "samples": 4000,
+      "elapsed_seconds": 4.516,
+      "operations_per_second": 885.693,
+      "p50_ms": 8.476,
+      "p95_ms": 12.782,
+      "max_ms": 21.505,
+      "rows_per_second": 885.69,
+      "statements": {
+        "INSERT": 4000
+      },
+      "expected": {
+        "rows": 4000,
+        "sha256_xor": "e56f7cb7ec1ccc0b41087217e6a114d118509cc4e46124a430b915efb5368af3",
+        "sha256_sum": "9d41bde843a10efe180ee935a86f6ba6e5c4d6c6794784c555acf1bd643a4c31"
+      },
+      "actual": {
+        "rows": 4000,
+        "sha256_xor": "e56f7cb7ec1ccc0b41087217e6a114d118509cc4e46124a430b915efb5368af3",
+        "sha256_sum": "9d41bde843a10efe180ee935a86f6ba6e5c4d6c6794784c555acf1bd643a4c31"
+      },
+      "correctness_passed": true
+    }
+  }
+}
