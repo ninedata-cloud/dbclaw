@@ -1,12 +1,12 @@
+from backend.storage_types import UTCDateTime, LargeText, storage_now
 """
 Alert Event Model
 
 Represents aggregated alert events that group related alerts together.
 """
 
-from sqlalchemy import BigInteger, Column, Integer, String, DateTime, Text, Boolean
+from sqlalchemy import BigInteger, Column, Integer, String, Boolean
 from sqlalchemy.orm import synonym
-from sqlalchemy.sql import func
 
 from backend.database import Base
 from backend.utils.datetime_helper import now
@@ -28,9 +28,9 @@ class AlertEvent(Base):
     alert_count = Column(Integer, nullable=False, default=1)
 
     # Time tracking
-    event_started_at = Column("event_started_at", DateTime(timezone=True), nullable=False, index=True)
-    event_ended_at = Column("event_ended_at", DateTime(timezone=True), nullable=False, index=True)
-    updated_at = Column(DateTime(timezone=True), nullable=False, default=now, server_default=func.now(), onupdate=func.now())
+    event_started_at = Column("event_started_at", UTCDateTime(timezone=True), nullable=False, index=True)
+    event_ended_at = Column("event_ended_at", UTCDateTime(timezone=True), nullable=False, index=True)
+    updated_at = Column(UTCDateTime(timezone=True), nullable=False, default=now, server_default=storage_now(), onupdate=storage_now())
 
     # Status (inherited from latest alert)
     status = Column(String(20), nullable=False, index=True)
@@ -47,16 +47,16 @@ class AlertEvent(Base):
     diagnosis_trigger_reason = Column(String(50), nullable=True, index=True)
     last_diagnosed_severity = Column(String(20), nullable=True)
     last_diagnosed_alert_count = Column(Integer, nullable=True)
-    last_diagnosis_requested_at = Column(DateTime(timezone=True), nullable=True, index=True)
-    ai_diagnosis_summary = Column(Text, nullable=True)  # AI-generated diagnosis for this event
-    root_cause = Column(Text, nullable=True)            # Root cause analysis
-    recommended_actions = Column(Text, nullable=True)  # Recommended fix actions
+    last_diagnosis_requested_at = Column(UTCDateTime(timezone=True), nullable=True, index=True)
+    ai_diagnosis_summary = Column(LargeText, nullable=True)  # AI-generated diagnosis for this event
+    root_cause = Column(LargeText, nullable=True)            # Root cause analysis
+    recommended_actions = Column(LargeText, nullable=True)  # Recommended fix actions
     diagnosis_status = Column(String(20), nullable=True)  # pending / in_progress / completed / failed
-    diagnosis_started_at = Column(DateTime(timezone=True), nullable=True, index=True)
-    diagnosis_completed_at = Column(DateTime(timezone=True), nullable=True, index=True)
+    diagnosis_started_at = Column(UTCDateTime(timezone=True), nullable=True, index=True)
+    diagnosis_completed_at = Column(UTCDateTime(timezone=True), nullable=True, index=True)
     diagnosis_locale = Column(String(35), nullable=True)
     diagnosis_source_event_id = Column(Integer, nullable=True, index=True)
-    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    created_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now())
 
     event_start_time = synonym("event_started_at")
     event_end_time = synonym("event_ended_at")

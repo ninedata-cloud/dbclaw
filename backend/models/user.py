@@ -1,5 +1,5 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, storage_now
+from sqlalchemy import Column, Integer, String, Boolean
 from backend.database import Base
 from backend.models.soft_delete import SoftDeleteMixin
 
@@ -18,6 +18,6 @@ class User(SoftDeleteMixin, Base):
     is_active = Column(Boolean, default=True)
     is_admin = Column(Boolean, default=False)
     session_version = Column(Integer, nullable=False, default=1)
-    password_changed_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    password_changed_at = Column(UTCDateTime(timezone=True), nullable=True)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now())
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now())

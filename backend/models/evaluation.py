@@ -1,6 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime, Text, Numeric
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, JSONDocument, LargeText, storage_now
+from sqlalchemy import Column, Integer, String, Numeric
 
 from backend.database import Base
 
@@ -11,11 +10,11 @@ class EvalSuite(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(120), nullable=False)
-    description = Column(Text, nullable=True)
-    case_ids = Column(JSONB, nullable=False, default=list)
+    description = Column(LargeText, nullable=True)
+    case_ids = Column(JSONDocument, nullable=False, default=list)
     is_builtin = Column(String(8), nullable=False, default="no")
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)
 
 
 class EvalRun(Base):
@@ -34,11 +33,11 @@ class EvalRun(Base):
     completed_cases = Column(Integer, nullable=False, default=0)
     failed_cases = Column(Integer, nullable=False, default=0)
     total_score = Column(Numeric(10, 2), nullable=True)
-    dimension_summary = Column(JSONB, nullable=True)
-    error_message = Column(Text, nullable=True)
-    started_at = Column(DateTime(timezone=True), nullable=True)
-    finished_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
+    dimension_summary = Column(JSONDocument, nullable=True)
+    error_message = Column(LargeText, nullable=True)
+    started_at = Column(UTCDateTime(timezone=True), nullable=True)
+    finished_at = Column(UTCDateTime(timezone=True), nullable=True)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False, index=True)
 
 
 class EvalCaseResult(Base):
@@ -53,15 +52,15 @@ class EvalCaseResult(Base):
     session_id = Column(Integer, nullable=True, index=True)
     status = Column(String(20), nullable=False, default="pending")
     score = Column(Numeric(10, 2), nullable=True)
-    dimension_scores = Column(JSONB, nullable=True)
-    judge_feedback = Column(JSONB, nullable=True)
-    tool_call_summary = Column(JSONB, nullable=True)
-    conclusion_md = Column(Text, nullable=True)
+    dimension_scores = Column(JSONDocument, nullable=True)
+    judge_feedback = Column(JSONDocument, nullable=True)
+    tool_call_summary = Column(JSONDocument, nullable=True)
+    conclusion_md = Column(LargeText, nullable=True)
     latency_ms = Column(Integer, nullable=True)
     prompt_tokens = Column(Integer, nullable=True)
     completion_tokens = Column(Integer, nullable=True)
     total_tokens = Column(Integer, nullable=True)
-    error_message = Column(Text, nullable=True)
-    started_at = Column(DateTime(timezone=True), nullable=True)
-    finished_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    error_message = Column(LargeText, nullable=True)
+    started_at = Column(UTCDateTime(timezone=True), nullable=True)
+    finished_at = Column(UTCDateTime(timezone=True), nullable=True)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False)

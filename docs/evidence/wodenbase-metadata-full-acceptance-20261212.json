@@ -1,0 +1,3019 @@
+{
+  "date": "2026-12-12",
+  "recorded_at": "2026-12-12T16:47:22.905157+08:00",
+  "scope": "Current DBClaw feature compatibility using a new Wodenbase metadata database; legacy data/schema migrations excluded",
+  "workspace_base_commit": "a64b02c",
+  "workspace_state": "uncommitted metadata support and acceptance changes",
+  "wodenbase_binary": {
+    "version": "8.0.46-wodenbase-1.0.9-20261211",
+    "sha256": "b43ae17df678edba9df5b4322ecd64cf3ab1b26c85feef7aec62a7a9864c8062",
+    "snapshot": "/tmp/dbclaw-full-metadata-20261212/wodenbase-bin"
+  },
+  "postgresql_version": "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+  "real_database_suites": {
+    "wodenbase": {
+      "tests": 15,
+      "passed": 15,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_accounts_permissions_sessions_and_passwords",
+          "seconds": 3.117
+        },
+        {
+          "name": "test_configuration_secrets_and_ai_models",
+          "seconds": 0.998
+        },
+        {
+          "name": "test_inventory_collectors_metric_queries_and_silence",
+          "seconds": 1.161
+        },
+        {
+          "name": "test_skills_execution_rating_knowledge_and_exports",
+          "seconds": 1.089
+        },
+        {
+          "name": "test_integrations_bots_and_scheduled_execution",
+          "seconds": 1.076
+        },
+        {
+          "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+          "seconds": 1.247
+        },
+        {
+          "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+          "seconds": 1.055
+        },
+        {
+          "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+          "seconds": 1.079
+        },
+        {
+          "name": "test_evaluation_run_result_replay_and_cleanup",
+          "seconds": 1.073
+        },
+        {
+          "name": "test_inspection_report_generation_sharing_export_and_deletion",
+          "seconds": 0.901
+        },
+        {
+          "name": "test_builtin_metadata_skills_and_both_collection_paths",
+          "seconds": 1.801
+        },
+        {
+          "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+          "seconds": 0.853
+        },
+        {
+          "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+          "seconds": 1.033
+        },
+        {
+          "name": "test_all_metadata_tables_have_real_write_coverage",
+          "seconds": 0.799
+        },
+        {
+          "name": "test_real_metadata_store_core_workflows",
+          "seconds": 2.516
+        }
+      ]
+    },
+    "postgresql": {
+      "tests": 15,
+      "passed": 15,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_accounts_permissions_sessions_and_passwords",
+          "seconds": 3.136
+        },
+        {
+          "name": "test_configuration_secrets_and_ai_models",
+          "seconds": 0.976
+        },
+        {
+          "name": "test_inventory_collectors_metric_queries_and_silence",
+          "seconds": 1.092
+        },
+        {
+          "name": "test_skills_execution_rating_knowledge_and_exports",
+          "seconds": 1.034
+        },
+        {
+          "name": "test_integrations_bots_and_scheduled_execution",
+          "seconds": 1.005
+        },
+        {
+          "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+          "seconds": 1.264
+        },
+        {
+          "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+          "seconds": 1.003
+        },
+        {
+          "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+          "seconds": 1.052
+        },
+        {
+          "name": "test_evaluation_run_result_replay_and_cleanup",
+          "seconds": 1.115
+        },
+        {
+          "name": "test_inspection_report_generation_sharing_export_and_deletion",
+          "seconds": 0.901
+        },
+        {
+          "name": "test_builtin_metadata_skills_and_both_collection_paths",
+          "seconds": 1.748
+        },
+        {
+          "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+          "seconds": 0.876
+        },
+        {
+          "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+          "seconds": 0.963
+        },
+        {
+          "name": "test_all_metadata_tables_have_real_write_coverage",
+          "seconds": 0.809
+        },
+        {
+          "name": "test_real_metadata_store_core_workflows",
+          "seconds": 2.262
+        }
+      ]
+    },
+    "wodenbase_after_normal_restart": {
+      "tests": 15,
+      "passed": 15,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_accounts_permissions_sessions_and_passwords",
+          "seconds": 3.349
+        },
+        {
+          "name": "test_configuration_secrets_and_ai_models",
+          "seconds": 1.039
+        },
+        {
+          "name": "test_inventory_collectors_metric_queries_and_silence",
+          "seconds": 1.022
+        },
+        {
+          "name": "test_skills_execution_rating_knowledge_and_exports",
+          "seconds": 1.04
+        },
+        {
+          "name": "test_integrations_bots_and_scheduled_execution",
+          "seconds": 0.977
+        },
+        {
+          "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+          "seconds": 1.178
+        },
+        {
+          "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+          "seconds": 0.99
+        },
+        {
+          "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+          "seconds": 0.953
+        },
+        {
+          "name": "test_evaluation_run_result_replay_and_cleanup",
+          "seconds": 0.872
+        },
+        {
+          "name": "test_inspection_report_generation_sharing_export_and_deletion",
+          "seconds": 0.994
+        },
+        {
+          "name": "test_builtin_metadata_skills_and_both_collection_paths",
+          "seconds": 1.015
+        },
+        {
+          "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+          "seconds": 0.77
+        },
+        {
+          "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+          "seconds": 0.719
+        },
+        {
+          "name": "test_all_metadata_tables_have_real_write_coverage",
+          "seconds": 0.872
+        },
+        {
+          "name": "test_real_metadata_store_core_workflows",
+          "seconds": 2.408
+        }
+      ]
+    }
+  },
+  "regression": {
+    "tests": 434,
+    "passed": 413,
+    "skipped": 21
+  },
+  "default_skip_reasons": {
+    "feature_cases_need_explicit_database_url": 14,
+    "core_database_case_needs_explicit_url": 1,
+    "migration_database_case_needs_explicit_urls": 1,
+    "timescaledb_extension_cases_need_explicit_url": 5
+  },
+  "frontend_unit_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "http_acceptance": {
+    "assertions_per_store": 191,
+    "distinct_registered_route_operations": 118,
+    "operations": [
+      "DELETE /api/ai-models/{model_id}",
+      "DELETE /api/alerts/subscriptions/{subscription_id}",
+      "DELETE /api/chat/sessions/{session_id}",
+      "DELETE /api/chat/sessions/{session_id}/messages",
+      "DELETE /api/datasources/{datasource_id}",
+      "DELETE /api/datasources/{datasource_id}/silence",
+      "DELETE /api/docs/{doc_id}",
+      "DELETE /api/eval/runs/{run_id}",
+      "DELETE /api/hosts/{host_id}",
+      "DELETE /api/inspections/reports/{report_id}",
+      "DELETE /api/integrations/{integration_id}",
+      "DELETE /api/scheduled-tasks/{task_id}",
+      "DELETE /api/skills/{skill_id}",
+      "DELETE /api/system-configs/{id}",
+      "DELETE /api/users/{user_id}",
+      "GET /api/ai-models",
+      "GET /api/alerts",
+      "GET /api/alerts/events",
+      "GET /api/alerts/events/{event_id}/alerts",
+      "GET /api/alerts/events/{event_id}/context",
+      "GET /api/alerts/public/{alert_id}",
+      "GET /api/alerts/public/{alert_id}/page",
+      "GET /api/alerts/subscriptions/list",
+      "GET /api/alerts/{alert_id}",
+      "GET /api/alerts/{alert_id}/context",
+      "GET /api/chat/sessions",
+      "GET /api/chat/sessions/{session_id}/insights",
+      "GET /api/chat/sessions/{session_id}/messages",
+      "GET /api/datasources",
+      "GET /api/datasources/latest-metrics",
+      "GET /api/datasources/{datasource_id}",
+      "GET /api/datasources/{datasource_id}/silence",
+      "GET /api/docs/categories",
+      "GET /api/docs/categories/{category_id}/documents",
+      "GET /api/docs/{doc_id}/export",
+      "GET /api/eval/cases",
+      "GET /api/eval/cases/{case_id}",
+      "GET /api/eval/runs",
+      "GET /api/eval/runs/{run_id}",
+      "GET /api/eval/runs/{run_id}/results",
+      "GET /api/eval/runs/{run_id}/results/{case_id}",
+      "GET /api/eval/runs/{run_id}/results/{case_id}/replay",
+      "GET /api/eval/suites",
+      "GET /api/eval/suites/{suite_id}",
+      "GET /api/hosts",
+      "GET /api/hosts/{host_id}/metrics",
+      "GET /api/hosts/{host_id}/summary",
+      "GET /api/inspections/baseline/{datasource_id}",
+      "GET /api/inspections/reports",
+      "GET /api/inspections/reports/detail/{report_id}",
+      "GET /api/inspections/reports/export/{report_id}/markdown",
+      "GET /api/inspections/reports/export/{report_id}/pdf",
+      "GET /api/inspections/reports/public/{report_id}",
+      "GET /api/inspections/reports/public/{report_id}/page",
+      "GET /api/inspections/reports/{datasource_id}",
+      "GET /api/instances/alert-summary",
+      "GET /api/instances/{datasource_id}/summary",
+      "GET /api/integration-bots",
+      "GET /api/integrations",
+      "GET /api/metrics/{conn_id}",
+      "GET /api/metrics/{conn_id}/health",
+      "GET /api/metrics/{conn_id}/latest",
+      "GET /api/scheduled-task-runs/{run_id}",
+      "GET /api/scheduled-tasks/{task_id}/runs",
+      "GET /api/skills/categories",
+      "GET /api/skills/search",
+      "GET /api/skills/{skill_id}",
+      "GET /api/skills/{skill_id}/executions",
+      "GET /api/skills/{skill_id}/export",
+      "GET /api/system-configs",
+      "GET /api/system-configs/dashboard",
+      "GET /api/system-configs/{id}",
+      "GET /api/users",
+      "GET /api/users/{user_id}/login-logs",
+      "POST /api/ai-models",
+      "POST /api/ai-models/{model_id}/set-default",
+      "POST /api/alerts/events/{event_id}/acknowledge",
+      "POST /api/alerts/subscriptions",
+      "POST /api/alerts/{alert_id}/resolve",
+      "POST /api/chat/sessions",
+      "POST /api/chat/sessions/{session_id}/upload",
+      "POST /api/datasources",
+      "POST /api/datasources/{datasource_id}/silence",
+      "POST /api/docs",
+      "POST /api/docs/{doc_id}/recompile",
+      "POST /api/eval/runs",
+      "POST /api/hosts",
+      "POST /api/inspections/baseline/{datasource_id}/rebuild",
+      "POST /api/inspections/config/{datasource_id}",
+      "POST /api/inspections/templates",
+      "POST /api/inspections/templates/{template_id}/toggle",
+      "POST /api/integrations",
+      "POST /api/integrations/load-builtin",
+      "POST /api/integrations/{integration_id}/test",
+      "POST /api/metrics/batch/dashboard",
+      "POST /api/scheduled-tasks",
+      "POST /api/scheduled-tasks/{task_id}/run",
+      "POST /api/skills",
+      "POST /api/skills/import",
+      "POST /api/skills/{skill_id}/rate",
+      "POST /api/skills/{skill_id}/test",
+      "POST /api/system-configs",
+      "POST /api/users",
+      "POST /api/users/{user_id}/reset-password",
+      "POST /api/users/{user_id}/toggle-status",
+      "PUT /api/ai-models/{model_id}",
+      "PUT /api/alerts/subscriptions/{subscription_id}",
+      "PUT /api/datasources/{datasource_id}",
+      "PUT /api/docs/{doc_id}",
+      "PUT /api/hosts/{host_id}",
+      "PUT /api/inspections/config/{datasource_id}",
+      "PUT /api/inspections/templates/{template_id}",
+      "PUT /api/integration-bots/{code}",
+      "PUT /api/integrations/{integration_id}",
+      "PUT /api/scheduled-tasks/{task_id}",
+      "PUT /api/skills/{skill_id}",
+      "PUT /api/system-configs/{id}",
+      "PUT /api/users/{user_id}"
+    ],
+    "wodenbase_requests": [
+      {
+        "method": "POST",
+        "path": "/api/users",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/users/72",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/users",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/users/72/reset-password",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/72/login-logs",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/users/72/toggle-status",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/users/72",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/system-configs",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/system-configs/34",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/system-configs/34",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/system-configs/dashboard",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/system-configs",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/ai-models/5",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai-models/5/set-default",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/ai-models/5",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/system-configs/34",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/hosts",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/hosts/5",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/hosts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/hosts/5/summary",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/hosts/5/metrics",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/datasources/17",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources/17",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources/latest-metrics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics/17",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics/17/latest",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics/17/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/metrics/batch/dashboard",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/instances/alert-summary",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/instances/17/summary",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources/17/silence",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources/17/silence",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/17/silence",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/17",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/hosts/5",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/skills/acceptance_f1de893c2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/search",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/categories",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/acceptance_f1de893c2d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/acceptance_f1de893c2d/export",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/import",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/skills/acceptance_f1de893c2d_import",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/acceptance_f1de893c2d/rate",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/acceptance_f1de893c2d/rate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/acceptance_f1de893c2d/executions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/docs/categories",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/docs",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/docs/171",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/docs/171/recompile",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/docs/171/export",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/docs/categories/38/documents",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/docs/171",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/skills/acceptance_f1de893c2d",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/integrations/17",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations/17/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations/load-builtin",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/integration-bots",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/integration-bots/feishu_bot",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/scheduled-tasks",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/scheduled-tasks/5",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/scheduled-tasks/5/run",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/scheduled-task-runs/7",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/scheduled-tasks/5/runs",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/scheduled-tasks/5",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/integrations/17",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/18",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/alerts/subscriptions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/9",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/9/context",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/events/7/alerts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/events/7/context",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/alerts/events/7/acknowledge",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/alerts/9/resolve",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/public/9",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/public/9/page",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/alerts/subscriptions/3",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/subscriptions/list",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/alerts/subscriptions/3",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/integrations/18",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/19",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/templates",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/inspections/templates/6",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/config/20",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/inspections/config/20",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/baseline/20",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/baseline/20/rebuild",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/templates/6/toggle",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/ai-models/6",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/20",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/chat/sessions",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/chat/sessions/7/upload",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions/7/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions/7/insights",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chat/sessions/7/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions/7/messages",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chat/sessions/7",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/cases",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/cases/mysql_connection_failure_firewall",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/suites/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/suites/4",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/eval/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/3",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/3/results",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/3/results/mysql_connection_failure_firewall",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/3/results/mysql_connection_failure_firewall/replay",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/eval/runs/3",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/21",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/detail/5",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/export/5/markdown",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/export/5/pdf",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/public/5",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/public/5/page",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/inspections/reports/5",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/21",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/list_datasource/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/list_host/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/get_current_time/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/get_metric_history/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_monitoring_data/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_inspection_report/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_alert_statistics/test",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/integrations/19",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/22",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/23",
+        "status": 200
+      }
+    ],
+    "postgresql_requests": [
+      {
+        "method": "POST",
+        "path": "/api/users",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/users/54",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/users",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/users/54/reset-password",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/54/login-logs",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/users/54/toggle-status",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/users/54",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/system-configs",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/system-configs/183",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/system-configs/183",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/system-configs/dashboard",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/system-configs",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/ai-models/9",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai-models/9/set-default",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/ai-models/9",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/system-configs/183",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/hosts",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/hosts/10",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/hosts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/hosts/10/summary",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/hosts/10/metrics",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/datasources/34",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources/34",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources/latest-metrics",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics/34",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics/34/latest",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/metrics/34/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/metrics/batch/dashboard",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/instances/alert-summary",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/instances/34/summary",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources/34/silence",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/datasources/34/silence",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/34/silence",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/34",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/hosts/10",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/skills/acceptance_9149a947ff",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/search",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/categories",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/acceptance_9149a947ff",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/acceptance_9149a947ff/export",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/import",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/skills/acceptance_9149a947ff_import",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/acceptance_9149a947ff/rate",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/acceptance_9149a947ff/rate",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/skills/acceptance_9149a947ff/executions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/docs/categories",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/docs",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/docs/176",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/docs/176/recompile",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/docs/176/export",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/docs/categories/39/documents",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/docs/176",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/skills/acceptance_9149a947ff",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/integrations/23",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations/23/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations/load-builtin",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/integration-bots",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/integration-bots/feishu_bot",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/scheduled-tasks",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/scheduled-tasks/10",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/scheduled-tasks/10/run",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/scheduled-task-runs/14",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/scheduled-tasks/10/runs",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/scheduled-tasks/10",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/integrations/23",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/35",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/alerts/subscriptions",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/events",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/19",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/19/context",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/events/14/alerts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/events/14/context",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/alerts/events/14/acknowledge",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/alerts/19/resolve",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/public/19",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/public/19/page",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/alerts/subscriptions/5",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/alerts/subscriptions/list",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/alerts/subscriptions/5",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/integrations/24",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/36",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/templates",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/inspections/templates/8",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/config/37",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/inspections/config/37",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/baseline/37",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/baseline/37/rebuild",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/inspections/templates/8/toggle",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/ai-models/10",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/37",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/chat/sessions",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/chat/sessions/14/upload",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions/14/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions/14/insights",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chat/sessions/14/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/chat/sessions/14/messages",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chat/sessions/14",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/cases",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/cases/mysql_connection_failure_firewall",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/suites",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/suites/1",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/suites/4",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/eval/runs",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/5",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/5/results",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/5/results/mysql_connection_failure_firewall",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs/5/results/mysql_connection_failure_firewall/replay",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/eval/runs",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/eval/runs/5",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/38",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/detail/10",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/export/10/markdown",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/export/10/pdf",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/public/10",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inspections/reports/public/10/page",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/inspections/reports/10",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/38",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/integrations",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_system_metadata/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/list_datasource/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/list_host/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/get_current_time/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/get_metric_history/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_monitoring_data/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_inspection_report/test",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/skills/query_alert_statistics/test",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/integrations/25",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/39",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/datasources",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/datasources/40",
+        "status": 200
+      }
+    ]
+  },
+  "table_write_coverage": {
+    "table_count": 40,
+    "tables": [
+      "ai_model",
+      "alert_ai_evaluation_log",
+      "alert_ai_policy",
+      "alert_ai_runtime_state",
+      "alert_delivery_log",
+      "alert_event",
+      "alert_message",
+      "alert_subscription",
+      "alert_template",
+      "app_user",
+      "chat_channel_binding",
+      "chat_event_dedup",
+      "chat_message",
+      "datasource",
+      "datasource_metric",
+      "diagnosis_conclusion",
+      "diagnosis_event",
+      "diagnostic_session",
+      "doc_category",
+      "doc_document",
+      "eval_case_result",
+      "eval_run",
+      "eval_suite",
+      "host",
+      "host_metric",
+      "inspection_config",
+      "inspection_trigger",
+      "integration",
+      "integration_bot_binding",
+      "integration_execution_log",
+      "login_log",
+      "metric_baseline_profile",
+      "report",
+      "scheduled_task",
+      "scheduled_task_run",
+      "skill",
+      "skill_execution",
+      "skill_rating",
+      "system_config",
+      "user_session"
+    ],
+    "database_access_mocked": false
+  },
+  "collation": {
+    "wodenbase_database_default": "utf8mb4_0900_ai_ci",
+    "all_40_table_collations": "utf8mb4_0900_bin",
+    "identity_cases": [
+      "case-sensitive usernames",
+      "trailing-space distinction",
+      "one winner among 8 concurrent inserts"
+    ]
+  },
+  "browser": {
+    "base_url": "http://127.0.0.1:19939",
+    "pages": [
+      {
+        "route": "dashboard",
+        "rendered": true,
+        "content_length": 187,
+        "heading": "主机健康\n--\n在线 0\n异常 0\n✓ 全部在线\n数据源健康\n100%\n健康 1\n异常 0\n健康数据源\nWodenbase 元数据库验收实例\nMySQL\n健康\n"
+      },
+      {
+        "route": "datasources",
+        "rendered": true,
+        "content_length": 121,
+        "heading": "编号\t名称 ▲\t类型\t标签\t主机\t数据库\t连接状态\tCPU\tQPS\t活跃连接\t操作\n1\tWodenbase 元数据库验收实例\tMYSQL\t\n验收\nWodenba"
+      },
+      {
+        "route": "hosts",
+        "rendered": true,
+        "content_length": 27,
+        "heading": "暂无主机\n\n添加第一台主机后，即可启用数据库隧道连接。"
+      },
+      {
+        "route": "monitor",
+        "rendered": true,
+        "content_length": 271,
+        "heading": "✓ 数据库健康状态: 健康 - 正常\n连接数（活跃/总数/最大）\n3/--/--\nQPS\n120.0\n缓存命中率\n--\n运行时间\n0s\nCPU 使用率\n32.5"
+      },
+      {
+        "route": "diagnosis",
+        "rendered": true,
+        "content_length": 86,
+        "heading": "元数据库验收会话\nAI\n\nWodenbase 元数据库验收记录。\n\n回到底部\n本次会话已用 0 tokens\n输入 0\n输出 0\n未配置上下文上限\n内容由AI生"
+      },
+      {
+        "route": "ai-models",
+        "rendered": true,
+        "content_length": 107,
+        "heading": "1 个模型已配置\n本地验收模型\n默认\nmetadata-test\nOpenAI 协议\n推理强度：默认\n未配置上下文上限\nhttp://127.0.0.1:199"
+      },
+      {
+        "route": "documents",
+        "rendered": true,
+        "content_length": 294,
+        "heading": "分类\nMySQL\n综合诊断\n1\n性能诊断\n6\n故障排查\n7\n配置与会话\n2\n安全与权限\n2\n技术参考\n2\nOceanBase MySQL\n综合诊断\n1\n性能诊断"
+      },
+      {
+        "route": "skills",
+        "rendered": true,
+        "content_length": 11837,
+        "heading": "诊断数据源连接\n内置\n\n执行“诊断数据源连接”操作，返回用于诊断和运维分析的结构化结果。\n\n通用诊断\nv1.0.0\ndatasource\nconnection\n"
+      },
+      {
+        "route": "system-configs",
+        "rendered": true,
+        "content_length": 2130,
+        "heading": "参数名 ↑\t参数值 ↕\t类型 ↕\t分类 ↕\t描述 ↕\t操作\nai_alert_confidence_threshold\t0.7\tFLOAT\talerting\tA"
+      },
+      {
+        "route": "scheduled-tasks",
+        "rendered": true,
+        "content_length": 36,
+        "heading": "任务\t调度\t启用\t上次运行\t下次运行\t最近结果\t操作\n\n暂无任务调度配置"
+      },
+      {
+        "route": "evaluation",
+        "rendered": true,
+        "content_length": 39,
+        "heading": "运行记录\nCase 库\n还没有评测记录。点击右上角\"启动评测\"开始第一次评测。"
+      },
+      {
+        "route": "users",
+        "rendered": true,
+        "content_length": 75,
+        "heading": "1 个用户\n用户名\t显示名称\t邮箱\t电话\t角色\t状态\t创建时间\t操作\nadmin\t-\t-\t-\t管理员\t活跃\t2026年12月12日 16:29:13\t"
+      },
+      {
+        "route": "inspection",
+        "rendered": true,
+        "content_length": 134,
+        "heading": "编号\t数据源\t触发类型\t报告状态\t标题\t创建时间\t触发原因\t操作\n\n#1\n\t\nWodenbase 元数据库验收实例\n\t未知类型\t\n已完成\n\t\nWodenbase"
+      },
+      {
+        "route": "alerts",
+        "rendered": true,
+        "content_length": 19,
+        "heading": "告警列表\n订阅管理\n告警模板\n暂无事件"
+      },
+      {
+        "route": "integrations",
+        "rendered": true,
+        "content_length": 928,
+        "heading": "出站通知\n\n向外部系统发送告警、恢复和执行结果\n\n4\n通用 Webhook 通知\n内置\n\n发送 JSON 格式的 HTTP 请求到任意 Webhook 地址\n\n"
+      },
+      {
+        "route": "instance-detail?datasource=1&tab=overview",
+        "rendered": true,
+        "content_length": 467,
+        "heading": "实例列表\n单实例诊断与优化工作台\nMYSQL\n1\nWodenbase 元数据库验收实例\n127.0.0.1:18818\n实例基本信息\n性能监控\n流量拓扑\n实时会"
+      }
+    ],
+    "errors": [],
+    "failed_api_responses": [],
+    "api_responses": [
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources/latest-metrics",
+        "status": 200
+      },
+      {
+        "url": "/api/hosts",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/metrics/1/latest?metric_type=db_status",
+        "status": 200
+      },
+      {
+        "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000",
+        "status": 200
+      },
+      {
+        "url": "/api/metrics/1/health",
+        "status": 200
+      },
+      {
+        "url": "/api/chat/skill-authorizations",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/chat/sessions",
+        "status": 200
+      },
+      {
+        "url": "/api/chat/sessions/1/insights",
+        "status": 200
+      },
+      {
+        "url": "/api/chat/sessions/1/messages",
+        "status": 200
+      },
+      {
+        "url": "/api/ai-models",
+        "status": 200
+      },
+      {
+        "url": "/api/docs/categories",
+        "status": 200
+      },
+      {
+        "url": "/api/skills/categories",
+        "status": 200
+      },
+      {
+        "url": "/api/skills?is_enabled=true",
+        "status": 200
+      },
+      {
+        "url": "/api/system-configs",
+        "status": 200
+      },
+      {
+        "url": "/api/integrations",
+        "status": 200
+      },
+      {
+        "url": "/api/scheduled-tasks",
+        "status": 200
+      },
+      {
+        "url": "/api/eval/runs",
+        "status": 200
+      },
+      {
+        "url": "/api/users",
+        "status": 200
+      },
+      {
+        "url": "/api/inspections/reports?limit=10&offset=0",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/integrations",
+        "status": 200
+      },
+      {
+        "url": "/api/alerts/events?sort_order=desc&limit=10&offset=0",
+        "status": 200
+      },
+      {
+        "url": "/api/alerts/subscriptions/list",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/integrations",
+        "status": 200
+      },
+      {
+        "url": "/api/integration-bots",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/instances/alert-summary",
+        "status": 200
+      },
+      {
+        "url": "/api/instances/1/summary",
+        "status": 200
+      },
+      {
+        "url": "/api/instances/alert-summary",
+        "status": 200
+      },
+      {
+        "url": "/api/datasources",
+        "status": 200
+      },
+      {
+        "url": "/api/instances/1/summary",
+        "status": 200
+      },
+      {
+        "url": "/api/metrics/1/health",
+        "status": 200
+      },
+      {
+        "url": "/api/metrics/1/latest?metric_type=db_status",
+        "status": 200
+      },
+      {
+        "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000",
+        "status": 200
+      }
+    ]
+  },
+  "real_http_sdk_and_websocket": {
+    "chat_session_id": 2,
+    "events": [
+      "thinking_phase",
+      "thinking_phase",
+      "thinking_phase",
+      "thinking_phase",
+      "thinking_complete",
+      "plan_created",
+      "knowledge_plan_created",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "knowledge_unit_activated",
+      "kb_document_selected",
+      "kb_document_selected",
+      "content",
+      "usage",
+      "done",
+      "diagnosis_conclusion"
+    ],
+    "persisted_assistant_status": "complete",
+    "persisted_total_tokens": 18,
+    "monitor_snapshot": {
+      "type": "db_status",
+      "datasource_id": 1,
+      "data": {
+        "qps": 120,
+        "cpu_usage": 32.5,
+        "connections_active": 3
+      },
+      "collected_at": "2026-12-12T08:29:13.793889Z"
+    },
+    "ai_test_chat_status": 200,
+    "health_status": 200,
+    "external_llm": "local HTTP OpenAI-compatible server; actual SDK and streaming engine, no database mocks"
+  },
+  "normal_restart": {
+    "data_digests_equal": true,
+    "datasets": {
+      "dbclaw_poc_metadata_supported": {
+        "table_count": 40,
+        "row_count": 481,
+        "full_field_digests": {
+          "ai_model": {
+            "rows": 2,
+            "sha256": "77a82967edce835c5ed5280657b08f44fbf0559cce98758b83893751eec5651d"
+          },
+          "alert_ai_evaluation_log": {
+            "rows": 3,
+            "sha256": "e4fe790aa7fc4b5372a3d9e28d6a945524e6232038024544de0b3ed5a6f049d9"
+          },
+          "alert_ai_policy": {
+            "rows": 1,
+            "sha256": "0aab0dc2c2ebaeb0d56a4e477c1880fa1f707661729b941e522ba1cbf2080f51"
+          },
+          "alert_ai_runtime_state": {
+            "rows": 1,
+            "sha256": "c79ce5c200f22e4a2f16ee4ca1413c513e8c433c33819f1e7a58effd5f38acc7"
+          },
+          "alert_delivery_log": {
+            "rows": 2,
+            "sha256": "7c52c51d691420fc161749ddba648ca0b7812f485dcadd2b39e18c4560fb6fb3"
+          },
+          "alert_event": {
+            "rows": 3,
+            "sha256": "d3343f7a2d77569abdaf856bd1259e33c90d465a0615e3deaf9323bc73cd6413"
+          },
+          "alert_message": {
+            "rows": 4,
+            "sha256": "0313412cc305fe15723da4860ff85d2d9bc492457211401b691bdf49aea040a2"
+          },
+          "alert_subscription": {
+            "rows": 1,
+            "sha256": "e866ba1e7e8cb4b427417279107fb6db33ec27f295c00b04d4a7064804b36023"
+          },
+          "alert_template": {
+            "rows": 4,
+            "sha256": "386ae962f3e3f72e64cc8230b158089c7e0eb6ff8ecfbdddf91c8137c9bc8b5d"
+          },
+          "app_user": {
+            "rows": 7,
+            "sha256": "d26d30df416d921956145f75a5b734823609a9a08b97dcb27c54a084cc88e64b"
+          },
+          "chat_channel_binding": {
+            "rows": 4,
+            "sha256": "44d16940c75e9b93e1b50e46bc1019e40b90dc7538c3f35b47991f3fcab279a5"
+          },
+          "chat_event_dedup": {
+            "rows": 1,
+            "sha256": "3495df874b8c1257595a2001692b282232855d16a3f4a074f9baa64a37efe545"
+          },
+          "chat_message": {
+            "rows": 8,
+            "sha256": "f5c2c35a64add98d100d5aaf1994ec4e92649fa3bcffa39dcfb522e2a6db7d4b"
+          },
+          "datasource": {
+            "rows": 8,
+            "sha256": "3af4a50bda0512b09fc276aed72bb4d8b1a02dfbb1bf9f5d478f5b0dfcdee548"
+          },
+          "datasource_metric": {
+            "rows": 15,
+            "sha256": "64e8f31157aa335049c4e87d6ed6d451b884461bf69218087f5e1ef37c83ca67"
+          },
+          "diagnosis_conclusion": {
+            "rows": 1,
+            "sha256": "9e2d4101d7dc5f80e835f4b76eb3ca3be9d12b1d5407c6af9f9dd43662f8652a"
+          },
+          "diagnosis_event": {
+            "rows": 5,
+            "sha256": "a17916b89b8ceb6217c3e117869e1963b60a4bbf33b3ac9235611541c18866c2"
+          },
+          "diagnostic_session": {
+            "rows": 3,
+            "sha256": "bbf52ebbc6e82aa12432001a510c09b8def376dd555d559218d0038ad829afa6"
+          },
+          "doc_category": {
+            "rows": 36,
+            "sha256": "e47d8c9655cd7fd11486e72ba6e72edff0f0ecb9cf0a5ced3766fdb9a5597ae5"
+          },
+          "doc_document": {
+            "rows": 168,
+            "sha256": "14b3ff634599564407767d2b890127e49a3e664932573c4f43ab678f65e35600"
+          },
+          "eval_case_result": {
+            "rows": 0,
+            "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+          },
+          "eval_run": {
+            "rows": 0,
+            "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+          },
+          "eval_suite": {
+            "rows": 2,
+            "sha256": "8256fa2a5649bd1f409dd315ca0e09642290e9154a2065b269bf73cd2a882512"
+          },
+          "host": {
+            "rows": 2,
+            "sha256": "adfd1808d073e1706d09a612291daaf35a2458b33ed14b63f3f6e35b0bc9843c"
+          },
+          "host_metric": {
+            "rows": 5,
+            "sha256": "8ebf18b4315bab9a4b198565beec69fd21f3c395723492a920f544ccdc62c328"
+          },
+          "inspection_config": {
+            "rows": 1,
+            "sha256": "4111bcbb022320e28ca01419b9e29194638ab6ad0d68603a8caff13a70b847d3"
+          },
+          "inspection_trigger": {
+            "rows": 1,
+            "sha256": "09909f2ce4bfcc32d68d9d1d84695719b8dd8c34e1c868899b262cc49f8fe2ef"
+          },
+          "integration": {
+            "rows": 13,
+            "sha256": "998355c913f56144d7eca50c174d8ef4627384832284379ed237448651f1a67a"
+          },
+          "integration_bot_binding": {
+            "rows": 3,
+            "sha256": "6749c07307726732235d36da2f2e027940c092a42682b526c45d5aab83dceebd"
+          },
+          "integration_execution_log": {
+            "rows": 3,
+            "sha256": "e7b7a120c813d426325e050c9be439ad3504cb652487f2c4c8e99f001de4ee28"
+          },
+          "login_log": {
+            "rows": 18,
+            "sha256": "50badace4698288a3f2366d5fffbea6ea98ff2ba6add8687b4264976eeb032bb"
+          },
+          "metric_baseline_profile": {
+            "rows": 1,
+            "sha256": "5f2201635b532c3cfe76ed7e798571f5f384e3695497c86ccfe34fbc2fae4735"
+          },
+          "report": {
+            "rows": 2,
+            "sha256": "2c6e29ed22999384be64cc88d879ef7a541ab0ba14d0f41c5aeff817f66d2b02"
+          },
+          "skill": {
+            "rows": 87,
+            "sha256": "e396ddb585a22d82d64aaf23ca1d7af6c92c1a4182d212cc6e3aae8dd24c6f1c"
+          },
+          "skill_execution": {
+            "rows": 13,
+            "sha256": "3b95571ac2e25740898af22c511fde1e7bedccce77c204563aa95251d6a56396"
+          },
+          "skill_rating": {
+            "rows": 1,
+            "sha256": "ad4818932260fb8e404407b2c8c26f0219bd6da3d56e22f6edebe479c98c38a3"
+          },
+          "system_config": {
+            "rows": 30,
+            "sha256": "c502f1c8fac1d447807d33ef3ed60cf14595b8c4f3897c52e0f7dc6ed6ee2a7a"
+          },
+          "user_session": {
+            "rows": 18,
+            "sha256": "8c4f5e12983fbf6919a0ee0301f6920c7e55d0b51cacb44c0cffc7ec75fcb300"
+          },
+          "scheduled_task": {
+            "rows": 2,
+            "sha256": "c4fe95b0eeaf1cd917c85cc658dfba38cdde5107430936d6da1d2b3887cbcf21"
+          },
+          "scheduled_task_run": {
+            "rows": 2,
+            "sha256": "7cfc3420537c649f9059c98ed4e1476bbb5717795a762f09bb490f60c5c7377e"
+          }
+        }
+      },
+      "dbclaw_poc_browser": {
+        "table_count": 40,
+        "row_count": 367,
+        "full_field_digests": {
+          "ai_model": {
+            "rows": 1,
+            "sha256": "2ae736040c8ce156f868a235673539245db1fa5c3dc30a573df6a70c129de0c4"
+          },
+          "alert_ai_evaluation_log": {
+            "rows": 0,
+            "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+          },
+          "alert_ai_policy": {
+            "rows": 0,
+            "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+          },
+          "alert_ai_runtime_state": {
+            "rows": 0,
+            "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+          },
+          "alert_delivery_log": {
+            "rows": 0,
+            "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+          },
+          "alert_event": {
+            "rows": 0,
+            "sha256": "411bfbe1fb7fb238951ff2771f74b9c4ac8aada27820823e5e17b21892f55f62"
+          },
+          "alert_message": {
+            "rows": 0,
+            "sha256": "ce5d5339b4582f8804a0eb7c49d2f51c07463a818d9e54e57b6bb818ae16f5d8"
+          },
+          "alert_subscription": {
+            "rows": 0,
+            "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+          },
+          "alert_template": {
+            "rows": 3,
+            "sha256": "a001c7153bf409eede154a3d80e6b734788a2f12c194bb6e4e5bb8813d51c3c0"
+          },
+          "app_user": {
+            "rows": 1,
+            "sha256": "a8b105042d4d0963925b4876b617f981908e6283f2581ee426a6024be810b2e1"
+          },
+          "chat_channel_binding": {
+            "rows": 0,
+            "sha256": "70ad16d12637b32a4554b25c6603ce2cda8635cb4828bc8754302d38b2632122"
+          },
+          "chat_event_dedup": {
+            "rows": 0,
+            "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+          },
+          "chat_message": {
+            "rows": 3,
+            "sha256": "082c0a75485b14f74ceae5dd9252b141839ada9fc988bd8f99c861234a1b00f3"
+          },
+          "datasource": {
+            "rows": 1,
+            "sha256": "0537735fac5c02ca404f478cae57243b7bfaee8d1a05ffbb0cca2e60e6c1c06f"
+          },
+          "datasource_metric": {
+            "rows": 1,
+            "sha256": "2840f0496a3ef6e364124acc3acbc73d3ec753bee65df8bbc614e9dc1ee6616f"
+          },
+          "diagnosis_conclusion": {
+            "rows": 1,
+            "sha256": "2b20de05167a1387a9bd589606afc283c05b69b6b6d0ee00cb71bf1c48a105ac"
+          },
+          "diagnosis_event": {
+            "rows": 18,
+            "sha256": "cad7be1d290d0c8fd3092ee0d4b076b701f35c33cfd25e04976637aa9e5446cc"
+          },
+          "diagnostic_session": {
+            "rows": 2,
+            "sha256": "337a1e35398434936e3a49fed5dd99b97e5de92b564f85c8a53c11414753db75"
+          },
+          "doc_category": {
+            "rows": 35,
+            "sha256": "7211f8b4350ac8432fc1f35c7a08ae109933b1ebdd65021d56329bcce59288b5"
+          },
+          "doc_document": {
+            "rows": 166,
+            "sha256": "6f587b7a9fecde73217a6b7379b4a8a5fabf40aec4097003039a1947d6418153"
+          },
+          "eval_case_result": {
+            "rows": 0,
+            "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+          },
+          "eval_run": {
+            "rows": 0,
+            "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+          },
+          "eval_suite": {
+            "rows": 0,
+            "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+          },
+          "host": {
+            "rows": 0,
+            "sha256": "3df91348f2663d4ef9e09fde5f1c85b4a618aa6bbf8b7e5d7bd018c470d1e1a3"
+          },
+          "host_metric": {
+            "rows": 0,
+            "sha256": "12ad9f223e84f700402776e3babe86d03479da83f3e3d13774141039ee168a2a"
+          },
+          "inspection_config": {
+            "rows": 1,
+            "sha256": "b14be20144d6fe2e88f8f3a2bccdc68d20a614ae7f7c6cb891c6fc439ebff994"
+          },
+          "inspection_trigger": {
+            "rows": 0,
+            "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+          },
+          "integration": {
+            "rows": 10,
+            "sha256": "ae8a6efa5b62800ab8570dc0a83ef88e73311e4e863e3facf24c8645282e872c"
+          },
+          "integration_bot_binding": {
+            "rows": 3,
+            "sha256": "d6f8f6e75e7ccadad97dd38724c475684ec07bbf3b4923bb4604b056762a4e86"
+          },
+          "integration_execution_log": {
+            "rows": 0,
+            "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+          },
+          "login_log": {
+            "rows": 2,
+            "sha256": "6e89b4de8c1d97507e85cf09c737199b9388a3b5e1cb255fe0df2bdc176bc708"
+          },
+          "metric_baseline_profile": {
+            "rows": 0,
+            "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+          },
+          "report": {
+            "rows": 1,
+            "sha256": "3e0291e1d6a07ba8dcf216816dd73d09b8e96d0da6c0c85386ea67df78419d0a"
+          },
+          "skill": {
+            "rows": 87,
+            "sha256": "c9930f78dd578fa907ab332dc4a66bf4b536b421880e09010898a7a3a498f433"
+          },
+          "skill_execution": {
+            "rows": 0,
+            "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+          },
+          "skill_rating": {
+            "rows": 0,
+            "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+          },
+          "system_config": {
+            "rows": 29,
+            "sha256": "b6762638052dbb2bfbee3f85d566b40f81c3dcc50155bc1bd480b8ab5a920037"
+          },
+          "user_session": {
+            "rows": 2,
+            "sha256": "968e2ec86f8408e8acc618074cff924a28a7a6f227460170be88eb15ce73bbba"
+          },
+          "scheduled_task": {
+            "rows": 0,
+            "sha256": "5d618f5ecc3e67f47b9cb0a4a88e074da6042017c93474ed108c1c7a52f69db4"
+          },
+          "scheduled_task_run": {
+            "rows": 0,
+            "sha256": "291c3caf990411e903b38758e2d167b27a7fb063f4035def76c355477cd86028"
+          }
+        }
+      }
+    },
+    "server_start_records": {
+      "postgresql": {
+        "label": "normal-restart",
+        "sql_ready_seconds": 0.129,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0
+      },
+      "wodenbase": {
+        "label": "normal-restart",
+        "sql_ready_seconds": 0.8481,
+        "index_rebuild_messages": 34,
+        "recovery_log": [
+          "[2026-12-12 16:43:11.259] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      }
+    }
+  },
+  "changes": [
+    "Explicit utf8mb4 binary NO PAD table collation across all models",
+    "UTC timestamps and monotonic duration for inbound integration collection",
+    "Bounded portable metric retention and managed worker lifecycle",
+    "Metadata SQL skill derives all 40 real table names from ORM metadata",
+    "Real database feature acceptance and full table write coverage"
+  ],
+  "portable_retention_checks": [
+    "disabled by default",
+    "strict cutoff preserves exact boundary",
+    "full composite key preserves same-id newer rows",
+    "per-table batch budget",
+    "repeat cleanup is idempotent",
+    "worker retries errors and cancels on shutdown"
+  ],
+  "external_boundaries": {
+    "ssh": "deterministic SSH/OS response doubles; actual metadata persistence",
+    "ai_service_tests": "deterministic model text/event responses; actual policy/evaluation/chat persistence",
+    "live_ai": "local OpenAI-compatible HTTP server; actual OpenAI SDK and conversation engine",
+    "notification": "actual local Python integration execution returning success; no messages delivered to real recipients"
+  },
+  "limits": [
+    "No legacy data/schema migration acceptance",
+    "No claim of live external-account or target SSH/DB connectivity",
+    "TimescaleDB extension compression/partitioning stays PostgreSQL-specific",
+    "No new million-row performance or fault-injection benchmark"
+  ],
+  "artifact_root": "/tmp/dbclaw-full-metadata-20261212",
+  "project_env_modified": false,
+  "test_services_stopped_cleanly": true
+}

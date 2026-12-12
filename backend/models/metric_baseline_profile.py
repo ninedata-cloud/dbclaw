@@ -1,5 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime, Numeric, UniqueConstraint
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, storage_now
+from sqlalchemy import Column, Integer, String, Numeric, UniqueConstraint
 
 from backend.database import Base
 
@@ -28,6 +28,6 @@ class MetricBaselineProfile(Base):
     p50_value = Column(Numeric(22, 4), nullable=True)
     p95_value = Column(Numeric(22, 4), nullable=True)
     stddev_value = Column(Numeric(22, 4), nullable=True)
-    last_snapshot_at = Column(DateTime(timezone=True), nullable=True, index=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    last_snapshot_at = Column(UTCDateTime(timezone=True), nullable=True, index=True)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)

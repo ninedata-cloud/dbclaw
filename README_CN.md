@@ -1,5 +1,7 @@
 # DBClaw
 
+Wodenbase 元数据库支持：[配置与全功能验收说明](docs/WODENBASE_METADATA_SUPPORT.md)。PostgreSQL 仍为默认存储。
+
 [简体中文](README.md) | [English](README_EN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)

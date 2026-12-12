@@ -5,9 +5,10 @@ sqlalchemy[asyncio]>=2.0.0
 pydantic>=2.0.0
 pydantic-settings>=2.0.0
 
-# PostgreSQL metadata store
+# Metadata stores: PostgreSQL (default), Wodenbase (MySQL protocol)
 asyncpg>=0.29.0
 psycopg2-binary>=2.9.0
+aiomysql>=0.2.0
 
 # Authentication & security
 python-jose[cryptography]>=3.3.0
@@ -40,7 +41,6 @@ markdown-it-py>=3.0.0
 aiofiles>=23.0.0
 
 # Optional database drivers (install only if needed)
-aiomysql>=0.2.0
 pyodbc>=5.0.0
 pymssql>=2.2.0
 oracledb>=1.0.0

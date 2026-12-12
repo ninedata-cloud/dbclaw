@@ -1,7 +1,9 @@
 import logging
 
+from sqlalchemy import Table
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.engine import make_url
 from backend.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -10,12 +12,21 @@ _engine = None
 _session_factory = None
 
 
+def metadata_connect_args(database_url: str) -> dict:
+    url = make_url(database_url)
+    driver = url.drivername
+    if url.get_backend_name() in ("postgresql", "postgres"):
+        return {"ssl": False}
+    if driver == "mysql+aiomysql":
+        return {"charset": "utf8mb4", "init_command": "SET time_zone = '+00:00'"}
+    raise RuntimeError(
+        "元数据库支持 PostgreSQL 或 Wodenbase（mysql+aiomysql），请检查 DATABASE_URL。"
+    )
+
+
 def _create_engine():
     settings = get_settings()
-    if not settings.database_url.startswith(("postgresql", "postgres")):
-        raise RuntimeError("元数据库仅支持 PostgreSQL，请检查 DATABASE_URL 配置。")
-
-    connect_args = {"ssl": False}
+    connect_args = metadata_connect_args(settings.database_url)
     return create_async_engine(
         settings.database_url,
         echo=settings.debug,
@@ -61,7 +72,18 @@ async_session = _LazyAsyncSessionProxy()
 
 
 class Base(DeclarativeBase):
-    pass
+    # MySQL drivers do not advertise RETURNING. Load server-generated timestamps
+    # during flush so async response serialization never triggers implicit I/O.
+    __mapper_args__ = {"eager_defaults": True}
+
+    @classmethod
+    def __table_cls__(cls, *args, **kwargs):
+        # Preserve PostgreSQL's case-sensitive and trailing-space identity
+        # semantics even if the Wodenbase database has a different default.
+        # PostgreSQL ignores these MySQL-specific table options.
+        kwargs.setdefault("mysql_charset", "utf8mb4")
+        kwargs.setdefault("mysql_collate", "utf8mb4_0900_bin")
+        return Table(*args, **kwargs)
 
 
 async def get_db() -> AsyncSession:

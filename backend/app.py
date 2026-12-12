@@ -329,6 +329,11 @@ async def lifespan(app: FastAPI):
     await task_manager.register_task("host_metrics_collector", collect_host_metric())
     logger.info("Host metrics collector started")
 
+    if settings.metric_retention_days > 0:
+        from backend.services.metric_retention_service import run_metric_retention
+        await task_manager.register_task("metric_history_retention", run_metric_retention())
+        logger.info("Metric history retention started: %s days", settings.metric_retention_days)
+
     # Start notification dispatcher
     from backend.services.notification_dispatcher import start_notification_dispatcher
     await task_manager.register_task("notification_dispatcher", start_notification_dispatcher())

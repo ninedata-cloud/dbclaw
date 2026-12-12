@@ -1,17 +1,5 @@
-from sqlalchemy import (
-    Column,
-    Integer,
-    BigInteger,
-    String,
-    Text,
-    Boolean,
-    DateTime,
-    CheckConstraint,
-    UniqueConstraint,
-    Index,
-)
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, JSONDocument, LargeText, storage_now, json_object_default
+from sqlalchemy import Column, Integer, BigInteger, String, Boolean, CheckConstraint, UniqueConstraint, Index
 
 from backend.database import Base
 
@@ -24,19 +12,19 @@ class Skill(Base):
     version = Column(String(20), nullable=False)
     author_id = Column(Integer, nullable=True)
     category = Column(String(50), nullable=True)
-    description = Column(Text, nullable=True)
+    description = Column(LargeText, nullable=True)
     content_locale = Column(String(35), nullable=False, default="und", server_default="und")
-    i18n = Column(JSONB, nullable=False, default=dict, server_default='{}')
-    tags = Column(JSONB, nullable=False, default=list)  # List of strings
-    parameters = Column(JSONB, nullable=False, default=list)  # List of parameter definitions
-    dependencies = Column(JSONB, nullable=False, default=list)  # List of dependency specifications
-    permissions = Column(JSONB, nullable=False, default=list)  # List of required permissions
+    i18n = Column(JSONDocument, nullable=False, default=dict, server_default=json_object_default)
+    tags = Column(JSONDocument, nullable=False, default=list)  # List of strings
+    parameters = Column(JSONDocument, nullable=False, default=list)  # List of parameter definitions
+    dependencies = Column(JSONDocument, nullable=False, default=list)  # List of dependency specifications
+    permissions = Column(JSONDocument, nullable=False, default=list)  # List of required permissions
     timeout = Column(Integer, nullable=True)  # Execution timeout in seconds (optional)
-    code = Column(Text, nullable=False)
+    code = Column(LargeText, nullable=False)
     is_builtin = Column(Boolean, nullable=False, default=False)
     is_enabled = Column(Boolean, nullable=False, default=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)
 
 
 class SkillExecution(Base):
@@ -49,12 +37,12 @@ class SkillExecution(Base):
     skill_id = Column(String(100), nullable=False, index=True)
     session_id = Column(Integer, nullable=True)
     user_id = Column(Integer, nullable=True)
-    parameters = Column(JSONB, nullable=True)
-    result = Column(JSONB, nullable=True)
-    error = Column(Text, nullable=True)
+    parameters = Column(JSONDocument, nullable=True)
+    result = Column(JSONDocument, nullable=True)
+    error = Column(LargeText, nullable=True)
     execution_time_ms = Column(Integer, nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False, index=True)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)
 
 
 class SkillRating(Base):
@@ -67,6 +55,6 @@ class SkillRating(Base):
     skill_id = Column(String(100), nullable=False, index=True)
     user_id = Column(Integer, nullable=False)
     rating = Column(Integer, CheckConstraint("rating >= 1 AND rating <= 5"), nullable=False)
-    comment = Column(Text, nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    comment = Column(LargeText, nullable=True)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)

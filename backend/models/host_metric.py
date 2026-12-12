@@ -1,6 +1,5 @@
-from sqlalchemy import BigInteger, Column, Integer, Numeric, DateTime, Index, PrimaryKeyConstraint
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, JSONDocument, storage_now
+from sqlalchemy import BigInteger, Column, Integer, Numeric, Index, PrimaryKeyConstraint
 from backend.database import Base
 from backend.utils.datetime_helper import now
 
@@ -17,8 +16,8 @@ class HostMetric(Base):
     cpu_usage = Column(Numeric(22, 4), nullable=True)
     memory_usage = Column(Numeric(22, 4), nullable=True)
     disk_usage = Column(Numeric(22, 4), nullable=True)
-    data = Column(JSONB, nullable=True)  # 完整 OS 指标 JSON（含磁盘IO、网络IO、负载等）
+    data = Column(JSONDocument, nullable=True)  # 完整 OS 指标 JSON（含磁盘IO、网络IO、负载等）
     # 优先使用代码侧 UTC aware 时间，保留 server_default 兼容历史库结构
-    collected_at = Column(DateTime(timezone=True), default=now, server_default=func.now(), index=True)
-    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+    collected_at = Column(UTCDateTime(timezone=True), default=now, server_default=storage_now(), index=True)
+    created_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now())
+    updated_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now(), onupdate=storage_now())

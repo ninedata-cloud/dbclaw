@@ -1,7 +1,6 @@
-from sqlalchemy import Boolean, Column, DateTime, Numeric, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSONB
+from backend.storage_types import UTCDateTime, JSONDocument, LargeText, storage_now
+from sqlalchemy import Boolean, Column, Numeric, Integer, String
 from sqlalchemy.orm import synonym
-from sqlalchemy.sql import func
 
 from backend.database import Base
 
@@ -23,16 +22,16 @@ class AlertAIEvaluationLog(Base):
     severity_source = Column(String(20), nullable=True, index=True)  # explicit, inferred, invalid
     should_trigger_inspection = Column("should_trigger_inspection", Boolean, nullable=False, default=False)
     is_accepted = Column("is_accepted", Boolean, nullable=False, default=False, index=True)
-    error_message = Column(Text, nullable=True)
-    reason = Column(Text, nullable=True)
-    evidence = Column(JSONB, nullable=True)
-    feature_summary = Column(JSONB, nullable=True)
-    raw_response = Column(Text, nullable=True)
+    error_message = Column(LargeText, nullable=True)
+    reason = Column(LargeText, nullable=True)
+    evidence = Column(JSONDocument, nullable=True)
+    feature_summary = Column(JSONDocument, nullable=True)
+    raw_response = Column(LargeText, nullable=True)
     prompt_tokens = Column(Integer, nullable=True)
     completion_tokens = Column(Integer, nullable=True)
     total_tokens = Column(Integer, nullable=True)
     latency_ms = Column(Integer, nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False, index=True)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)
     trigger_inspection = synonym("should_trigger_inspection")
     accepted = synonym("is_accepted")

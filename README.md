@@ -1,5 +1,7 @@
 # DBClaw
 
+Wodenbase metadata storage: [configuration and full feature acceptance](docs/WODENBASE_METADATA_SUPPORT.md). PostgreSQL remains the default.
+
 [简体中文](README.md) | [English](README_EN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)

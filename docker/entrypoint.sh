@@ -24,7 +24,11 @@ from urllib.parse import urlsplit
 
 url = sys.argv[1] if len(sys.argv) > 1 else ""
 try:
-    host = (urlsplit(url).hostname or "").lower()
+    parsed = urlsplit(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme == "mysql+aiomysql":
+        print("external")
+        sys.exit(0)
 except Exception:
     host = ""
 local_hosts = {"", "127.0.0.1", "localhost", "::1", "0.0.0.0"}

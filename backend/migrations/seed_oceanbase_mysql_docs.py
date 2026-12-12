@@ -54,7 +54,9 @@ async def upgrade():
                 select(DocDocument).where(
                     DocDocument.is_builtin == True,
                     DocDocument.title == doc_def["title"],
-                )
+                    DocDocument.category_id == category_map[doc_def["category"]],
+                    DocDocument.content_locale == "zh-CN",
+                ).order_by(DocDocument.id).limit(1)
             )
             existing_doc = existing.scalar_one_or_none()
             category = doc_def["category"]
@@ -78,6 +80,7 @@ async def upgrade():
                 summary=auto_summary(doc_def["content"]),
                 is_builtin=True,
                 is_active=True,
+                content_locale="zh-CN",
                 scope="builtin",
                 doc_kind="reference" if category == "技术参考" else ("sop" if category == "综合诊断" else "runbook"),
                 db_types=[DB_TYPE, "oceanbase"],

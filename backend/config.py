@@ -4,6 +4,7 @@ from functools import lru_cache
 from urllib.parse import quote
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field
 
 from backend.version import APP_VERSION, load_build_info
 
@@ -53,6 +54,13 @@ class Settings(BaseSettings):
     timescale_chunk_interval: str = "1 day"
     timescale_compress_after: str = "7 days"
     timescale_retention_interval: str = ""
+
+    # Portable metric retention for Wodenbase and ordinary PostgreSQL.
+    # Disabled unless explicitly configured; each pass uses bounded transactions.
+    metric_retention_days: int = Field(default=0, ge=0, le=36500)
+    metric_retention_batch_size: int = Field(default=1000, ge=1, le=10000)
+    metric_retention_max_batches: int = Field(default=10, ge=1, le=1000)
+    metric_retention_interval_seconds: int = Field(default=3600, ge=60)
 
     metric_interval: int = 60
     datasource_collection_concurrency: int = 24

@@ -1,6 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime, Index
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, JSONDocument, storage_now
+from sqlalchemy import Column, Integer, String, Index, column
 from sqlalchemy.sql.expression import func as sql_func
 
 from backend.database import Base
@@ -13,7 +12,7 @@ class ChatChannelBinding(Base):
             'uq_chat_channel_binding_channel_chat_user',
             'channel_type',
             'external_chat_id',
-            sql_func.coalesce('external_user_id', ''),
+            sql_func.coalesce(column('external_user_id'), ''),
             unique=True
         ),
     )
@@ -27,10 +26,10 @@ class ChatChannelBinding(Base):
     integration_id = Column(Integer, nullable=True, index=True)
     default_datasource_id = Column(Integer, nullable=True)
     default_model_id = Column(Integer, nullable=True)
-    kb_ids = Column(JSONB, nullable=True)
-    disabled_tools = Column(JSONB, nullable=True)
+    kb_ids = Column(JSONDocument, nullable=True)
+    disabled_tools = Column(JSONDocument, nullable=True)
     locale = Column(String(35), nullable=True)
     timezone = Column(String(64), nullable=True)
-    last_message_at = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+    last_message_at = Column(UTCDateTime(timezone=True), nullable=True)
+    created_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now())
+    updated_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now(), onupdate=storage_now())

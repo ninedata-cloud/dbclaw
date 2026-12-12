@@ -15,6 +15,7 @@ from sqlalchemy.exc import ArgumentError
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from backend.config import Settings
+from backend.database import metadata_connect_args
 from backend.utils.security import verify_password
 
 logger = logging.getLogger(__name__)
@@ -308,10 +309,17 @@ async def _fetch_admin_password_hash(database_url: str) -> tuple[str | None, str
             database_url,
             echo=False,
             pool_pre_ping=True,
-            connect_args={"ssl": False},
+            connect_args=metadata_connect_args(database_url),
         )
         async with engine.connect() as conn:
-            table_exists_result = await conn.execute(text("SELECT to_regclass('app_user')"))
+            if engine.dialect.name == "mysql":
+                table_exists_sql = (
+                    "SELECT table_name FROM information_schema.tables "
+                    "WHERE table_schema = DATABASE() AND table_name = 'app_user'"
+                )
+            else:
+                table_exists_sql = "SELECT to_regclass('app_user')"
+            table_exists_result = await conn.execute(text(table_exists_sql))
             table_exists_row = table_exists_result.first()
             if not table_exists_row or not table_exists_row[0]:
                 return None, None
@@ -473,6 +481,8 @@ async def _check_metadata_database(settings: Settings, *, shared_engine=None) ->
         )
 
     driver = url.drivername
+    if driver == "mysql+aiomysql":
+        return await _check_wodenbase_database(settings, shared_engine=shared_engine)
     if driver.startswith(POSTGRES_DRIVERS):
         return await _check_postgres_database(
             database_url,
@@ -486,9 +496,40 @@ async def _check_metadata_database(settings: Settings, *, shared_engine=None) ->
         status="fail",
         severity="blocker",
         summary=f"Unsupported metadata database driver: {driver}",
-        detail="Only PostgreSQL is supported as the metadata database.",
-        suggestion="Change DATABASE_URL to a PostgreSQL connection string.",
+        detail="Supported metadata stores: PostgreSQL and Wodenbase (mysql+aiomysql).",
+        suggestion="Use a PostgreSQL URL or a mysql+aiomysql URL for Wodenbase.",
     )
+
+
+async def _check_wodenbase_database(settings: Settings, *, shared_engine=None) -> CheckResult:
+    engine = shared_engine
+    owns_engine = engine is None
+    try:
+        if engine is None:
+            engine = create_async_engine(
+                settings.database_url, pool_pre_ping=True,
+                connect_args=metadata_connect_args(settings.database_url),
+            )
+
+        async def probe():
+            async with engine.connect() as conn:
+                await conn.execute(text("SELECT 1"))
+
+        await asyncio.wait_for(probe(), timeout=max(0.1, settings.readiness_database_timeout_seconds))
+        return CheckResult(
+            name="Metadata database", status="pass", severity="info",
+            summary="The Wodenbase metadata database connection is healthy.",
+        )
+    except Exception as exc:
+        return CheckResult(
+            name="Metadata database", status="fail", severity="blocker",
+            summary="The Wodenbase metadata database connection failed.",
+            detail=_format_exception_detail(exc),
+            suggestion="Verify the Wodenbase endpoint, credentials, and database name.",
+        )
+    finally:
+        if owns_engine and engine is not None:
+            await engine.dispose()
 
 
 async def _check_postgres_database(

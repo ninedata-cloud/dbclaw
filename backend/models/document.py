@@ -1,6 +1,5 @@
-from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime, Index
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, JSONDocument, LargeText, storage_now
+from sqlalchemy import Column, Integer, String, Boolean, Index
 from backend.database import Base
 from backend.models.soft_delete import SoftDeleteMixin
 
@@ -18,8 +17,8 @@ class DocCategory(Base):
     parent_id = Column(Integer, nullable=True)
     sort_order = Column(Integer, default=0)
     icon = Column(String(50), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), nullable=False)
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now(), nullable=False)
 
 
 class DocDocument(SoftDeleteMixin, Base):
@@ -31,29 +30,29 @@ class DocDocument(SoftDeleteMixin, Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     category_id = Column(Integer, nullable=False)
     title = Column(String(200), nullable=False)
-    content = Column(Text, nullable=False)   # 完整 Markdown，最大约 50K 字符
+    content = Column(LargeText, nullable=False)   # 完整 Markdown，最大约 50K 字符
     content_locale = Column(String(35), nullable=False, default="und", server_default="und", index=True)
     translation_group_id = Column(String(100), nullable=True, index=True)
-    summary = Column(Text, nullable=True)    # 100 字内摘要，供 AI 目录使用
+    summary = Column(LargeText, nullable=True)    # 100 字内摘要，供 AI 目录使用
     is_builtin = Column(Boolean, default=False)
     is_active = Column(Boolean, default=True)
     scope = Column(String(20), default="builtin")
     doc_kind = Column(String(30), default="reference")
-    db_types = Column(JSONB, nullable=True)
-    issue_categories = Column(JSONB, nullable=True)
-    datasource_ids = Column(JSONB, nullable=True)
-    host_ids = Column(JSONB, nullable=True)
-    tags = Column(JSONB, nullable=True)
+    db_types = Column(JSONDocument, nullable=True)
+    issue_categories = Column(JSONDocument, nullable=True)
+    datasource_ids = Column(JSONDocument, nullable=True)
+    host_ids = Column(JSONDocument, nullable=True)
+    tags = Column(JSONDocument, nullable=True)
     priority = Column(Integer, default=0)
     freshness_level = Column(String(20), default="stable")
     enabled_in_diagnosis = Column(Boolean, default=True)
-    diagnosis_profile = Column(JSONB, nullable=True)
-    compiled_snapshot = Column(JSONB, nullable=True)
-    compiled_at = Column(DateTime(timezone=True), nullable=True)
+    diagnosis_profile = Column(JSONDocument, nullable=True)
+    compiled_snapshot = Column(JSONDocument, nullable=True)
+    compiled_at = Column(UTCDateTime(timezone=True), nullable=True)
     quality_status = Column(String(20), default="draft")
     sort_order = Column(Integer, default=0)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    created_at = Column(UTCDateTime(timezone=True), server_default=storage_now())
+    updated_at = Column(UTCDateTime(timezone=True), server_default=storage_now(), onupdate=storage_now())
     created_by = Column(Integer, nullable=True)  # user id，内置文档为 NULL
 
     @property

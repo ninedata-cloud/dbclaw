@@ -6,6 +6,7 @@
 
 import asyncio
 import logging
+from time import perf_counter
 from typing import Optional
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -155,8 +156,7 @@ async def _execute_integration(datasource_id: int):
     """
     按数据源执行 inbound_metric 集成。
     """
-    from datetime import datetime as dt
-    start_time = dt.now()
+    start_time = perf_counter()
     execution_log = None
     integration = None
 
@@ -218,7 +218,7 @@ async def _execute_integration(datasource_id: int):
 
             if metrics:
                 from backend.models.datasource_metric import DatasourceMetric
-                current_time = dt.now()
+                current_time = now()
                 metric_data = {}
                 for metric in metrics:
                     if metric.get('datasource_id') != datasource.id:
@@ -272,7 +272,7 @@ async def _execute_integration(datasource_id: int):
 
             execution_log.status = 'success'
             execution_log.result = {"datasource_count": 1, "metric_count": len(metrics)}
-            execution_log.execution_time_ms = int((dt.now() - start_time).total_seconds() * 1000)
+            execution_log.execution_time_ms = int((perf_counter() - start_time) * 1000)
             execution_log.payload_summary = {"datasource_id": datasource.id}
             integration.last_run_at = now()
             integration.last_error = None
@@ -284,7 +284,7 @@ async def _execute_integration(datasource_id: int):
             if execution_log:
                 execution_log.status = 'failed'
                 execution_log.error_message = error_msg
-                execution_log.execution_time_ms = int((dt.now() - start_time).total_seconds() * 1000)
+                execution_log.execution_time_ms = int((perf_counter() - start_time) * 1000)
             if integration:
                 integration.last_error = error_msg
                 integration.last_run_at = now()

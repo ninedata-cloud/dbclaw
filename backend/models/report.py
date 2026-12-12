@@ -1,6 +1,5 @@
-from sqlalchemy import BigInteger, Column, Integer, String, DateTime, Text, Index
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.sql import func
+from backend.storage_types import UTCDateTime, JSONDocument, LargeText, storage_now
+from sqlalchemy import BigInteger, Column, Integer, String, Index
 from backend.database import Base
 from backend.models.soft_delete import SoftDeleteMixin
 
@@ -21,21 +20,21 @@ class Report(SoftDeleteMixin, Base):
     title = Column(String(200), nullable=False)
     report_type = Column(String(50), default="comprehensive")  # comprehensive, performance, security
     status = Column(String(20), default="generating")  # generating, completed, partial, timed_out, awaiting_confirm, failed
-    summary = Column(Text, nullable=True)
-    content_md = Column(Text, nullable=True)
-    content_html = Column(Text, nullable=True)
-    findings = Column(JSONB, nullable=True)
-    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
-    completed_at = Column(DateTime(timezone=True), nullable=True)  # Terminal timestamp once report leaves generating state
+    summary = Column(LargeText, nullable=True)
+    content_md = Column(LargeText, nullable=True)
+    content_html = Column(LargeText, nullable=True)
+    findings = Column(JSONDocument, nullable=True)
+    created_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now())
+    updated_at = Column(UTCDateTime(timezone=True), nullable=False, server_default=storage_now(), onupdate=storage_now())
+    completed_at = Column(UTCDateTime(timezone=True), nullable=True)  # Terminal timestamp once report leaves generating state
 
     # AI-related columns
     ai_model_id = Column(Integer, nullable=True)  # Which AI model was used
-    kb_ids = Column(JSONB, nullable=True)  # Knowledge bases used during analysis
+    kb_ids = Column(JSONDocument, nullable=True)  # Knowledge bases used during analysis
     generation_method = Column(String(20), default="rule-based")  # "ai" or "rule-based"
     generation_locale = Column(String(35), nullable=False, default="zh-CN", server_default="zh-CN")
     generation_timezone = Column(String(64), nullable=False, default="Asia/Shanghai", server_default="Asia/Shanghai")
-    error_message = Column(Text, nullable=True)  # Error details if generation failed
+    error_message = Column(LargeText, nullable=True)  # Error details if generation failed
 
     # Inspection trigger columns
     trigger_type = Column(String(20), nullable=True)  # 'scheduled', 'manual', 'anomaly'
@@ -44,5 +43,5 @@ class Report(SoftDeleteMixin, Base):
     trigger_reason = Column(String(500), nullable=True)  # e.g., "CPU 95% > 80% for 60s"
 
     # AI inspection columns
-    skill_executions = Column(JSONB, nullable=True)  # Audit trail of skills called
+    skill_executions = Column(JSONDocument, nullable=True)  # Audit trail of skills called
     ai_conversation_id = Column(Integer, nullable=True)  # Link to diagnostic_session

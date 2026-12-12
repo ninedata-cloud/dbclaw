@@ -34,6 +34,8 @@ POST_CREATE_MIGRATIONS: List[Callable[[], Awaitable[None]]] = [
     lambda: _run_convert_json_columns_to_jsonb(),
     # 指标列表页：按数据源快速定位最新 db_status 快照
     lambda: _run_add_datasource_metric_latest_index(),
+    # 修复聊天绑定索引中把列名当作字符串常量的问题
+    lambda: _run_fix_chat_binding_unique_index(),
     # OceanBase MySQL：为已有安装补写内置诊断文档
     lambda: _run_seed_oceanbase_mysql_docs(),
     # TimescaleDB：时序表 hypertable / 压缩 / 可选保留策略
@@ -101,6 +103,11 @@ async def _run_seed_oceanbase_mysql_docs():
     await upgrade()
 
 
+async def _run_fix_chat_binding_unique_index():
+    from backend.migrations.fix_chat_binding_unique_index import upgrade
+    await upgrade()
+
+
 async def _run_ensure_timescale():
     """启用 TimescaleDB 扩展并对指标表建 hypertable"""
     from backend.migrations.ensure_timescale import upgrade
@@ -109,6 +116,11 @@ async def _run_ensure_timescale():
 
 async def run_pre_create_migrations():
     """执行 create_all() 之前的迁移脚本"""
+    from backend.database import get_engine
+    if get_engine().dialect.name == "mysql":
+        from backend.migrations.wodenbase import validate_existing_schema
+        await validate_existing_schema()
+        return
     if not PRE_CREATE_MIGRATIONS:
         logger.debug("No pre-create migrations to run")
         return
@@ -126,6 +138,16 @@ async def run_pre_create_migrations():
 
 async def run_post_create_migrations():
     """执行 create_all() 之后的迁移脚本"""
+    from backend.database import get_engine
+    if get_engine().dialect.name == "mysql":
+        from backend.migrations.wodenbase import seed_defaults
+        logger.info(
+            "Wodenbase: initializing the current metadata schema; "
+            "PostgreSQL upgrades and TimescaleDB-specific policies are skipped. "
+            "Portable metric retention is configured with METRIC_RETENTION_DAYS."
+        )
+        await seed_defaults()
+        return
     if not POST_CREATE_MIGRATIONS:
         logger.debug("No post-create migrations to run")
         return

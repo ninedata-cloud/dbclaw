@@ -42,12 +42,9 @@ code: |
               return {"success": False, "error": "Only SELECT queries are allowed"}
           
           # Table whitelist
-          allowed_tables = [
-              'datasource', 'host', 'skills', 'datasource_metric',
-              'diagnostic_session', 'report', 'user', 'doc_category', 'doc_document',
-              'skill_executions', 'inspection_config', 'inspection_trigger',
-              'ai_model', 'host_metric', 'login_log'
-          ]
+          from backend.database import Base
+          import backend.models
+          allowed_tables = sorted(Base.metadata.tables)
           
           # Check if query references allowed tables
           sql_lower = sql_query.lower()
