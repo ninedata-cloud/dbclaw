@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "scope": "Offline current-schema PostgreSQL to Wodenbase metadata migration; isolated synthetic data only",
+  "workspace_base_commit": "a64b02c",
+  "workspace_changes": "includes uncommitted Wodenbase support and migration implementation",
+  "wodenbase_binary_sha256": "ee7ae82582a7cf96df6e171c1c5f22d2cfb8c9f168b2f1a4aad2461d7eb56c48",
+  "postgresql_version": "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+  "cli_preflight": {
+    "status": "checked",
+    "target_version": "8.0.46-wodenbase-1.0.9-20261211",
+    "tables": {
+      "ai_model": {
+        "rows": 0
+      },
+      "alert_ai_evaluation_log": {
+        "rows": 0
+      },
+      "alert_ai_policy": {
+        "rows": 0
+      },
+      "alert_ai_runtime_state": {
+        "rows": 0
+      },
+      "alert_delivery_log": {
+        "rows": 0
+      },
+      "alert_event": {
+        "rows": 1
+      },
+      "alert_message": {
+        "rows": 2
+      },
+      "alert_subscription": {
+        "rows": 0
+      },
+      "alert_template": {
+        "rows": 3
+      },
+      "app_user": {
+        "rows": 1
+      },
+      "chat_channel_binding": {
+        "rows": 3
+      },
+      "chat_event_dedup": {
+        "rows": 0
+      },
+      "chat_message": {
+        "rows": 2
+      },
+      "datasource": {
+        "rows": 2
+      },
+      "datasource_metric": {
+        "rows": 4
+      },
+      "diagnosis_conclusion": {
+        "rows": 0
+      },
+      "diagnosis_event": {
+        "rows": 0
+      },
+      "diagnostic_session": {
+        "rows": 2
+      },
+      "doc_category": {
+        "rows": 35
+      },
+      "doc_document": {
+        "rows": 168
+      },
+      "eval_case_result": {
+        "rows": 0
+      },
+      "eval_run": {
+        "rows": 0
+      },
+      "eval_suite": {
+        "rows": 0
+      },
+      "host": {
+        "rows": 2
+      },
+      "host_metric": {
+        "rows": 3
+      },
+      "inspection_config": {
+        "rows": 0
+      },
+      "inspection_trigger": {
+        "rows": 0
+      },
+      "integration": {
+        "rows": 10
+      },
+      "integration_bot_binding": {
+        "rows": 2
+      },
+      "integration_execution_log": {
+        "rows": 0
+      },
+      "login_log": {
+        "rows": 1
+      },
+      "metric_baseline_profile": {
+        "rows": 0
+      },
+      "report": {
+        "rows": 1
+      },
+      "skill": {
+        "rows": 87
+      },
+      "skill_execution": {
+        "rows": 0
+      },
+      "skill_rating": {
+        "rows": 0
+      },
+      "system_config": {
+        "rows": 29
+      },
+      "user_session": {
+        "rows": 1
+      },
+      "scheduled_task": {
+        "rows": 2
+      },
+      "scheduled_task_run": {
+        "rows": 2
+      }
+    }
+  },
+  "cli_copy": {
+    "status": "copied",
+    "target_version": "8.0.46-wodenbase-1.0.9-20261211",
+    "tables": {
+      "ai_model": {
+        "rows": 0,
+        "sha256": "381cd0e9036cc48f4a51c12bc9ba8da66a7610ad1466f14507c916e6e5026ef9"
+      },
+      "alert_ai_evaluation_log": {
+        "rows": 0,
+        "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+      },
+      "alert_ai_policy": {
+        "rows": 0,
+        "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+      },
+      "alert_ai_runtime_state": {
+        "rows": 0,
+        "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+      },
+      "alert_delivery_log": {
+        "rows": 0,
+        "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+      },
+      "alert_event": {
+        "rows": 1,
+        "sha256": "97cee546b1340f560dbf0f2d1bf0c05b3c93d52eefdc79fc31c99e92e1b22945"
+      },
+      "alert_message": {
+        "rows": 2,
+        "sha256": "af5b8ddf00cc4f453b8e72ffea96aeaff88bc77d2bb3623ab987b7e9680a90f7"
+      },
+      "alert_subscription": {
+        "rows": 0,
+        "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+      },
+      "alert_template": {
+        "rows": 3,
+        "sha256": "914dcfb944064c56da84980823bcf928004745d320300b529b9437a5b58ae2b5"
+      },
+      "app_user": {
+        "rows": 1,
+        "sha256": "000fc42c9ad15a0fece3176f734d71ccb053e1344c8bc263087e15da8d011af8"
+      },
+      "chat_channel_binding": {
+        "rows": 3,
+        "sha256": "6bb11dfdb95aac5fb5b1fc292ce899590e30b74460dbfcbfeffc5c779afa43e4"
+      },
+      "chat_event_dedup": {
+        "rows": 0,
+        "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+      },
+      "chat_message": {
+        "rows": 2,
+        "sha256": "75eaa5e5c8400c9d22061d9eabf080074a5c18e75b84ebe6a057a375c236d96f"
+      },
+      "datasource": {
+        "rows": 2,
+        "sha256": "d25bf1c7def5184011cdb7f8bcf7ca06a4d1d7cad4456c607c2d72a66e33d37d"
+      },
+      "datasource_metric": {
+        "rows": 4,
+        "sha256": "383199d6f3724f3617555719f81963874b3c3eb6b9fa24efe5f0d3cddf0bc837"
+      },
+      "diagnosis_conclusion": {
+        "rows": 0,
+        "sha256": "55ccb4bfca68452f22a6a4f05380d53df05a5e0388736752318fdc2003c67b84"
+      },
+      "diagnosis_event": {
+        "rows": 0,
+        "sha256": "27c8b2e888c777897f2f764b8402e86c9a1739f682405aa461ad768e0a80f644"
+      },
+      "diagnostic_session": {
+        "rows": 2,
+        "sha256": "05a9349f09a8e8e51f8176b08cdf1003e8080e24fa72aaeab7fd22b4086c3b3b"
+      },
+      "doc_category": {
+        "rows": 35,
+        "sha256": "8682cc8bd55b2b3793a619128424742d6f15f60de942394f67374e52ed6d3040"
+      },
+      "doc_document": {
+        "rows": 168,
+        "sha256": "8934646e009140f0f57e8d9e94ef3e667024cdd50b58c5c9002553e35cabda01"
+      },
+      "eval_case_result": {
+        "rows": 0,
+        "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+      },
+      "eval_run": {
+        "rows": 0,
+        "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+      },
+      "eval_suite": {
+        "rows": 0,
+        "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+      },
+      "host": {
+        "rows": 2,
+        "sha256": "2bc2d876e797ec607b82b1d38fc404989b776d89e67b7b36d26dfec16b0e365c"
+      },
+      "host_metric": {
+        "rows": 3,
+        "sha256": "3b9118e2117ade46ced070866071fd2c6de91dded89cb36b2f1c5347492ce876"
+      },
+      "inspection_config": {
+        "rows": 0,
+        "sha256": "2b73b7f852d68a494dc21a11589393a7d58735cf9e715a6cb4dd986e60d58771"
+      },
+      "inspection_trigger": {
+        "rows": 0,
+        "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+      },
+      "integration": {
+        "rows": 10,
+        "sha256": "a514b4a2472bb790155c264e27f7cc968da51bacb82ae680daa76a9c411c1478"
+      },
+      "integration_bot_binding": {
+        "rows": 2,
+        "sha256": "044bb983563125e90ba94cf816f7f474cbe7e0e62aa01917a7b835e40391ceae"
+      },
+      "integration_execution_log": {
+        "rows": 0,
+        "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+      },
+      "login_log": {
+        "rows": 1,
+        "sha256": "af0dc7da657d2a1a7d42f66f7c05b631f18a349e4b28bd21e237fc3be124ae4b"
+      },
+      "metric_baseline_profile": {
+        "rows": 0,
+        "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+      },
+      "report": {
+        "rows": 1,
+        "sha256": "bdd53e6144016f5847c12e6697b187bf1abcc5e50a8f4743ed42d1b51d85419a"
+      },
+      "skill": {
+        "rows": 87,
+        "sha256": "fa52d8274d17a88c9055695e33c597e3cdc9ca458ad0f8b23bfa1b6b02f8fb9b"
+      },
+      "skill_execution": {
+        "rows": 0,
+        "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+      },
+      "skill_rating": {
+        "rows": 0,
+        "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+      },
+      "system_config": {
+        "rows": 29,
+        "sha256": "f3af1744f628ff27ab913254e0d526bb3624b69f27492e4bc200bedae9743eab"
+      },
+      "user_session": {
+        "rows": 1,
+        "sha256": "e8d9cecf5b689f2497335faace38fd2d333b985429d892ca7ac50581be6b8102"
+      },
+      "scheduled_task": {
+        "rows": 2,
+        "sha256": "55572dab55cad4f464c11bdbb759c26a09969a9c1a5ba045c63f53454d55c1da"
+      },
+      "scheduled_task_run": {
+        "rows": 2,
+        "sha256": "eb6387f48ce76e0d015f0777171e6a3c9bbf26bbcc69555b5298ab9134995422"
+      }
+    }
+  },
+  "cli_copy_total_rows": 363,
+  "source_digest_unchanged_after_copy": true,
+  "normal_restart": {
+    "all_table_digests_equal": true,
+    "table_count": 40,
+    "row_count": 382,
+    "servers": {
+      "postgresql": {
+        "label": "normal-restart",
+        "sql_ready_seconds": 0.123,
+        "index_rebuild_messages": 0,
+        "recovery_log": [],
+        "index_redo_fallback_messages": 0
+      },
+      "wodenbase": {
+        "label": "normal-restart",
+        "sql_ready_seconds": 2.7304,
+        "index_rebuild_messages": 165,
+        "recovery_log": [
+          "[2026-12-11 16:58:02.648] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+        ],
+        "index_redo_fallback_messages": 0
+      }
+    },
+    "table_digests": {
+      "ai_model": {
+        "rows": 0,
+        "sha256": "381cd0e9036cc48f4a51c12bc9ba8da66a7610ad1466f14507c916e6e5026ef9"
+      },
+      "alert_ai_evaluation_log": {
+        "rows": 0,
+        "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+      },
+      "alert_ai_policy": {
+        "rows": 0,
+        "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+      },
+      "alert_ai_runtime_state": {
+        "rows": 0,
+        "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+      },
+      "alert_delivery_log": {
+        "rows": 0,
+        "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+      },
+      "alert_event": {
+        "rows": 2,
+        "sha256": "bc0aff02c67d913244664a8bb700a3f9876092c5c13cb0cfaa9e3f1a9470c9d5"
+      },
+      "alert_message": {
+        "rows": 4,
+        "sha256": "d9e866bde30afb5f4c30a26dcfe22d9b17d479cba1831c131a9859d9eb6a39dc"
+      },
+      "alert_subscription": {
+        "rows": 0,
+        "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+      },
+      "alert_template": {
+        "rows": 3,
+        "sha256": "914dcfb944064c56da84980823bcf928004745d320300b529b9437a5b58ae2b5"
+      },
+      "app_user": {
+        "rows": 1,
+        "sha256": "000fc42c9ad15a0fece3176f734d71ccb053e1344c8bc263087e15da8d011af8"
+      },
+      "chat_channel_binding": {
+        "rows": 6,
+        "sha256": "83e85f39eeb7d04ea3de3415420f0fd49d0518900f15310d5fc96f3f00b78f67"
+      },
+      "chat_event_dedup": {
+        "rows": 0,
+        "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+      },
+      "chat_message": {
+        "rows": 3,
+        "sha256": "39f3f5d1ea94082bc17b32d11759097987b18f48dc6270ef11032f7f5f77dc08"
+      },
+      "datasource": {
+        "rows": 3,
+        "sha256": "0050015bd462ab12db78bd72b270be8994819f6aebaadd5c64504532220b73c4"
+      },
+      "datasource_metric": {
+        "rows": 6,
+        "sha256": "676562897a895ebc6d817bc4a63725c01be9494ab80f03176f6ea0cf8e464f9e"
+      },
+      "diagnosis_conclusion": {
+        "rows": 0,
+        "sha256": "55ccb4bfca68452f22a6a4f05380d53df05a5e0388736752318fdc2003c67b84"
+      },
+      "diagnosis_event": {
+        "rows": 0,
+        "sha256": "27c8b2e888c777897f2f764b8402e86c9a1739f682405aa461ad768e0a80f644"
+      },
+      "diagnostic_session": {
+        "rows": 3,
+        "sha256": "809901ff27c6a3f572281c9fa03bc400ad5d0c047043bba89e3be525b26aef80"
+      },
+      "doc_category": {
+        "rows": 35,
+        "sha256": "8682cc8bd55b2b3793a619128424742d6f15f60de942394f67374e52ed6d3040"
+      },
+      "doc_document": {
+        "rows": 169,
+        "sha256": "20d3e46e694439e5549c443a50e14b96bc3a5cf61b3f47cbf3e8d9ba8bc59cee"
+      },
+      "eval_case_result": {
+        "rows": 0,
+        "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+      },
+      "eval_run": {
+        "rows": 0,
+        "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+      },
+      "eval_suite": {
+        "rows": 0,
+        "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+      },
+      "host": {
+        "rows": 3,
+        "sha256": "df6abfb2e51f118679eee38489448f0dff66f5a95ae671ba06da37c83a23356e"
+      },
+      "host_metric": {
+        "rows": 4,
+        "sha256": "bbe8180e509fe590c1720d91303854a57fc23d7be89321991db37c357e8227e4"
+      },
+      "inspection_config": {
+        "rows": 0,
+        "sha256": "2b73b7f852d68a494dc21a11589393a7d58735cf9e715a6cb4dd986e60d58771"
+      },
+      "inspection_trigger": {
+        "rows": 0,
+        "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+      },
+      "integration": {
+        "rows": 10,
+        "sha256": "22b3a8ae889f0ae0edde3e6f637e5240c3a31362b59ab54357006551de19dade"
+      },
+      "integration_bot_binding": {
+        "rows": 2,
+        "sha256": "044bb983563125e90ba94cf816f7f474cbe7e0e62aa01917a7b835e40391ceae"
+      },
+      "integration_execution_log": {
+        "rows": 0,
+        "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+      },
+      "login_log": {
+        "rows": 2,
+        "sha256": "8e0d6919bf0844765547c304b8ee9a1cbeda4979f504d438fd3a4eb6ad67f58e"
+      },
+      "metric_baseline_profile": {
+        "rows": 0,
+        "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+      },
+      "report": {
+        "rows": 2,
+        "sha256": "63c3808fd0981ee4e69ccaa1374a66cff6f8c106d99a2396b37b9affcaa09cae"
+      },
+      "skill": {
+        "rows": 87,
+        "sha256": "fa52d8274d17a88c9055695e33c597e3cdc9ca458ad0f8b23bfa1b6b02f8fb9b"
+      },
+      "skill_execution": {
+        "rows": 0,
+        "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+      },
+      "skill_rating": {
+        "rows": 0,
+        "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+      },
+      "system_config": {
+        "rows": 29,
+        "sha256": "f3af1744f628ff27ab913254e0d526bb3624b69f27492e4bc200bedae9743eab"
+      },
+      "user_session": {
+        "rows": 2,
+        "sha256": "dbb5e6cf14367b5fec896a39957db08e828206db1af78db3ff55121b5766cabf"
+      },
+      "scheduled_task": {
+        "rows": 3,
+        "sha256": "8dc6373d80837d694ce6c9d578b44c12f57eab4c35c67046e5ed4c4031b87720"
+      },
+      "scheduled_task_run": {
+        "rows": 3,
+        "sha256": "387af20397a7e6b958d06a6ff8e045fc22df1754ec9b7bc8d58f1fe4c3fcedbf"
+      }
+    }
+  },
+  "tests": {
+    "regression": "405 passed, 7 skipped, 19 warnings",
+    "real_migration_suite": "6 passed, 19 warnings",
+    "postgresql_core_workflows": "1 passed, 19 warnings",
+    "migrated_wodenbase_core_workflows": "1 passed, 19 warnings",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "docker_entrypoint_shell_syntax": "passed"
+  },
+  "precision_boundary": {
+    "source_json_fraction": "0.123456789012345678901",
+    "wodenbase_json_fraction": "0.12345678901234568",
+    "outcome": "Detected by full-field digest verification; entire data transaction rolled back"
+  },
+  "rollback_checks": [
+    "real JSON precision mismatch",
+    "injected late-table digest mismatch after foreign-key children copied"
+  ],
+  "additional_checks": [
+    "READ ONLY REPEATABLE READ source snapshot",
+    "SQL NULL versus JSON null",
+    "Unicode long text and emoji",
+    "UTC microseconds",
+    "DECIMAL",
+    "soft-deleted rows",
+    "composite primary key with repeated id",
+    "explicit id=0 and autoincrement after migration",
+    "encrypted credentials unchanged and decryptable with original key",
+    "empty target only",
+    "existing report not overwritten",
+    "0600 report permissions",
+    "connection secrets absent from CLI failures",
+    "application startup, readiness, original admin login, migrated document read"
+  ],
+  "limitations": [
+    "No online cutover, incremental synchronization or resume",
+    "No legacy Wodenbase schema upgrades",
+    "No large-scale migration capacity benchmark",
+    "No TimescaleDB extension/object or external file migration"
+  ],
+  "temporary_artifacts": "/tmp/dbclaw-metadata-migration-20261211"
+}

@@ -1,5 +1,7 @@
 # 数据库迁移说明
 
+Wodenbase 可选元数据库的初始化走独立路径，不执行下面的 PostgreSQL 专用升级 SQL。已有 PostgreSQL 元数据可使用[离线迁移工具](../../docs/WODENBASE_MIGRATION.md)复制到全新 Wodenbase 数据库；旧 Wodenbase schema 自动升级仍未支持。
+
 ## 新部署方式（推荐）
 
 从 v0.9.3 版本开始，DBClaw 使用 SQLAlchemy 的 `Base.metadata.create_all()` 自动创建数据库表结构和索引。
