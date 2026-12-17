@@ -2,6 +2,8 @@
 
 本说明面向**全新部署**：Wodenbase 承担 DBClaw 全部 40 张元数据表，覆盖现有业务模块的持久化、查询、事务与应用启动。PostgreSQL 仍为默认配置。旧数据搬迁和旧 schema 升级不属于本轮验收范围。
 
+2026-12-17 已对官方最新稳定版 v1.1.1 和本机当天构建完成[全功能复验](WODENBASE_LATEST_ACCEPTANCE_20261217.md)，包括真实数据库、浏览器、WebSocket、正常重启及异常退出恢复。下文保留原始配置说明和 2026-12-12 验证快照。
+
 ## 配置
 
 创建独立数据库；推荐明确设置字符集与排序规则：
@@ -72,7 +74,7 @@ DBCLAW_METADATA_FEATURE_REPORT=/tmp/dbclaw-wodenbase-features.json \
 
 将 URL 替换为 `postgresql+asyncpg://.../dbclaw_poc_acceptance` 即运行 PostgreSQL 对照。默认不设置 URL 时跳过真实数据库验收；普通回归命令为 `.venv/bin/pytest tests --no-cov -o addopts='' -q`。
 
-## 本轮结果与边界
+## 2026-12-12 验证快照与边界
 
 2026-12-12 使用固定本地二进制 `8.0.46-wodenbase-1.0.9-20261211`，SHA-256 为 `b43ae17df678edba9df5b4322ecd64cf3ab1b26c85feef7aec62a7a9864c8062`，PostgreSQL 对照为 18.3。Wodenbase 的最终验收库特意使用 `utf8mb4_0900_ai_ci` 数据库默认值，仍核对全部 40 张应用表采用二进制 NO PAD 排序规则，身份约束测试通过。
 

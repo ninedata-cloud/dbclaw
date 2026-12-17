@@ -1,0 +1,6087 @@
+{
+  "date": "2026-12-17",
+  "recorded_at": "2026-12-17T16:50:28.290368+08:00",
+  "scope": "Full DBClaw functionality on fresh Wodenbase metadata databases; official latest stable release and separately pinned local December 17 build; PostgreSQL control",
+  "versions": {
+    "release_tag": "v1.1.1",
+    "release_url": "https://github.com/yzsind/wodenbase/releases/tag/v1.1.1",
+    "release_published_at": "2026-12-15T19:04:23Z",
+    "official": {
+      "binary": "/tmp/mydb/dbclaw-latest-acceptance-20261217/official/wodenbase-1.1.1-macos-arm64/wodenbase",
+      "version": "8.0.46-wodenbase-1.1.1-20261215",
+      "sha256": "69c5d2b8833cb3a82900496b33148ecb677eee9b43e3833ebcc105ff87ae3213",
+      "archive_sha256": "5d7198449861ac3f8fff36c95bb9a87def99b4a1cf98290dfca09f433b4dcaa6",
+      "build_commit": "83f10353f95cb797b0eadacab6a48e740208ec75"
+    },
+    "local": {
+      "binary": "/tmp/mydb/dbclaw-latest-acceptance-20261217/local-wodenbase",
+      "version": "8.0.46-wodenbase-1.1.1-20261217",
+      "sha256": "452c01500883a84945e0aab9837e4bc119dbc95a57f59ad1802f2d0cb1ac8f41",
+      "observed_source_head": "46aa93d861a077b5b0f85c728630a95de5178d5b",
+      "source_has_existing_changes": true,
+      "binary_build_inputs_not_proven_by_source_head": true
+    },
+    "upstream_main_observed": "6bb0bdb456a0ffdde0c1062abb9593c96ebf7b4c",
+    "dbclaw_commit": "0b904de1cebf32dda28c9ff0a18adcbc0243cfad"
+  },
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "python": "3.13.5",
+    "node": "22.22.0 from existing nvm installation",
+    "servers": "isolated loopback ports and new data directories; strict/fullfsync; Wodenbase soft target 2 GiB",
+    "note": "Native suites initially ran concurrently; elapsed times are not database performance comparisons"
+  },
+  "source": {
+    "base_commit": "0b904de1cebf32dda28c9ff0a18adcbc0243cfad",
+    "working_tree_frontend_fix": {
+      "frontend/js/pages/dashboard.js": "eb266779af275f6decf0a115aad66acce2d9d54ad28e542fcc4afa2e3841a07d",
+      "tests/e2e/dashboard-refresh.spec.js": "a1af2a3b4e669373309b1718df1c759ef44e7d19a0be217c0ac69162d290ba3b"
+    },
+    "backend_compatibility_code_changed": false,
+    "project_env_changed": false,
+    "wodenbase_source_changed_by_this_task": false
+  },
+  "native_suites": {
+    "initial": {
+      "official": {
+        "passed": 15,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "test_accounts_permissions_sessions_and_passwords",
+            "seconds": 72.826
+          },
+          {
+            "name": "test_configuration_secrets_and_ai_models",
+            "seconds": 3.264
+          },
+          {
+            "name": "test_inventory_collectors_metric_queries_and_silence",
+            "seconds": 3.357
+          },
+          {
+            "name": "test_skills_execution_rating_knowledge_and_exports",
+            "seconds": 2.866
+          },
+          {
+            "name": "test_integrations_bots_and_scheduled_execution",
+            "seconds": 2.269
+          },
+          {
+            "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+            "seconds": 3.192
+          },
+          {
+            "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+            "seconds": 2.481
+          },
+          {
+            "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+            "seconds": 2.483
+          },
+          {
+            "name": "test_evaluation_run_result_replay_and_cleanup",
+            "seconds": 2.307
+          },
+          {
+            "name": "test_inspection_report_generation_sharing_export_and_deletion",
+            "seconds": 2.165
+          },
+          {
+            "name": "test_builtin_metadata_skills_and_both_collection_paths",
+            "seconds": 3.743
+          },
+          {
+            "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+            "seconds": 2.174
+          },
+          {
+            "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+            "seconds": 2.138
+          },
+          {
+            "name": "test_all_metadata_tables_have_real_write_coverage",
+            "seconds": 3.477
+          },
+          {
+            "name": "test_real_metadata_store_core_workflows",
+            "seconds": 6.126
+          }
+        ]
+      },
+      "local": {
+        "passed": 15,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "test_accounts_permissions_sessions_and_passwords",
+            "seconds": 72.845
+          },
+          {
+            "name": "test_configuration_secrets_and_ai_models",
+            "seconds": 3.398
+          },
+          {
+            "name": "test_inventory_collectors_metric_queries_and_silence",
+            "seconds": 3.434
+          },
+          {
+            "name": "test_skills_execution_rating_knowledge_and_exports",
+            "seconds": 2.87
+          },
+          {
+            "name": "test_integrations_bots_and_scheduled_execution",
+            "seconds": 2.394
+          },
+          {
+            "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+            "seconds": 3.26
+          },
+          {
+            "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+            "seconds": 2.564
+          },
+          {
+            "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+            "seconds": 2.37
+          },
+          {
+            "name": "test_evaluation_run_result_replay_and_cleanup",
+            "seconds": 2.414
+          },
+          {
+            "name": "test_inspection_report_generation_sharing_export_and_deletion",
+            "seconds": 2.23
+          },
+          {
+            "name": "test_builtin_metadata_skills_and_both_collection_paths",
+            "seconds": 3.889
+          },
+          {
+            "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+            "seconds": 2.104
+          },
+          {
+            "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+            "seconds": 2.15
+          },
+          {
+            "name": "test_all_metadata_tables_have_real_write_coverage",
+            "seconds": 3.834
+          },
+          {
+            "name": "test_real_metadata_store_core_workflows",
+            "seconds": 5.561
+          }
+        ]
+      },
+      "postgresql": {
+        "passed": 15,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "test_accounts_permissions_sessions_and_passwords",
+            "seconds": 66.005
+          },
+          {
+            "name": "test_configuration_secrets_and_ai_models",
+            "seconds": 4.982
+          },
+          {
+            "name": "test_inventory_collectors_metric_queries_and_silence",
+            "seconds": 3.058
+          },
+          {
+            "name": "test_skills_execution_rating_knowledge_and_exports",
+            "seconds": 3.495
+          },
+          {
+            "name": "test_integrations_bots_and_scheduled_execution",
+            "seconds": 2.377
+          },
+          {
+            "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+            "seconds": 3.109
+          },
+          {
+            "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+            "seconds": 2.092
+          },
+          {
+            "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+            "seconds": 2.679
+          },
+          {
+            "name": "test_evaluation_run_result_replay_and_cleanup",
+            "seconds": 2.527
+          },
+          {
+            "name": "test_inspection_report_generation_sharing_export_and_deletion",
+            "seconds": 2.181
+          },
+          {
+            "name": "test_builtin_metadata_skills_and_both_collection_paths",
+            "seconds": 3.013
+          },
+          {
+            "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+            "seconds": 1.913
+          },
+          {
+            "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+            "seconds": 2.084
+          },
+          {
+            "name": "test_all_metadata_tables_have_real_write_coverage",
+            "seconds": 1.773
+          },
+          {
+            "name": "test_real_metadata_store_core_workflows",
+            "seconds": 6.762
+          }
+        ]
+      }
+    },
+    "after_crash_recovery": {
+      "official": {
+        "passed": 15,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "test_accounts_permissions_sessions_and_passwords",
+            "seconds": 7.345
+          },
+          {
+            "name": "test_configuration_secrets_and_ai_models",
+            "seconds": 2.619
+          },
+          {
+            "name": "test_inventory_collectors_metric_queries_and_silence",
+            "seconds": 3.185
+          },
+          {
+            "name": "test_skills_execution_rating_knowledge_and_exports",
+            "seconds": 3.882
+          },
+          {
+            "name": "test_integrations_bots_and_scheduled_execution",
+            "seconds": 4.373
+          },
+          {
+            "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+            "seconds": 4.032
+          },
+          {
+            "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+            "seconds": 3.908
+          },
+          {
+            "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+            "seconds": 3.649
+          },
+          {
+            "name": "test_evaluation_run_result_replay_and_cleanup",
+            "seconds": 2.544
+          },
+          {
+            "name": "test_inspection_report_generation_sharing_export_and_deletion",
+            "seconds": 2.318
+          },
+          {
+            "name": "test_builtin_metadata_skills_and_both_collection_paths",
+            "seconds": 3.905
+          },
+          {
+            "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+            "seconds": 1.775
+          },
+          {
+            "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+            "seconds": 1.964
+          },
+          {
+            "name": "test_all_metadata_tables_have_real_write_coverage",
+            "seconds": 1.847
+          },
+          {
+            "name": "test_real_metadata_store_core_workflows",
+            "seconds": 4.955
+          }
+        ]
+      },
+      "local": {
+        "passed": 15,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "test_accounts_permissions_sessions_and_passwords",
+            "seconds": 7.246
+          },
+          {
+            "name": "test_configuration_secrets_and_ai_models",
+            "seconds": 2.612
+          },
+          {
+            "name": "test_inventory_collectors_metric_queries_and_silence",
+            "seconds": 3.21
+          },
+          {
+            "name": "test_skills_execution_rating_knowledge_and_exports",
+            "seconds": 3.895
+          },
+          {
+            "name": "test_integrations_bots_and_scheduled_execution",
+            "seconds": 4.185
+          },
+          {
+            "name": "test_alert_lifecycle_notification_delivery_and_statistics",
+            "seconds": 4.189
+          },
+          {
+            "name": "test_ai_policy_preview_runtime_and_baseline_profiles",
+            "seconds": 3.918
+          },
+          {
+            "name": "test_chat_stream_events_conclusion_and_approval_persistence",
+            "seconds": 3.566
+          },
+          {
+            "name": "test_evaluation_run_result_replay_and_cleanup",
+            "seconds": 2.62
+          },
+          {
+            "name": "test_inspection_report_generation_sharing_export_and_deletion",
+            "seconds": 2.301
+          },
+          {
+            "name": "test_builtin_metadata_skills_and_both_collection_paths",
+            "seconds": 3.917
+          },
+          {
+            "name": "test_metric_retention_uses_full_primary_key_and_bounded_batches",
+            "seconds": 1.854
+          },
+          {
+            "name": "test_constraints_case_sensitive_identity_and_concurrent_writes",
+            "seconds": 1.896
+          },
+          {
+            "name": "test_all_metadata_tables_have_real_write_coverage",
+            "seconds": 1.812
+          },
+          {
+            "name": "test_real_metadata_store_core_workflows",
+            "seconds": 4.911
+          }
+        ]
+      }
+    }
+  },
+  "features": {
+    "official": {
+      "database_version": "8.0.46-wodenbase-1.1.1-20261215",
+      "tables_written": [
+        "ai_model",
+        "alert_ai_evaluation_log",
+        "alert_ai_policy",
+        "alert_ai_runtime_state",
+        "alert_delivery_log",
+        "alert_event",
+        "alert_message",
+        "alert_subscription",
+        "alert_template",
+        "app_user",
+        "chat_channel_binding",
+        "chat_event_dedup",
+        "chat_message",
+        "datasource",
+        "datasource_metric",
+        "diagnosis_conclusion",
+        "diagnosis_event",
+        "diagnostic_session",
+        "doc_category",
+        "doc_document",
+        "eval_case_result",
+        "eval_run",
+        "eval_suite",
+        "host",
+        "host_metric",
+        "inspection_config",
+        "inspection_trigger",
+        "integration",
+        "integration_bot_binding",
+        "integration_execution_log",
+        "login_log",
+        "metric_baseline_profile",
+        "report",
+        "scheduled_task",
+        "scheduled_task_run",
+        "skill",
+        "skill_execution",
+        "skill_rating",
+        "system_config",
+        "user_session"
+      ],
+      "table_count": 40,
+      "http_checks": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/users/2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/users",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/users/2/reset-password",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/2/login-logs",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/users/2/toggle-status",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/users/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/system-configs",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/system-configs/3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs/3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs/dashboard",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/ai-models/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models/1/set-default",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/ai-models/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/system-configs/3",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/hosts",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/hosts/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts/1/summary",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts/1/metrics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/latest-metrics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1/latest",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1/health",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/metrics/batch/dashboard",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/instances/alert-summary",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/instances/1/summary",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/hosts/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/skills/acceptance_ab393830c4",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/categories",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_ab393830c4",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_ab393830c4/export",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/import",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/acceptance_ab393830c4_import",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/acceptance_ab393830c4/rate",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/acceptance_ab393830c4/rate",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_ab393830c4/executions",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/categories",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/docs",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/docs/167",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/docs/167/recompile",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/167/export",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/categories/36/documents",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/docs/167",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/acceptance_ab393830c4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/integrations/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations/1/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations/load-builtin",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/integration-bots",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/integration-bots/feishu_bot",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/scheduled-tasks",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/scheduled-tasks/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/scheduled-tasks/1/run",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/scheduled-task-runs/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/scheduled-tasks/1/runs",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/scheduled-tasks/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/subscriptions",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/1/context",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events/1/alerts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events/1/context",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/events/1/acknowledge",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/1/resolve",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/public/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/public/1/page",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/alerts/subscriptions/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/subscriptions/list",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/alerts/subscriptions/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/12",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/3",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/templates",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/inspections/templates/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/config/4",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/inspections/config/4",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/baseline/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/baseline/4/rebuild",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/templates/4/toggle",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/ai-models/2",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/sessions",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/sessions/1/upload",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/insights",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/chat/sessions/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/cases",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/cases/mysql_connection_failure_firewall",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/eval/runs",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results/mysql_connection_failure_firewall",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results/mysql_connection_failure_firewall/replay",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/eval/runs/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/detail/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/export/1/markdown",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/export/1/pdf",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/public/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/public/1/page",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/inspections/reports/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/5",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/list_datasource/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/list_host/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/get_current_time/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/get_metric_history/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_monitoring_data/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_inspection_report/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_alert_statistics/test",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/13",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/6",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/7",
+          "status": 200
+        }
+      ],
+      "external_boundaries": [
+        "SSH/OS responses",
+        "AI stream/text responses",
+        "local Python notification integration; no real recipients"
+      ],
+      "database_mocked": false
+    },
+    "local": {
+      "database_version": "8.0.46-wodenbase-1.1.1-20261217",
+      "tables_written": [
+        "ai_model",
+        "alert_ai_evaluation_log",
+        "alert_ai_policy",
+        "alert_ai_runtime_state",
+        "alert_delivery_log",
+        "alert_event",
+        "alert_message",
+        "alert_subscription",
+        "alert_template",
+        "app_user",
+        "chat_channel_binding",
+        "chat_event_dedup",
+        "chat_message",
+        "datasource",
+        "datasource_metric",
+        "diagnosis_conclusion",
+        "diagnosis_event",
+        "diagnostic_session",
+        "doc_category",
+        "doc_document",
+        "eval_case_result",
+        "eval_run",
+        "eval_suite",
+        "host",
+        "host_metric",
+        "inspection_config",
+        "inspection_trigger",
+        "integration",
+        "integration_bot_binding",
+        "integration_execution_log",
+        "login_log",
+        "metric_baseline_profile",
+        "report",
+        "scheduled_task",
+        "scheduled_task_run",
+        "skill",
+        "skill_execution",
+        "skill_rating",
+        "system_config",
+        "user_session"
+      ],
+      "table_count": 40,
+      "http_checks": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/users/2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/users",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/users/2/reset-password",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/2/login-logs",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/users/2/toggle-status",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/users/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/system-configs",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/system-configs/3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs/3",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs/dashboard",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/ai-models/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models/1/set-default",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/ai-models/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/system-configs/3",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/hosts",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/hosts/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts/1/summary",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts/1/metrics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/latest-metrics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1/latest",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1/health",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/metrics/batch/dashboard",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/instances/alert-summary",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/instances/1/summary",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/hosts/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/skills/acceptance_6bdd699dd5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/categories",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_6bdd699dd5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_6bdd699dd5/export",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/import",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/acceptance_6bdd699dd5_import",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/acceptance_6bdd699dd5/rate",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/acceptance_6bdd699dd5/rate",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_6bdd699dd5/executions",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/categories",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/docs",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/docs/167",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/docs/167/recompile",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/167/export",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/categories/36/documents",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/docs/167",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/acceptance_6bdd699dd5",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/integrations/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations/1/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations/load-builtin",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/integration-bots",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/integration-bots/feishu_bot",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/scheduled-tasks",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/scheduled-tasks/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/scheduled-tasks/1/run",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/scheduled-task-runs/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/scheduled-tasks/1/runs",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/scheduled-tasks/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/subscriptions",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/1/context",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events/1/alerts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events/1/context",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/events/1/acknowledge",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/1/resolve",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/public/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/public/1/page",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/alerts/subscriptions/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/subscriptions/list",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/alerts/subscriptions/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/12",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/3",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/templates",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/inspections/templates/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/config/4",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/inspections/config/4",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/baseline/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/baseline/4/rebuild",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/templates/4/toggle",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/ai-models/2",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/sessions",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/sessions/1/upload",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/insights",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/chat/sessions/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/cases",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/cases/mysql_connection_failure_firewall",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/eval/runs",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results/mysql_connection_failure_firewall",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results/mysql_connection_failure_firewall/replay",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/eval/runs/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/detail/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/export/1/markdown",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/export/1/pdf",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/public/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/public/1/page",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/inspections/reports/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/5",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/list_datasource/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/list_host/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/get_current_time/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/get_metric_history/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_monitoring_data/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_inspection_report/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_alert_statistics/test",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/13",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/6",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/7",
+          "status": 200
+        }
+      ],
+      "external_boundaries": [
+        "SSH/OS responses",
+        "AI stream/text responses",
+        "local Python notification integration; no real recipients"
+      ],
+      "database_mocked": false
+    },
+    "postgresql": {
+      "database_version": "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+      "tables_written": [
+        "ai_model",
+        "alert_ai_evaluation_log",
+        "alert_ai_policy",
+        "alert_ai_runtime_state",
+        "alert_delivery_log",
+        "alert_event",
+        "alert_message",
+        "alert_subscription",
+        "alert_template",
+        "app_user",
+        "chat_channel_binding",
+        "chat_event_dedup",
+        "chat_message",
+        "datasource",
+        "datasource_metric",
+        "diagnosis_conclusion",
+        "diagnosis_event",
+        "diagnostic_session",
+        "doc_category",
+        "doc_document",
+        "eval_case_result",
+        "eval_run",
+        "eval_suite",
+        "host",
+        "host_metric",
+        "inspection_config",
+        "inspection_trigger",
+        "integration",
+        "integration_bot_binding",
+        "integration_execution_log",
+        "login_log",
+        "metric_baseline_profile",
+        "report",
+        "scheduled_task",
+        "scheduled_task_run",
+        "skill",
+        "skill_execution",
+        "skill_rating",
+        "system_config",
+        "user_session"
+      ],
+      "table_count": 40,
+      "http_checks": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/users/2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/users",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/users/2/reset-password",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/2/login-logs",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/users/2/toggle-status",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/users/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/system-configs",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/system-configs/5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs/5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs/dashboard",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/system-configs",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/ai-models/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models/1/set-default",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/ai-models/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/system-configs/5",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/hosts",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/hosts/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts/1/summary",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/hosts/1/metrics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/latest-metrics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1/latest",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/metrics/1/health",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/metrics/batch/dashboard",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/instances/alert-summary",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/instances/1/summary",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/1/silence",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/hosts/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/skills/acceptance_e555bc7fc2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/categories",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_e555bc7fc2",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_e555bc7fc2/export",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/import",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/acceptance_e555bc7fc2_import",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/acceptance_e555bc7fc2/rate",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/acceptance_e555bc7fc2/rate",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills/acceptance_e555bc7fc2/executions",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/categories",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/docs",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/docs/167",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/docs/167/recompile",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/167/export",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/docs/categories/36/documents",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/docs/167",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/acceptance_e555bc7fc2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/integrations/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations/1/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations/load-builtin",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/integration-bots",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/integration-bots/feishu_bot",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/scheduled-tasks",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/scheduled-tasks/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/scheduled-tasks/1/run",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/scheduled-task-runs/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/scheduled-tasks/1/runs",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/scheduled-tasks/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/subscriptions",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/1/context",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events/1/alerts",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/events/1/context",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/events/1/acknowledge",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/alerts/1/resolve",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/public/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/public/1/page",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/alerts/subscriptions/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/alerts/subscriptions/list",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/alerts/subscriptions/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/12",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/3",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-models",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/templates",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/inspections/templates/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/config/4",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/inspections/config/4",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/baseline/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/baseline/4/rebuild",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/inspections/templates/4/toggle",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/ai-models/2",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/4",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/sessions",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/sessions/1/upload",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/insights",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/sessions/1/messages",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/chat/sessions/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/cases",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/cases/mysql_connection_failure_firewall",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/suites/2",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/eval/runs",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results/mysql_connection_failure_firewall",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs/1/results/mysql_connection_failure_firewall/replay",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/eval/runs",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/eval/runs/1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/5",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/detail/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/export/1/markdown",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/export/1/pdf",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/public/1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspections/reports/public/1/page",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/inspections/reports/1",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/5",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/integrations",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_system_metadata/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/list_datasource/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/list_host/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/get_current_time/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/get_metric_history/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_monitoring_data/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_inspection_report/test",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills/query_alert_statistics/test",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/integrations/13",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/6",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/datasources",
+          "status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/datasources/7",
+          "status": 200
+        }
+      ],
+      "external_boundaries": [
+        "SSH/OS responses",
+        "AI stream/text responses",
+        "local Python notification integration; no real recipients"
+      ],
+      "database_mocked": false
+    }
+  },
+  "distinct_route_operations": [
+    "DELETE /api/ai-models/{model_id}",
+    "DELETE /api/alerts/subscriptions/{subscription_id}",
+    "DELETE /api/chat/sessions/{session_id}",
+    "DELETE /api/chat/sessions/{session_id}/messages",
+    "DELETE /api/datasources/{datasource_id}",
+    "DELETE /api/datasources/{datasource_id}/silence",
+    "DELETE /api/docs/{doc_id}",
+    "DELETE /api/eval/runs/{run_id}",
+    "DELETE /api/hosts/{host_id}",
+    "DELETE /api/inspections/reports/{report_id}",
+    "DELETE /api/integrations/{integration_id}",
+    "DELETE /api/scheduled-tasks/{task_id}",
+    "DELETE /api/skills/{skill_id}",
+    "DELETE /api/system-configs/{id}",
+    "DELETE /api/users/{user_id}",
+    "GET /api/ai-models",
+    "GET /api/alerts",
+    "GET /api/alerts/events",
+    "GET /api/alerts/events/{event_id}/alerts",
+    "GET /api/alerts/events/{event_id}/context",
+    "GET /api/alerts/public/{alert_id}",
+    "GET /api/alerts/public/{alert_id}/page",
+    "GET /api/alerts/subscriptions/list",
+    "GET /api/alerts/{alert_id}",
+    "GET /api/alerts/{alert_id}/context",
+    "GET /api/chat/sessions",
+    "GET /api/chat/sessions/{session_id}/insights",
+    "GET /api/chat/sessions/{session_id}/messages",
+    "GET /api/datasources",
+    "GET /api/datasources/latest-metrics",
+    "GET /api/datasources/{datasource_id}",
+    "GET /api/datasources/{datasource_id}/silence",
+    "GET /api/docs/categories",
+    "GET /api/docs/categories/{category_id}/documents",
+    "GET /api/docs/{doc_id}/export",
+    "GET /api/eval/cases",
+    "GET /api/eval/cases/{case_id}",
+    "GET /api/eval/runs",
+    "GET /api/eval/runs/{run_id}",
+    "GET /api/eval/runs/{run_id}/results",
+    "GET /api/eval/runs/{run_id}/results/{case_id}",
+    "GET /api/eval/runs/{run_id}/results/{case_id}/replay",
+    "GET /api/eval/suites",
+    "GET /api/eval/suites/{suite_id}",
+    "GET /api/hosts",
+    "GET /api/hosts/{host_id}/metrics",
+    "GET /api/hosts/{host_id}/summary",
+    "GET /api/inspections/baseline/{datasource_id}",
+    "GET /api/inspections/reports",
+    "GET /api/inspections/reports/detail/{report_id}",
+    "GET /api/inspections/reports/export/{report_id}/markdown",
+    "GET /api/inspections/reports/export/{report_id}/pdf",
+    "GET /api/inspections/reports/public/{report_id}",
+    "GET /api/inspections/reports/public/{report_id}/page",
+    "GET /api/inspections/reports/{datasource_id}",
+    "GET /api/instances/alert-summary",
+    "GET /api/instances/{datasource_id}/summary",
+    "GET /api/integration-bots",
+    "GET /api/integrations",
+    "GET /api/metrics/{conn_id}",
+    "GET /api/metrics/{conn_id}/health",
+    "GET /api/metrics/{conn_id}/latest",
+    "GET /api/scheduled-task-runs/{run_id}",
+    "GET /api/scheduled-tasks/{task_id}/runs",
+    "GET /api/skills/categories",
+    "GET /api/skills/search",
+    "GET /api/skills/{skill_id}",
+    "GET /api/skills/{skill_id}/executions",
+    "GET /api/skills/{skill_id}/export",
+    "GET /api/system-configs",
+    "GET /api/system-configs/dashboard",
+    "GET /api/system-configs/{id}",
+    "GET /api/users",
+    "GET /api/users/{user_id}/login-logs",
+    "POST /api/ai-models",
+    "POST /api/ai-models/{model_id}/set-default",
+    "POST /api/alerts/events/{event_id}/acknowledge",
+    "POST /api/alerts/subscriptions",
+    "POST /api/alerts/{alert_id}/resolve",
+    "POST /api/chat/sessions",
+    "POST /api/chat/sessions/{session_id}/upload",
+    "POST /api/datasources",
+    "POST /api/datasources/{datasource_id}/silence",
+    "POST /api/docs",
+    "POST /api/docs/{doc_id}/recompile",
+    "POST /api/eval/runs",
+    "POST /api/hosts",
+    "POST /api/inspections/baseline/{datasource_id}/rebuild",
+    "POST /api/inspections/config/{datasource_id}",
+    "POST /api/inspections/templates",
+    "POST /api/inspections/templates/{template_id}/toggle",
+    "POST /api/integrations",
+    "POST /api/integrations/load-builtin",
+    "POST /api/integrations/{integration_id}/test",
+    "POST /api/metrics/batch/dashboard",
+    "POST /api/scheduled-tasks",
+    "POST /api/scheduled-tasks/{task_id}/run",
+    "POST /api/skills",
+    "POST /api/skills/import",
+    "POST /api/skills/{skill_id}/rate",
+    "POST /api/skills/{skill_id}/test",
+    "POST /api/system-configs",
+    "POST /api/users",
+    "POST /api/users/{user_id}/reset-password",
+    "POST /api/users/{user_id}/toggle-status",
+    "PUT /api/ai-models/{model_id}",
+    "PUT /api/alerts/subscriptions/{subscription_id}",
+    "PUT /api/datasources/{datasource_id}",
+    "PUT /api/docs/{doc_id}",
+    "PUT /api/hosts/{host_id}",
+    "PUT /api/inspections/config/{datasource_id}",
+    "PUT /api/inspections/templates/{template_id}",
+    "PUT /api/integration-bots/{code}",
+    "PUT /api/integrations/{integration_id}",
+    "PUT /api/scheduled-tasks/{task_id}",
+    "PUT /api/skills/{skill_id}",
+    "PUT /api/system-configs/{id}",
+    "PUT /api/users/{user_id}"
+  ],
+  "route_operation_count": 118,
+  "browser": {
+    "official": {
+      "api_responses": [
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources/latest-metrics"
+        },
+        {
+          "status": 200,
+          "url": "/api/hosts"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/latest?metric_type=db_status"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/health"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/skill-authorizations"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/ai-models"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/sessions"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/sessions/1/messages"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/sessions/1/insights"
+        },
+        {
+          "status": 200,
+          "url": "/api/ai-models"
+        },
+        {
+          "status": 200,
+          "url": "/api/docs/categories"
+        },
+        {
+          "status": 200,
+          "url": "/api/skills/categories"
+        },
+        {
+          "status": 200,
+          "url": "/api/skills?is_enabled=true"
+        },
+        {
+          "status": 200,
+          "url": "/api/system-configs"
+        },
+        {
+          "status": 200,
+          "url": "/api/integrations"
+        },
+        {
+          "status": 200,
+          "url": "/api/scheduled-tasks"
+        },
+        {
+          "status": 200,
+          "url": "/api/eval/runs"
+        },
+        {
+          "status": 200,
+          "url": "/api/users"
+        },
+        {
+          "status": 200,
+          "url": "/api/inspections/reports?limit=10&offset=0"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/integrations"
+        },
+        {
+          "status": 200,
+          "url": "/api/alerts/events?sort_order=desc&limit=10&offset=0"
+        },
+        {
+          "status": 200,
+          "url": "/api/alerts/subscriptions/list"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/integrations"
+        },
+        {
+          "status": 200,
+          "url": "/api/integration-bots"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/alert-summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/1/summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/health"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/latest?metric_type=db_status"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/alert-summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/1/summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/latest?metric_type=db_status"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/health"
+        }
+      ],
+      "errors": [],
+      "failed_api_responses": [],
+      "origin": "http://127.0.0.1:19949",
+      "pages": [
+        {
+          "content_length": 209,
+          "heading": "主机健康\n--\n在线 0\n异常 0\n✓ 全部在线\n数据源健康\n100%\n健康 1\n异常 0\n健康数据源\nWodenbase 1.1.1 official 验收实例\nMySQL\n健康",
+          "rendered": true,
+          "route": "dashboard"
+        },
+        {
+          "content_length": 132,
+          "heading": "编号\t名称 ▲\t类型\t标签\t主机\t数据库\t连接状态\tCPU\tQPS\t活跃连接\t操作\n1\tWodenbase 1.1.1 official 验收实例\tMYSQL\t\n验收\nWodenb",
+          "rendered": true,
+          "route": "datasources"
+        },
+        {
+          "content_length": 27,
+          "heading": "暂无主机\n\n添加第一台主机后，即可启用数据库隧道连接。",
+          "rendered": true,
+          "route": "hosts"
+        },
+        {
+          "content_length": 271,
+          "heading": "✓ 数据库健康状态: 健康 - 正常\n连接数（活跃/总数/最大）\n3/--/--\nQPS\n120.0\n缓存命中率\n--\n运行时间\n0s\nCPU 使用率\n32.5%\n内存使用率\n--",
+          "rendered": true,
+          "route": "monitor"
+        },
+        {
+          "content_length": 92,
+          "heading": "元数据库验收会话\nAI\n\nWodenbase 1.1.1 元数据库验收记录。\n\n回到底部\n本次会话已用 0 tokens\n输入 0\n输出 0\n未配置上下文上限\n内容由AI生成，仅供",
+          "rendered": true,
+          "route": "diagnosis"
+        },
+        {
+          "content_length": 116,
+          "heading": "1 个模型已配置\n本地验收模型 official\n默认\nmetadata-test\nOpenAI 协议\n推理强度：默认\n未配置上下文上限\nhttp://127.0.0.1:1995",
+          "rendered": true,
+          "route": "ai-models"
+        },
+        {
+          "content_length": 294,
+          "heading": "分类\nMySQL\n综合诊断\n1\n性能诊断\n6\n故障排查\n7\n配置与会话\n2\n安全与权限\n2\n技术参考\n2\nOceanBase MySQL\n综合诊断\n1\n性能诊断\n0\n故障排查\n1\n",
+          "rendered": true,
+          "route": "documents"
+        },
+        {
+          "content_length": 11837,
+          "heading": "诊断数据源连接\n内置\n\n执行“诊断数据源连接”操作，返回用于诊断和运维分析的结构化结果。\n\n通用诊断\nv1.0.0\ndatasource\nconnection\ndiagnostic",
+          "rendered": true,
+          "route": "skills"
+        },
+        {
+          "content_length": 2130,
+          "heading": "参数名 ↑\t参数值 ↕\t类型 ↕\t分类 ↕\t描述 ↕\t操作\nai_alert_confidence_threshold\t0.7\tFLOAT\talerting\tAI 判警最低置信度阈",
+          "rendered": true,
+          "route": "system-configs"
+        },
+        {
+          "content_length": 36,
+          "heading": "任务\t调度\t启用\t上次运行\t下次运行\t最近结果\t操作\n\n暂无任务调度配置",
+          "rendered": true,
+          "route": "scheduled-tasks"
+        },
+        {
+          "content_length": 39,
+          "heading": "运行记录\nCase 库\n还没有评测记录。点击右上角\"启动评测\"开始第一次评测。",
+          "rendered": true,
+          "route": "evaluation"
+        },
+        {
+          "content_length": 75,
+          "heading": "1 个用户\n用户名\t显示名称\t邮箱\t电话\t角色\t状态\t创建时间\t操作\nadmin\t-\t-\t-\t管理员\t活跃\t2026年12月17日 16:36:41\t",
+          "rendered": true,
+          "route": "users"
+        },
+        {
+          "content_length": 151,
+          "heading": "编号\t数据源\t触发类型\t报告状态\t标题\t创建时间\t触发原因\t操作\n\n#1\n\t\nWodenbase 1.1.1 official 验收实例\n\t未知类型\t\n已完成\n\t\nWodenbas",
+          "rendered": true,
+          "route": "inspection"
+        },
+        {
+          "content_length": 19,
+          "heading": "告警列表\n订阅管理\n告警模板\n暂无事件",
+          "rendered": true,
+          "route": "alerts"
+        },
+        {
+          "content_length": 928,
+          "heading": "出站通知\n\n向外部系统发送告警、恢复和执行结果\n\n4\n通用 Webhook 通知\n内置\n\n发送 JSON 格式的 HTTP 请求到任意 Webhook 地址\n\n出站通知\nWebho",
+          "rendered": true,
+          "route": "integrations"
+        },
+        {
+          "content_length": 478,
+          "heading": "实例列表\n单实例诊断与优化工作台\nMYSQL\n1\nWodenbase 1.1.1 official 验收实例\n127.0.0.1:18848\n实例基本信息\n性能监控\n流量拓扑\n实时",
+          "rendered": true,
+          "route": "instance-detail?datasource=1&tab=overview"
+        }
+      ]
+    },
+    "local": {
+      "api_responses": [
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources/latest-metrics"
+        },
+        {
+          "status": 200,
+          "url": "/api/hosts"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/latest?metric_type=db_status"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/health"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/skill-authorizations"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/ai-models"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/sessions"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/sessions/1/messages"
+        },
+        {
+          "status": 200,
+          "url": "/api/chat/sessions/1/insights"
+        },
+        {
+          "status": 200,
+          "url": "/api/ai-models"
+        },
+        {
+          "status": 200,
+          "url": "/api/docs/categories"
+        },
+        {
+          "status": 200,
+          "url": "/api/skills/categories"
+        },
+        {
+          "status": 200,
+          "url": "/api/skills?is_enabled=true"
+        },
+        {
+          "status": 200,
+          "url": "/api/system-configs"
+        },
+        {
+          "status": 200,
+          "url": "/api/integrations"
+        },
+        {
+          "status": 200,
+          "url": "/api/scheduled-tasks"
+        },
+        {
+          "status": 200,
+          "url": "/api/eval/runs"
+        },
+        {
+          "status": 200,
+          "url": "/api/users"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/inspections/reports?limit=10&offset=0"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/integrations"
+        },
+        {
+          "status": 200,
+          "url": "/api/alerts/events?sort_order=desc&limit=10&offset=0"
+        },
+        {
+          "status": 200,
+          "url": "/api/alerts/subscriptions/list"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/integrations"
+        },
+        {
+          "status": 200,
+          "url": "/api/integration-bots"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/alert-summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/1/summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/datasources"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/alert-summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/instances/1/summary"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/latest?metric_type=db_status"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1/health"
+        },
+        {
+          "status": 200,
+          "url": "/api/metrics/1?metric_type=db_status&minutes=60&limit=10000"
+        }
+      ],
+      "errors": [],
+      "failed_api_responses": [],
+      "origin": "http://127.0.0.1:19959",
+      "pages": [
+        {
+          "content_length": 203,
+          "heading": "主机健康\n--\n在线 0\n异常 0\n✓ 全部在线\n数据源健康\n100%\n健康 1\n异常 0\n健康数据源\nWodenbase 1.1.1 local 验收实例\nMySQL\n健康\n⚡ ",
+          "rendered": true,
+          "route": "dashboard"
+        },
+        {
+          "content_length": 129,
+          "heading": "编号\t名称 ▲\t类型\t标签\t主机\t数据库\t连接状态\tCPU\tQPS\t活跃连接\t操作\n1\tWodenbase 1.1.1 local 验收实例\tMYSQL\t\n验收\nWodenbase",
+          "rendered": true,
+          "route": "datasources"
+        },
+        {
+          "content_length": 27,
+          "heading": "暂无主机\n\n添加第一台主机后，即可启用数据库隧道连接。",
+          "rendered": true,
+          "route": "hosts"
+        },
+        {
+          "content_length": 271,
+          "heading": "✓ 数据库健康状态: 健康 - 正常\n连接数（活跃/总数/最大）\n3/--/--\nQPS\n120.0\n缓存命中率\n--\n运行时间\n0s\nCPU 使用率\n32.5%\n内存使用率\n--",
+          "rendered": true,
+          "route": "monitor"
+        },
+        {
+          "content_length": 92,
+          "heading": "元数据库验收会话\nAI\n\nWodenbase 1.1.1 元数据库验收记录。\n\n回到底部\n本次会话已用 0 tokens\n输入 0\n输出 0\n未配置上下文上限\n内容由AI生成，仅供",
+          "rendered": true,
+          "route": "diagnosis"
+        },
+        {
+          "content_length": 113,
+          "heading": "1 个模型已配置\n本地验收模型 local\n默认\nmetadata-test\nOpenAI 协议\n推理强度：默认\n未配置上下文上限\nhttp://127.0.0.1:19950/v",
+          "rendered": true,
+          "route": "ai-models"
+        },
+        {
+          "content_length": 294,
+          "heading": "分类\nMySQL\n综合诊断\n1\n性能诊断\n6\n故障排查\n7\n配置与会话\n2\n安全与权限\n2\n技术参考\n2\nOceanBase MySQL\n综合诊断\n1\n性能诊断\n0\n故障排查\n1\n",
+          "rendered": true,
+          "route": "documents"
+        },
+        {
+          "content_length": 11837,
+          "heading": "诊断数据源连接\n内置\n\n执行“诊断数据源连接”操作，返回用于诊断和运维分析的结构化结果。\n\n通用诊断\nv1.0.0\ndatasource\nconnection\ndiagnostic",
+          "rendered": true,
+          "route": "skills"
+        },
+        {
+          "content_length": 2130,
+          "heading": "参数名 ↑\t参数值 ↕\t类型 ↕\t分类 ↕\t描述 ↕\t操作\nai_alert_confidence_threshold\t0.7\tFLOAT\talerting\tAI 判警最低置信度阈",
+          "rendered": true,
+          "route": "system-configs"
+        },
+        {
+          "content_length": 36,
+          "heading": "任务\t调度\t启用\t上次运行\t下次运行\t最近结果\t操作\n\n暂无任务调度配置",
+          "rendered": true,
+          "route": "scheduled-tasks"
+        },
+        {
+          "content_length": 39,
+          "heading": "运行记录\nCase 库\n还没有评测记录。点击右上角\"启动评测\"开始第一次评测。",
+          "rendered": true,
+          "route": "evaluation"
+        },
+        {
+          "content_length": 75,
+          "heading": "1 个用户\n用户名\t显示名称\t邮箱\t电话\t角色\t状态\t创建时间\t操作\nadmin\t-\t-\t-\t管理员\t活跃\t2026年12月17日 16:36:47\t",
+          "rendered": true,
+          "route": "users"
+        },
+        {
+          "content_length": 148,
+          "heading": "编号\t数据源\t触发类型\t报告状态\t标题\t创建时间\t触发原因\t操作\n\n#1\n\t\nWodenbase 1.1.1 local 验收实例\n\t未知类型\t\n已完成\n\t\nWodenbase 1",
+          "rendered": true,
+          "route": "inspection"
+        },
+        {
+          "content_length": 19,
+          "heading": "告警列表\n订阅管理\n告警模板\n暂无事件",
+          "rendered": true,
+          "route": "alerts"
+        },
+        {
+          "content_length": 928,
+          "heading": "出站通知\n\n向外部系统发送告警、恢复和执行结果\n\n4\n通用 Webhook 通知\n内置\n\n发送 JSON 格式的 HTTP 请求到任意 Webhook 地址\n\n出站通知\nWebho",
+          "rendered": true,
+          "route": "integrations"
+        },
+        {
+          "content_length": 475,
+          "heading": "实例列表\n单实例诊断与优化工作台\nMYSQL\n1\nWodenbase 1.1.1 local 验收实例\n127.0.0.1:18858\n实例基本信息\n性能监控\n流量拓扑\n实时会话\n",
+          "rendered": true,
+          "route": "instance-detail?datasource=1&tab=overview"
+        }
+      ]
+    }
+  },
+  "browser_screenshots": {
+    "official": "/tmp/mydb/dbclaw-latest-acceptance-20261217/browser-official.png",
+    "local": "/tmp/mydb/dbclaw-latest-acceptance-20261217/browser-local.png"
+  },
+  "websockets": {
+    "initial": {
+      "official": {
+        "chat_session_id": 2,
+        "events": [
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_complete",
+          "plan_created",
+          "knowledge_plan_created",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "kb_document_selected",
+          "kb_document_selected",
+          "content",
+          "usage",
+          "done",
+          "diagnosis_conclusion"
+        ],
+        "persisted_status": "complete",
+        "persisted_total_tokens": 18,
+        "monitor_snapshot": {
+          "type": "db_status",
+          "datasource_id": 1,
+          "data": {
+            "qps": 120,
+            "cpu_usage": 32.5,
+            "connections_active": 3
+          },
+          "collected_at": "2026-12-17T08:36:41.625285Z"
+        },
+        "model_test_status": 200,
+        "health_status": 200
+      },
+      "local": {
+        "chat_session_id": 2,
+        "events": [
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_complete",
+          "plan_created",
+          "knowledge_plan_created",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "kb_document_selected",
+          "kb_document_selected",
+          "content",
+          "usage",
+          "done",
+          "diagnosis_conclusion"
+        ],
+        "persisted_status": "complete",
+        "persisted_total_tokens": 18,
+        "monitor_snapshot": {
+          "type": "db_status",
+          "datasource_id": 1,
+          "data": {
+            "qps": 120,
+            "cpu_usage": 32.5,
+            "connections_active": 3
+          },
+          "collected_at": "2026-12-17T08:36:47.560510Z"
+        },
+        "model_test_status": 200,
+        "health_status": 200
+      }
+    },
+    "after_normal_restart": {
+      "official": {
+        "chat_session_id": 3,
+        "events": [
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_complete",
+          "plan_created",
+          "knowledge_plan_created",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "kb_document_selected",
+          "kb_document_selected",
+          "content",
+          "usage",
+          "done",
+          "diagnosis_conclusion"
+        ],
+        "persisted_status": "complete",
+        "persisted_total_tokens": 18,
+        "monitor_snapshot": {
+          "type": "db_status",
+          "datasource_id": 1,
+          "data": {
+            "qps": 120,
+            "cpu_usage": 32.5,
+            "connections_active": 3
+          },
+          "collected_at": "2026-12-17T08:36:41.625285Z"
+        },
+        "model_test_status": 200,
+        "health_status": 200
+      },
+      "local": {
+        "chat_session_id": 3,
+        "events": [
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_complete",
+          "plan_created",
+          "knowledge_plan_created",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "kb_document_selected",
+          "kb_document_selected",
+          "content",
+          "usage",
+          "done",
+          "diagnosis_conclusion"
+        ],
+        "persisted_status": "complete",
+        "persisted_total_tokens": 18,
+        "monitor_snapshot": {
+          "type": "db_status",
+          "datasource_id": 1,
+          "data": {
+            "qps": 120,
+            "cpu_usage": 32.5,
+            "connections_active": 3
+          },
+          "collected_at": "2026-12-17T08:36:47.560510Z"
+        },
+        "model_test_status": 200,
+        "health_status": 200
+      }
+    },
+    "after_crash_restart": {
+      "official": {
+        "chat_session_id": 4,
+        "events": [
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_complete",
+          "plan_created",
+          "knowledge_plan_created",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "kb_document_selected",
+          "kb_document_selected",
+          "content",
+          "usage",
+          "done",
+          "diagnosis_conclusion"
+        ],
+        "persisted_status": "complete",
+        "persisted_total_tokens": 18,
+        "monitor_snapshot": {
+          "type": "db_status",
+          "datasource_id": 1,
+          "data": {
+            "qps": 120,
+            "cpu_usage": 32.5,
+            "connections_active": 3
+          },
+          "collected_at": "2026-12-17T08:36:41.625285Z"
+        },
+        "model_test_status": 200,
+        "health_status": 200
+      },
+      "local": {
+        "chat_session_id": 4,
+        "events": [
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_phase",
+          "thinking_complete",
+          "plan_created",
+          "knowledge_plan_created",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "knowledge_unit_activated",
+          "kb_document_selected",
+          "kb_document_selected",
+          "content",
+          "usage",
+          "done",
+          "diagnosis_conclusion"
+        ],
+        "persisted_status": "complete",
+        "persisted_total_tokens": 18,
+        "monitor_snapshot": {
+          "type": "db_status",
+          "datasource_id": 1,
+          "data": {
+            "qps": 120,
+            "cpu_usage": 32.5,
+            "connections_active": 3
+          },
+          "collected_at": "2026-12-17T08:36:47.560510Z"
+        },
+        "model_test_status": 200,
+        "health_status": 200
+      }
+    }
+  },
+  "recovery": {
+    "normal_restart": {
+      "stage": "normal_restart",
+      "full_field_digests_equal": true,
+      "datasets": {
+        "official/dbclaw_poc_latest_20261217": {
+          "table_count": 40,
+          "rows": 521,
+          "digests": {
+            "ai_model": {
+              "rows": 2,
+              "sha256": "78a47c04f05d2c79998e5ed061ad5951a14552a0f386a64370d7d1b4fbde58b5"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 3,
+              "sha256": "15dca801c3976d47983e0d99c1a34bdb992b2cc4887bed7f91f5251e6f1a265a"
+            },
+            "alert_ai_policy": {
+              "rows": 1,
+              "sha256": "0419f4724b07cf1dd4eb35d55d887e92768324b825de1a6def595b206f579b04"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 1,
+              "sha256": "1f5466be83c268e621fe2d57b4f4f618e9195b163e9f919baacf55c23890fa0e"
+            },
+            "alert_delivery_log": {
+              "rows": 2,
+              "sha256": "bb24febf21e89f2bde2c17f09d288b950c18b6ff7b2cbe39a4d5fb5f194e824f"
+            },
+            "alert_event": {
+              "rows": 3,
+              "sha256": "d0a4635300e067ac584b64198eca741077db33773bd0200d7b5dcbcb7796ebf7"
+            },
+            "alert_message": {
+              "rows": 4,
+              "sha256": "abe704fd10b0d43c0d5a26f106393118a3bce404f087e57123a30de7a0862ad9"
+            },
+            "alert_subscription": {
+              "rows": 1,
+              "sha256": "a38932d3b3e76a7b85b692b7965e8a79a0330b468e5187f3443828da65eebec8"
+            },
+            "alert_template": {
+              "rows": 4,
+              "sha256": "11991793f0ab29b1590b69abbeaed691ae29d61bc4afccc8ae6655069e3890fa"
+            },
+            "app_user": {
+              "rows": 7,
+              "sha256": "85e31843b64280b90763ef5f2eace1d839e17c8d512d8814e1bfa94f9f89ec9c"
+            },
+            "chat_channel_binding": {
+              "rows": 4,
+              "sha256": "ca395ea0a79968f36c29223d76e704a64c7f3ce02482ba5439a02d9623c27111"
+            },
+            "chat_event_dedup": {
+              "rows": 1,
+              "sha256": "76326f7d761bb20f162e0e370897b6bea20b17f56cf346fb4c991bfeb7e68767"
+            },
+            "chat_message": {
+              "rows": 8,
+              "sha256": "703e65748452765c9471291de9d0f1fd20b8645a1734dca3e56ae9f3339e7114"
+            },
+            "datasource": {
+              "rows": 8,
+              "sha256": "693d6688fc1f66fe23385410b4bea470077bc94466acbcebb946198f24a99a5a"
+            },
+            "datasource_metric": {
+              "rows": 15,
+              "sha256": "647fdf0d4729c32ca861f28ee874e4388b9b8ce64ecadd8137b01514000811ff"
+            },
+            "diagnosis_conclusion": {
+              "rows": 1,
+              "sha256": "8ff321da0dc1fffc33aced692c84e361d872c27f0432d147e84e54797e0d1fde"
+            },
+            "diagnosis_event": {
+              "rows": 5,
+              "sha256": "4adfdc8a8581ec4c445d8ddc0aaaaf278b16e6c17be85eeef65df25e3f0e43d6"
+            },
+            "diagnostic_session": {
+              "rows": 3,
+              "sha256": "afbe6de561d8a12091cb1d2a25ce7736feb58fe6b3133ad1cf0eec8c65b40c10"
+            },
+            "doc_category": {
+              "rows": 36,
+              "sha256": "d10608a2e5381d0bbe7045bebdf49cc4a88ac963567ecc3a9f0c87fcaf001185"
+            },
+            "doc_document": {
+              "rows": 168,
+              "sha256": "65ab140312be1d3db063ddb9c9165a3cd6f5c3c3693c27ef5001071402b938b4"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 2,
+              "sha256": "a1d6931ba8a7ba2080a846689b627d6b595a6137c9c4bd9dfc299450ca7b1b3b"
+            },
+            "host": {
+              "rows": 2,
+              "sha256": "11cd3ff2bc09e9240e131b4767cec68e32c220af89d1fb50d2c28c007237f9ac"
+            },
+            "host_metric": {
+              "rows": 5,
+              "sha256": "8fc1bee0af6cf81d838f35bc3f67b36d5aacdaf59183540cd8a54918c8be8ea9"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "0fce4cd8ad916571ed776ae21ed22e371fb682828fc38ab0bf64286c44e9d6b1"
+            },
+            "inspection_trigger": {
+              "rows": 1,
+              "sha256": "c023ac69fe4c49e506455370f7e622e308ac800a9dd773656261d036699c3388"
+            },
+            "integration": {
+              "rows": 13,
+              "sha256": "a872bf9fedf2f7f76957f4e78a3c77bc772528415a911be9ba6a00bc8ccb8767"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "bb8ae74a1a0f912ceb7f513bd0f8ec263b67d2800e555f56aae439880957475b"
+            },
+            "integration_execution_log": {
+              "rows": 3,
+              "sha256": "69b8824f0daab4ce64e13ef8fd99cf0aab4686c1855e71c836fdef78c363564f"
+            },
+            "login_log": {
+              "rows": 18,
+              "sha256": "841cf03a3f551f4ae6cd1648687964d7547e69231c8cd149d8dcc280edaeb893"
+            },
+            "metric_baseline_profile": {
+              "rows": 1,
+              "sha256": "1df83cd952bf2d80421d40a8eeea2478d83b41f6043c008c528a38188b014c67"
+            },
+            "report": {
+              "rows": 2,
+              "sha256": "767c77338f43013a630bd3b1f64aceb8376ef11b0a011c8c1dc124d8ddbdd868"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "71ca4166523c82e1b5a30df8e6d494461abac80ec3c6da01d3b424fb921d8d43"
+            },
+            "skill_execution": {
+              "rows": 53,
+              "sha256": "db41245b546629d7c13e6be2f9ac1474f44045e0f96db011d0e66c6ab31af638"
+            },
+            "skill_rating": {
+              "rows": 1,
+              "sha256": "3fb4cf1be8467e5fbbc4bfb06448cab0cb7248b2ffce2cdf853747e246d8972a"
+            },
+            "system_config": {
+              "rows": 30,
+              "sha256": "66fda19a94d7fc79a0c6e26e73bcf0a9948db0ce76928a651d19d3f96d475a78"
+            },
+            "user_session": {
+              "rows": 18,
+              "sha256": "ee0b03b6603c3b45a2aec5e7801ce1e5b81708e7bb48456afd79a0a4394e80a7"
+            },
+            "scheduled_task": {
+              "rows": 2,
+              "sha256": "b334d2e2103a40c661817be4c0580fef99cbef4db39eda1e567e78697f79b9d7"
+            },
+            "scheduled_task_run": {
+              "rows": 2,
+              "sha256": "fc98e6d1b2f63e9c381cc3e87b77a3152aaf3002aa66bd3398dfd01616864b9e"
+            }
+          }
+        },
+        "official/dbclaw_poc_ui_latest_20261217": {
+          "table_count": 40,
+          "rows": 367,
+          "digests": {
+            "ai_model": {
+              "rows": 1,
+              "sha256": "f2d8ea987eaba7956d5495a4e7ea27151436ee9b993fd13a813ad6abf6803156"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 0,
+              "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+            },
+            "alert_ai_policy": {
+              "rows": 0,
+              "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 0,
+              "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+            },
+            "alert_delivery_log": {
+              "rows": 0,
+              "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+            },
+            "alert_event": {
+              "rows": 0,
+              "sha256": "411bfbe1fb7fb238951ff2771f74b9c4ac8aada27820823e5e17b21892f55f62"
+            },
+            "alert_message": {
+              "rows": 0,
+              "sha256": "ce5d5339b4582f8804a0eb7c49d2f51c07463a818d9e54e57b6bb818ae16f5d8"
+            },
+            "alert_subscription": {
+              "rows": 0,
+              "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+            },
+            "alert_template": {
+              "rows": 3,
+              "sha256": "5fd57fa4272291415b85a14c326f37ce1ed61d36d20ab1cdd34eccd21bd42979"
+            },
+            "app_user": {
+              "rows": 1,
+              "sha256": "71242f62ffc673d0f648c74337a1883322cda881cf238f3a8a53174956baa2cb"
+            },
+            "chat_channel_binding": {
+              "rows": 0,
+              "sha256": "70ad16d12637b32a4554b25c6603ce2cda8635cb4828bc8754302d38b2632122"
+            },
+            "chat_event_dedup": {
+              "rows": 0,
+              "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+            },
+            "chat_message": {
+              "rows": 3,
+              "sha256": "472539ba818f65b6bec4004e490e0719e9481522450b758e248c35804fa70f97"
+            },
+            "datasource": {
+              "rows": 1,
+              "sha256": "e8c5b3cc5e11b9275952ebba5264a14afc1889213a3a22ed421c294f9f9710f1"
+            },
+            "datasource_metric": {
+              "rows": 1,
+              "sha256": "2464c9c61c95ff243f14326baabf5d43ed4fe2f310cee4a06c2db028d9b4e4e9"
+            },
+            "diagnosis_conclusion": {
+              "rows": 1,
+              "sha256": "5261a677e41524802edd70ef00eba4b58cc81f7cf4bad9ac5f737dae14784b65"
+            },
+            "diagnosis_event": {
+              "rows": 18,
+              "sha256": "091b72e63a8a2b1e8cb24bc089eefe4177395870e75d70afae1c1e6d4a6ebfc8"
+            },
+            "diagnostic_session": {
+              "rows": 2,
+              "sha256": "a501567fc7bf4de3976f72a649e80ec3a045542d0f6923fc3341089eedfc9cf8"
+            },
+            "doc_category": {
+              "rows": 35,
+              "sha256": "13c4e17ee239d3719fd83aa95e0edd01de717694686d516d92ed9065266a013f"
+            },
+            "doc_document": {
+              "rows": 166,
+              "sha256": "370dc82c2dd3ca4292d31e6153790a1aa6363ca05be4edfb7ccf798553bddc3c"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 0,
+              "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+            },
+            "host": {
+              "rows": 0,
+              "sha256": "3df91348f2663d4ef9e09fde5f1c85b4a618aa6bbf8b7e5d7bd018c470d1e1a3"
+            },
+            "host_metric": {
+              "rows": 0,
+              "sha256": "12ad9f223e84f700402776e3babe86d03479da83f3e3d13774141039ee168a2a"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "7e94f430d818f185b6fe840742944ad27f97cbeb5203a8f66d95dd8b4be3f097"
+            },
+            "inspection_trigger": {
+              "rows": 0,
+              "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+            },
+            "integration": {
+              "rows": 10,
+              "sha256": "298780217975577a8a8c7de225399a8c3f64100664234360f427ef1303373af2"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "d3a5f3659864fc50e568a0cb0c46d76ed2f46c84ca22788be232ff92080ac4d6"
+            },
+            "integration_execution_log": {
+              "rows": 0,
+              "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+            },
+            "login_log": {
+              "rows": 2,
+              "sha256": "8a9c15c6e80cecb3f9a63f32ab01749195e23c9bbca50870442f72ffbdeff211"
+            },
+            "metric_baseline_profile": {
+              "rows": 0,
+              "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+            },
+            "report": {
+              "rows": 1,
+              "sha256": "c12278648afded2934e7359f3759d18a1febb088cd58467c1fe77fc8309950e7"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "e1340dfa5396d2c9d99ae64945fde896f3949419a29fb2fd80fa65f78e461ecb"
+            },
+            "skill_execution": {
+              "rows": 0,
+              "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+            },
+            "skill_rating": {
+              "rows": 0,
+              "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+            },
+            "system_config": {
+              "rows": 29,
+              "sha256": "ab2be7996a3c18c67920a013ee81a2507cb4486102789116cb29db1232ce775a"
+            },
+            "user_session": {
+              "rows": 2,
+              "sha256": "aa6276d2a12bb6657e8af05d5ec02495d330fd505b72f6b1db51eabf194629b6"
+            },
+            "scheduled_task": {
+              "rows": 0,
+              "sha256": "5d618f5ecc3e67f47b9cb0a4a88e074da6042017c93474ed108c1c7a52f69db4"
+            },
+            "scheduled_task_run": {
+              "rows": 0,
+              "sha256": "291c3caf990411e903b38758e2d167b27a7fb063f4035def76c355477cd86028"
+            }
+          }
+        },
+        "local/dbclaw_poc_latest_20261217": {
+          "table_count": 40,
+          "rows": 521,
+          "digests": {
+            "ai_model": {
+              "rows": 2,
+              "sha256": "8e13489bde0cbe81941a906556fd9694e28a164cb3f310662d5e84330805972d"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 3,
+              "sha256": "3094603e842b338237ae2885c1ab295adbc941663acd5cce50490830e8816a28"
+            },
+            "alert_ai_policy": {
+              "rows": 1,
+              "sha256": "02fb1c919647886de89ec3f113e4cc8ea086ea36202053280d3104053433369d"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 1,
+              "sha256": "3f5cbc6fdc5634545edcbd2e8d5f16d64cee40685cba8b5e6f8783b509bab390"
+            },
+            "alert_delivery_log": {
+              "rows": 2,
+              "sha256": "7f64950fea3bff02d9483c843f9cfcc182ca6b1ebe52e12063a42ea927c9c71b"
+            },
+            "alert_event": {
+              "rows": 3,
+              "sha256": "7067081fc1ef603f53f48832f5a75c951f948f8061d2c400ef0e1e08f07829ed"
+            },
+            "alert_message": {
+              "rows": 4,
+              "sha256": "4690944b1b435c094bd1b7bb4b0fcf8521b331c9ff1a3e0279d87cf603ef5aaa"
+            },
+            "alert_subscription": {
+              "rows": 1,
+              "sha256": "a6fbf3a9ced1b6d646a6065fbda6177c1bd817d5d831426d0057249385da0c2a"
+            },
+            "alert_template": {
+              "rows": 4,
+              "sha256": "f848b9045871a46f46a3e57a76a89db0462d6b2bc7c67db59e163de9dd299264"
+            },
+            "app_user": {
+              "rows": 7,
+              "sha256": "338524f9634897336f196a6172566929a58bc53708bf020e12c81ca93ae07483"
+            },
+            "chat_channel_binding": {
+              "rows": 4,
+              "sha256": "d30c7b5886af5dd237bc9d63da4206e6e5e18ee7f02528f3f7b4e96338f406ca"
+            },
+            "chat_event_dedup": {
+              "rows": 1,
+              "sha256": "8c4a4747a5b4fed07977c8739b1940ab7c0cf9db563507516172d36322eac23a"
+            },
+            "chat_message": {
+              "rows": 8,
+              "sha256": "17b21c98e3113b9abb7a5db05350d77891d8252577b4c5e74881bd324073fba5"
+            },
+            "datasource": {
+              "rows": 8,
+              "sha256": "7c35403958e9b0a1190212c2ae16b452871b9e39fe4e5b9eabb7ca1957a1f358"
+            },
+            "datasource_metric": {
+              "rows": 15,
+              "sha256": "79ba5be3d7b79e1010189cadddfcd6c646985d8ca254cd92dda6e910d922161d"
+            },
+            "diagnosis_conclusion": {
+              "rows": 1,
+              "sha256": "4fa21e804ad3b83fcd547666ad53af7c9ed188ea3833ca3249db39e54e39095d"
+            },
+            "diagnosis_event": {
+              "rows": 5,
+              "sha256": "549e4c5215b3d3c479e1c7bb8a6a54f1ff00a284da55f64c166b779f1339f9f6"
+            },
+            "diagnostic_session": {
+              "rows": 3,
+              "sha256": "e1adc4ff3577ab6cf341df24f675512effd7e05893f888e634b96dbe996a6b14"
+            },
+            "doc_category": {
+              "rows": 36,
+              "sha256": "4b08ee6dbb284392810d7924d5fed544a598796dee063fe0d917c2c2fd89e4d8"
+            },
+            "doc_document": {
+              "rows": 168,
+              "sha256": "c30f7dbae4e0eb8d0a173af390226590eb0ac483c6eaafa71e11b1bc4676615f"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 2,
+              "sha256": "4e752133bb2381c8271b1c5bf5901355fc556eb17fa7cbff28245639b4dd3af0"
+            },
+            "host": {
+              "rows": 2,
+              "sha256": "839ff6bec1395c04b028f4e9659b4d050aaa47496f01efe13fa6f64b90f3ecfa"
+            },
+            "host_metric": {
+              "rows": 5,
+              "sha256": "d466f0f847ac9fb83d6934b68504a6461625a045a2c61b880fe8b63bf5957faf"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "2448997164bc6eaf1bf2c0b6e52125ce5a916864b318476e8990ac14932564d8"
+            },
+            "inspection_trigger": {
+              "rows": 1,
+              "sha256": "f15fa487bfc0bb26c555b3789ee3516851d431b06899c250761c45b0c6ee73de"
+            },
+            "integration": {
+              "rows": 13,
+              "sha256": "59ddc77fca33a10396f8ac05106c8caea68a3ecc0cbf17c86146a259c88ca488"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "e386e35e61ff78f2e774fae6311a84a573d745285155c87d41a917afac36d682"
+            },
+            "integration_execution_log": {
+              "rows": 3,
+              "sha256": "8cd4e02f9c8a9f086b0c4627d56b389ceb0a8052b2672ad99b762f26034f3d53"
+            },
+            "login_log": {
+              "rows": 18,
+              "sha256": "156ee9eac826353875ef1440e25d585de6635f8005a14a67c0a0483eff65c344"
+            },
+            "metric_baseline_profile": {
+              "rows": 1,
+              "sha256": "123a40a384f664269e3eae7f3343760283afb4b6a8e747db775ba4e7d5d4c4fe"
+            },
+            "report": {
+              "rows": 2,
+              "sha256": "df814b1c3ab97ea056127fe963c1d7058088d3d4b19ad6519b0566cc4a5649a6"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "4eec8fcd46b38a3e1d9c094bddb65c84b67972f63171591a751a812f75eb2f24"
+            },
+            "skill_execution": {
+              "rows": 53,
+              "sha256": "61c2fb09eb2e1145d9ab1f06c2381913fdb97dd50068ae97345e9e3fa09c5800"
+            },
+            "skill_rating": {
+              "rows": 1,
+              "sha256": "e733fe0e1e204a54c963a248c8c8c0c8bb55d823b4efaf24419cfca694b8b9ae"
+            },
+            "system_config": {
+              "rows": 30,
+              "sha256": "a2a1fcb80bf0af42eb32d80cbc4241e0ff310309802e9fd70f9c99a762e75e19"
+            },
+            "user_session": {
+              "rows": 18,
+              "sha256": "f780b338d61a039fca58172d98d79eb0b9eb1f4cdb335979de75c9acf6764be4"
+            },
+            "scheduled_task": {
+              "rows": 2,
+              "sha256": "7e3c96bfd580cb58320b21b3aa7b27e7bd7461d73af431670fe200136032d377"
+            },
+            "scheduled_task_run": {
+              "rows": 2,
+              "sha256": "7c92b2098afa88c3d4864e99db3d7f447af439706c85007a55c0301f40d9bffa"
+            }
+          }
+        },
+        "local/dbclaw_poc_ui_latest_20261217": {
+          "table_count": 40,
+          "rows": 367,
+          "digests": {
+            "ai_model": {
+              "rows": 1,
+              "sha256": "01303f36f181285b15841c67e574937e3be1f4cd5686ed1dc360ebd2a2d63e49"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 0,
+              "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+            },
+            "alert_ai_policy": {
+              "rows": 0,
+              "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 0,
+              "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+            },
+            "alert_delivery_log": {
+              "rows": 0,
+              "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+            },
+            "alert_event": {
+              "rows": 0,
+              "sha256": "411bfbe1fb7fb238951ff2771f74b9c4ac8aada27820823e5e17b21892f55f62"
+            },
+            "alert_message": {
+              "rows": 0,
+              "sha256": "ce5d5339b4582f8804a0eb7c49d2f51c07463a818d9e54e57b6bb818ae16f5d8"
+            },
+            "alert_subscription": {
+              "rows": 0,
+              "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+            },
+            "alert_template": {
+              "rows": 3,
+              "sha256": "255bc4d8b762878b45247230c04267afbcf730cf7e22459b917ea565416f9596"
+            },
+            "app_user": {
+              "rows": 1,
+              "sha256": "064b2e85e32b7be9574717abb5b3450439d59859df4a86228ccc5056d11c6888"
+            },
+            "chat_channel_binding": {
+              "rows": 0,
+              "sha256": "70ad16d12637b32a4554b25c6603ce2cda8635cb4828bc8754302d38b2632122"
+            },
+            "chat_event_dedup": {
+              "rows": 0,
+              "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+            },
+            "chat_message": {
+              "rows": 3,
+              "sha256": "e88b8ceedcc7521f290eef425931316e61540bec1b8a9cb7464cf313c831c740"
+            },
+            "datasource": {
+              "rows": 1,
+              "sha256": "408cc21c65083f498a4ac6aae55531cb9df8076a60afcb336b778055ad84d1b5"
+            },
+            "datasource_metric": {
+              "rows": 1,
+              "sha256": "41cd9f78968eccb2a8ec627e6c253857ff668ee085312a4a0f544b53274d1283"
+            },
+            "diagnosis_conclusion": {
+              "rows": 1,
+              "sha256": "37907abc08fb37f535b2d836033c3d25e3cf9a784ed5a41cba5dff71a3cf5f1e"
+            },
+            "diagnosis_event": {
+              "rows": 18,
+              "sha256": "db289b50d46bc9550fe39cfba9924874fdcc02f8e0d056e676f0e3a91c41706f"
+            },
+            "diagnostic_session": {
+              "rows": 2,
+              "sha256": "d7870acb50350b653962bbf777e2a23426f782cc1fed9793f7ebfd77eb9a7487"
+            },
+            "doc_category": {
+              "rows": 35,
+              "sha256": "4a3852fc80bc4d6bf30216ec63190cf5dc9e91848d315d34d0a444961cbb8314"
+            },
+            "doc_document": {
+              "rows": 166,
+              "sha256": "6330796afd32157c55d5dd95a34ccd1304ea311ec112c2273b32d197937f0a2b"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 0,
+              "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+            },
+            "host": {
+              "rows": 0,
+              "sha256": "3df91348f2663d4ef9e09fde5f1c85b4a618aa6bbf8b7e5d7bd018c470d1e1a3"
+            },
+            "host_metric": {
+              "rows": 0,
+              "sha256": "12ad9f223e84f700402776e3babe86d03479da83f3e3d13774141039ee168a2a"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "876fb241241c37777754f5b1fe61851fad959a9a9ec1347a606e7fd0c35497d3"
+            },
+            "inspection_trigger": {
+              "rows": 0,
+              "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+            },
+            "integration": {
+              "rows": 10,
+              "sha256": "454f45bef4c23e19b078107278a891756b2c7e80b81311f5a7115b80ab84eff5"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "fa2eedd93d1ce9f492b0a8109340bcd2b405099ba06521c5721ab28b7cd5cc4d"
+            },
+            "integration_execution_log": {
+              "rows": 0,
+              "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+            },
+            "login_log": {
+              "rows": 2,
+              "sha256": "f36c7565ad613d0ba377278ffbcad1451dc9134c41afccb7254d3c4661e440db"
+            },
+            "metric_baseline_profile": {
+              "rows": 0,
+              "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+            },
+            "report": {
+              "rows": 1,
+              "sha256": "6b7ad74c66ad1a9d522fc42f261d9b273de00385fb92bc4bb8593a12f1c92fbe"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "b112c095c44c554e37884ab8f5307c1b4f8f2069a0bfbe8ad43a2c9110293fa9"
+            },
+            "skill_execution": {
+              "rows": 0,
+              "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+            },
+            "skill_rating": {
+              "rows": 0,
+              "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+            },
+            "system_config": {
+              "rows": 29,
+              "sha256": "1d8b12d28d564a7f5be86cd0bf8504db268faee1a0f85209414ce1ef7060b3a2"
+            },
+            "user_session": {
+              "rows": 2,
+              "sha256": "a6a7e2f509d68b093ba8b5f155fbeabe3eeafd1fb5a0dc280fe6360be5ddbdc0"
+            },
+            "scheduled_task": {
+              "rows": 0,
+              "sha256": "5d618f5ecc3e67f47b9cb0a4a88e074da6042017c93474ed108c1c7a52f69db4"
+            },
+            "scheduled_task_run": {
+              "rows": 0,
+              "sha256": "291c3caf990411e903b38758e2d167b27a7fb063f4035def76c355477cd86028"
+            }
+          }
+        }
+      },
+      "live_apps_readiness_after_reconnect": {
+        "official": 200,
+        "local": 200
+      },
+      "uncommitted_rows_absent_after_recovery": 0,
+      "workload": "committed functional/UI data; two deliberately open transactions in crash case"
+    },
+    "crash_restart": {
+      "stage": "crash_restart",
+      "full_field_digests_equal": true,
+      "datasets": {
+        "official/dbclaw_poc_latest_20261217": {
+          "table_count": 40,
+          "rows": 521,
+          "digests": {
+            "ai_model": {
+              "rows": 2,
+              "sha256": "78a47c04f05d2c79998e5ed061ad5951a14552a0f386a64370d7d1b4fbde58b5"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 3,
+              "sha256": "15dca801c3976d47983e0d99c1a34bdb992b2cc4887bed7f91f5251e6f1a265a"
+            },
+            "alert_ai_policy": {
+              "rows": 1,
+              "sha256": "0419f4724b07cf1dd4eb35d55d887e92768324b825de1a6def595b206f579b04"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 1,
+              "sha256": "1f5466be83c268e621fe2d57b4f4f618e9195b163e9f919baacf55c23890fa0e"
+            },
+            "alert_delivery_log": {
+              "rows": 2,
+              "sha256": "bb24febf21e89f2bde2c17f09d288b950c18b6ff7b2cbe39a4d5fb5f194e824f"
+            },
+            "alert_event": {
+              "rows": 3,
+              "sha256": "d0a4635300e067ac584b64198eca741077db33773bd0200d7b5dcbcb7796ebf7"
+            },
+            "alert_message": {
+              "rows": 4,
+              "sha256": "abe704fd10b0d43c0d5a26f106393118a3bce404f087e57123a30de7a0862ad9"
+            },
+            "alert_subscription": {
+              "rows": 1,
+              "sha256": "a38932d3b3e76a7b85b692b7965e8a79a0330b468e5187f3443828da65eebec8"
+            },
+            "alert_template": {
+              "rows": 4,
+              "sha256": "11991793f0ab29b1590b69abbeaed691ae29d61bc4afccc8ae6655069e3890fa"
+            },
+            "app_user": {
+              "rows": 7,
+              "sha256": "85e31843b64280b90763ef5f2eace1d839e17c8d512d8814e1bfa94f9f89ec9c"
+            },
+            "chat_channel_binding": {
+              "rows": 4,
+              "sha256": "ca395ea0a79968f36c29223d76e704a64c7f3ce02482ba5439a02d9623c27111"
+            },
+            "chat_event_dedup": {
+              "rows": 1,
+              "sha256": "76326f7d761bb20f162e0e370897b6bea20b17f56cf346fb4c991bfeb7e68767"
+            },
+            "chat_message": {
+              "rows": 8,
+              "sha256": "703e65748452765c9471291de9d0f1fd20b8645a1734dca3e56ae9f3339e7114"
+            },
+            "datasource": {
+              "rows": 8,
+              "sha256": "693d6688fc1f66fe23385410b4bea470077bc94466acbcebb946198f24a99a5a"
+            },
+            "datasource_metric": {
+              "rows": 15,
+              "sha256": "647fdf0d4729c32ca861f28ee874e4388b9b8ce64ecadd8137b01514000811ff"
+            },
+            "diagnosis_conclusion": {
+              "rows": 1,
+              "sha256": "8ff321da0dc1fffc33aced692c84e361d872c27f0432d147e84e54797e0d1fde"
+            },
+            "diagnosis_event": {
+              "rows": 5,
+              "sha256": "4adfdc8a8581ec4c445d8ddc0aaaaf278b16e6c17be85eeef65df25e3f0e43d6"
+            },
+            "diagnostic_session": {
+              "rows": 3,
+              "sha256": "afbe6de561d8a12091cb1d2a25ce7736feb58fe6b3133ad1cf0eec8c65b40c10"
+            },
+            "doc_category": {
+              "rows": 36,
+              "sha256": "d10608a2e5381d0bbe7045bebdf49cc4a88ac963567ecc3a9f0c87fcaf001185"
+            },
+            "doc_document": {
+              "rows": 168,
+              "sha256": "65ab140312be1d3db063ddb9c9165a3cd6f5c3c3693c27ef5001071402b938b4"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 2,
+              "sha256": "a1d6931ba8a7ba2080a846689b627d6b595a6137c9c4bd9dfc299450ca7b1b3b"
+            },
+            "host": {
+              "rows": 2,
+              "sha256": "11cd3ff2bc09e9240e131b4767cec68e32c220af89d1fb50d2c28c007237f9ac"
+            },
+            "host_metric": {
+              "rows": 5,
+              "sha256": "8fc1bee0af6cf81d838f35bc3f67b36d5aacdaf59183540cd8a54918c8be8ea9"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "0fce4cd8ad916571ed776ae21ed22e371fb682828fc38ab0bf64286c44e9d6b1"
+            },
+            "inspection_trigger": {
+              "rows": 1,
+              "sha256": "c023ac69fe4c49e506455370f7e622e308ac800a9dd773656261d036699c3388"
+            },
+            "integration": {
+              "rows": 13,
+              "sha256": "a872bf9fedf2f7f76957f4e78a3c77bc772528415a911be9ba6a00bc8ccb8767"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "bb8ae74a1a0f912ceb7f513bd0f8ec263b67d2800e555f56aae439880957475b"
+            },
+            "integration_execution_log": {
+              "rows": 3,
+              "sha256": "69b8824f0daab4ce64e13ef8fd99cf0aab4686c1855e71c836fdef78c363564f"
+            },
+            "login_log": {
+              "rows": 18,
+              "sha256": "841cf03a3f551f4ae6cd1648687964d7547e69231c8cd149d8dcc280edaeb893"
+            },
+            "metric_baseline_profile": {
+              "rows": 1,
+              "sha256": "1df83cd952bf2d80421d40a8eeea2478d83b41f6043c008c528a38188b014c67"
+            },
+            "report": {
+              "rows": 2,
+              "sha256": "767c77338f43013a630bd3b1f64aceb8376ef11b0a011c8c1dc124d8ddbdd868"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "71ca4166523c82e1b5a30df8e6d494461abac80ec3c6da01d3b424fb921d8d43"
+            },
+            "skill_execution": {
+              "rows": 53,
+              "sha256": "db41245b546629d7c13e6be2f9ac1474f44045e0f96db011d0e66c6ab31af638"
+            },
+            "skill_rating": {
+              "rows": 1,
+              "sha256": "3fb4cf1be8467e5fbbc4bfb06448cab0cb7248b2ffce2cdf853747e246d8972a"
+            },
+            "system_config": {
+              "rows": 30,
+              "sha256": "66fda19a94d7fc79a0c6e26e73bcf0a9948db0ce76928a651d19d3f96d475a78"
+            },
+            "user_session": {
+              "rows": 18,
+              "sha256": "ee0b03b6603c3b45a2aec5e7801ce1e5b81708e7bb48456afd79a0a4394e80a7"
+            },
+            "scheduled_task": {
+              "rows": 2,
+              "sha256": "b334d2e2103a40c661817be4c0580fef99cbef4db39eda1e567e78697f79b9d7"
+            },
+            "scheduled_task_run": {
+              "rows": 2,
+              "sha256": "fc98e6d1b2f63e9c381cc3e87b77a3152aaf3002aa66bd3398dfd01616864b9e"
+            }
+          }
+        },
+        "official/dbclaw_poc_ui_latest_20261217": {
+          "table_count": 40,
+          "rows": 391,
+          "digests": {
+            "ai_model": {
+              "rows": 1,
+              "sha256": "f2d8ea987eaba7956d5495a4e7ea27151436ee9b993fd13a813ad6abf6803156"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 0,
+              "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+            },
+            "alert_ai_policy": {
+              "rows": 0,
+              "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 0,
+              "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+            },
+            "alert_delivery_log": {
+              "rows": 0,
+              "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+            },
+            "alert_event": {
+              "rows": 0,
+              "sha256": "411bfbe1fb7fb238951ff2771f74b9c4ac8aada27820823e5e17b21892f55f62"
+            },
+            "alert_message": {
+              "rows": 0,
+              "sha256": "ce5d5339b4582f8804a0eb7c49d2f51c07463a818d9e54e57b6bb818ae16f5d8"
+            },
+            "alert_subscription": {
+              "rows": 0,
+              "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+            },
+            "alert_template": {
+              "rows": 3,
+              "sha256": "5fd57fa4272291415b85a14c326f37ce1ed61d36d20ab1cdd34eccd21bd42979"
+            },
+            "app_user": {
+              "rows": 1,
+              "sha256": "71242f62ffc673d0f648c74337a1883322cda881cf238f3a8a53174956baa2cb"
+            },
+            "chat_channel_binding": {
+              "rows": 0,
+              "sha256": "70ad16d12637b32a4554b25c6603ce2cda8635cb4828bc8754302d38b2632122"
+            },
+            "chat_event_dedup": {
+              "rows": 0,
+              "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+            },
+            "chat_message": {
+              "rows": 5,
+              "sha256": "342ab32f6d28e3fd10c1a9b061c543d75d4e24aad39f9020bb5d21731b5c0c18"
+            },
+            "datasource": {
+              "rows": 1,
+              "sha256": "e8c5b3cc5e11b9275952ebba5264a14afc1889213a3a22ed421c294f9f9710f1"
+            },
+            "datasource_metric": {
+              "rows": 1,
+              "sha256": "2464c9c61c95ff243f14326baabf5d43ed4fe2f310cee4a06c2db028d9b4e4e9"
+            },
+            "diagnosis_conclusion": {
+              "rows": 2,
+              "sha256": "5513ab3c359d3336331a9f6252831ba00e347bb8a09e99585b2e25783cfbc8b3"
+            },
+            "diagnosis_event": {
+              "rows": 36,
+              "sha256": "05ede3919072a67fff3196007497e199852e8ee0ec521062dab4016b488998be"
+            },
+            "diagnostic_session": {
+              "rows": 3,
+              "sha256": "a8ae1a5e12c459c5707ecbacdfa79d72aedfe068c5328a8be89d15716fb79a88"
+            },
+            "doc_category": {
+              "rows": 35,
+              "sha256": "13c4e17ee239d3719fd83aa95e0edd01de717694686d516d92ed9065266a013f"
+            },
+            "doc_document": {
+              "rows": 166,
+              "sha256": "370dc82c2dd3ca4292d31e6153790a1aa6363ca05be4edfb7ccf798553bddc3c"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 0,
+              "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+            },
+            "host": {
+              "rows": 0,
+              "sha256": "3df91348f2663d4ef9e09fde5f1c85b4a618aa6bbf8b7e5d7bd018c470d1e1a3"
+            },
+            "host_metric": {
+              "rows": 0,
+              "sha256": "12ad9f223e84f700402776e3babe86d03479da83f3e3d13774141039ee168a2a"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "7e94f430d818f185b6fe840742944ad27f97cbeb5203a8f66d95dd8b4be3f097"
+            },
+            "inspection_trigger": {
+              "rows": 0,
+              "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+            },
+            "integration": {
+              "rows": 10,
+              "sha256": "298780217975577a8a8c7de225399a8c3f64100664234360f427ef1303373af2"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "d3a5f3659864fc50e568a0cb0c46d76ed2f46c84ca22788be232ff92080ac4d6"
+            },
+            "integration_execution_log": {
+              "rows": 0,
+              "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+            },
+            "login_log": {
+              "rows": 3,
+              "sha256": "525136d96675160714b8030c7e9d05bfdc2bf96fed4e64d91802b54e22931426"
+            },
+            "metric_baseline_profile": {
+              "rows": 0,
+              "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+            },
+            "report": {
+              "rows": 1,
+              "sha256": "c12278648afded2934e7359f3759d18a1febb088cd58467c1fe77fc8309950e7"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "e1340dfa5396d2c9d99ae64945fde896f3949419a29fb2fd80fa65f78e461ecb"
+            },
+            "skill_execution": {
+              "rows": 0,
+              "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+            },
+            "skill_rating": {
+              "rows": 0,
+              "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+            },
+            "system_config": {
+              "rows": 29,
+              "sha256": "ab2be7996a3c18c67920a013ee81a2507cb4486102789116cb29db1232ce775a"
+            },
+            "user_session": {
+              "rows": 3,
+              "sha256": "baeb54d92acf5e162830de9474d6238d35839ffb2ace68f4b8d4cbc70bfec7e4"
+            },
+            "scheduled_task": {
+              "rows": 0,
+              "sha256": "5d618f5ecc3e67f47b9cb0a4a88e074da6042017c93474ed108c1c7a52f69db4"
+            },
+            "scheduled_task_run": {
+              "rows": 0,
+              "sha256": "291c3caf990411e903b38758e2d167b27a7fb063f4035def76c355477cd86028"
+            }
+          }
+        },
+        "local/dbclaw_poc_latest_20261217": {
+          "table_count": 40,
+          "rows": 521,
+          "digests": {
+            "ai_model": {
+              "rows": 2,
+              "sha256": "8e13489bde0cbe81941a906556fd9694e28a164cb3f310662d5e84330805972d"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 3,
+              "sha256": "3094603e842b338237ae2885c1ab295adbc941663acd5cce50490830e8816a28"
+            },
+            "alert_ai_policy": {
+              "rows": 1,
+              "sha256": "02fb1c919647886de89ec3f113e4cc8ea086ea36202053280d3104053433369d"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 1,
+              "sha256": "3f5cbc6fdc5634545edcbd2e8d5f16d64cee40685cba8b5e6f8783b509bab390"
+            },
+            "alert_delivery_log": {
+              "rows": 2,
+              "sha256": "7f64950fea3bff02d9483c843f9cfcc182ca6b1ebe52e12063a42ea927c9c71b"
+            },
+            "alert_event": {
+              "rows": 3,
+              "sha256": "7067081fc1ef603f53f48832f5a75c951f948f8061d2c400ef0e1e08f07829ed"
+            },
+            "alert_message": {
+              "rows": 4,
+              "sha256": "4690944b1b435c094bd1b7bb4b0fcf8521b331c9ff1a3e0279d87cf603ef5aaa"
+            },
+            "alert_subscription": {
+              "rows": 1,
+              "sha256": "a6fbf3a9ced1b6d646a6065fbda6177c1bd817d5d831426d0057249385da0c2a"
+            },
+            "alert_template": {
+              "rows": 4,
+              "sha256": "f848b9045871a46f46a3e57a76a89db0462d6b2bc7c67db59e163de9dd299264"
+            },
+            "app_user": {
+              "rows": 7,
+              "sha256": "338524f9634897336f196a6172566929a58bc53708bf020e12c81ca93ae07483"
+            },
+            "chat_channel_binding": {
+              "rows": 4,
+              "sha256": "d30c7b5886af5dd237bc9d63da4206e6e5e18ee7f02528f3f7b4e96338f406ca"
+            },
+            "chat_event_dedup": {
+              "rows": 1,
+              "sha256": "8c4a4747a5b4fed07977c8739b1940ab7c0cf9db563507516172d36322eac23a"
+            },
+            "chat_message": {
+              "rows": 8,
+              "sha256": "17b21c98e3113b9abb7a5db05350d77891d8252577b4c5e74881bd324073fba5"
+            },
+            "datasource": {
+              "rows": 8,
+              "sha256": "7c35403958e9b0a1190212c2ae16b452871b9e39fe4e5b9eabb7ca1957a1f358"
+            },
+            "datasource_metric": {
+              "rows": 15,
+              "sha256": "79ba5be3d7b79e1010189cadddfcd6c646985d8ca254cd92dda6e910d922161d"
+            },
+            "diagnosis_conclusion": {
+              "rows": 1,
+              "sha256": "4fa21e804ad3b83fcd547666ad53af7c9ed188ea3833ca3249db39e54e39095d"
+            },
+            "diagnosis_event": {
+              "rows": 5,
+              "sha256": "549e4c5215b3d3c479e1c7bb8a6a54f1ff00a284da55f64c166b779f1339f9f6"
+            },
+            "diagnostic_session": {
+              "rows": 3,
+              "sha256": "e1adc4ff3577ab6cf341df24f675512effd7e05893f888e634b96dbe996a6b14"
+            },
+            "doc_category": {
+              "rows": 36,
+              "sha256": "4b08ee6dbb284392810d7924d5fed544a598796dee063fe0d917c2c2fd89e4d8"
+            },
+            "doc_document": {
+              "rows": 168,
+              "sha256": "c30f7dbae4e0eb8d0a173af390226590eb0ac483c6eaafa71e11b1bc4676615f"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 2,
+              "sha256": "4e752133bb2381c8271b1c5bf5901355fc556eb17fa7cbff28245639b4dd3af0"
+            },
+            "host": {
+              "rows": 2,
+              "sha256": "839ff6bec1395c04b028f4e9659b4d050aaa47496f01efe13fa6f64b90f3ecfa"
+            },
+            "host_metric": {
+              "rows": 5,
+              "sha256": "d466f0f847ac9fb83d6934b68504a6461625a045a2c61b880fe8b63bf5957faf"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "2448997164bc6eaf1bf2c0b6e52125ce5a916864b318476e8990ac14932564d8"
+            },
+            "inspection_trigger": {
+              "rows": 1,
+              "sha256": "f15fa487bfc0bb26c555b3789ee3516851d431b06899c250761c45b0c6ee73de"
+            },
+            "integration": {
+              "rows": 13,
+              "sha256": "59ddc77fca33a10396f8ac05106c8caea68a3ecc0cbf17c86146a259c88ca488"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "e386e35e61ff78f2e774fae6311a84a573d745285155c87d41a917afac36d682"
+            },
+            "integration_execution_log": {
+              "rows": 3,
+              "sha256": "8cd4e02f9c8a9f086b0c4627d56b389ceb0a8052b2672ad99b762f26034f3d53"
+            },
+            "login_log": {
+              "rows": 18,
+              "sha256": "156ee9eac826353875ef1440e25d585de6635f8005a14a67c0a0483eff65c344"
+            },
+            "metric_baseline_profile": {
+              "rows": 1,
+              "sha256": "123a40a384f664269e3eae7f3343760283afb4b6a8e747db775ba4e7d5d4c4fe"
+            },
+            "report": {
+              "rows": 2,
+              "sha256": "df814b1c3ab97ea056127fe963c1d7058088d3d4b19ad6519b0566cc4a5649a6"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "4eec8fcd46b38a3e1d9c094bddb65c84b67972f63171591a751a812f75eb2f24"
+            },
+            "skill_execution": {
+              "rows": 53,
+              "sha256": "61c2fb09eb2e1145d9ab1f06c2381913fdb97dd50068ae97345e9e3fa09c5800"
+            },
+            "skill_rating": {
+              "rows": 1,
+              "sha256": "e733fe0e1e204a54c963a248c8c8c0c8bb55d823b4efaf24419cfca694b8b9ae"
+            },
+            "system_config": {
+              "rows": 30,
+              "sha256": "a2a1fcb80bf0af42eb32d80cbc4241e0ff310309802e9fd70f9c99a762e75e19"
+            },
+            "user_session": {
+              "rows": 18,
+              "sha256": "f780b338d61a039fca58172d98d79eb0b9eb1f4cdb335979de75c9acf6764be4"
+            },
+            "scheduled_task": {
+              "rows": 2,
+              "sha256": "7e3c96bfd580cb58320b21b3aa7b27e7bd7461d73af431670fe200136032d377"
+            },
+            "scheduled_task_run": {
+              "rows": 2,
+              "sha256": "7c92b2098afa88c3d4864e99db3d7f447af439706c85007a55c0301f40d9bffa"
+            }
+          }
+        },
+        "local/dbclaw_poc_ui_latest_20261217": {
+          "table_count": 40,
+          "rows": 391,
+          "digests": {
+            "ai_model": {
+              "rows": 1,
+              "sha256": "01303f36f181285b15841c67e574937e3be1f4cd5686ed1dc360ebd2a2d63e49"
+            },
+            "alert_ai_evaluation_log": {
+              "rows": 0,
+              "sha256": "68db0c7e82ae28c5982c9b498415cc5c04bec1a43d32343b996110782df9b19c"
+            },
+            "alert_ai_policy": {
+              "rows": 0,
+              "sha256": "6b5c85f0218d595a397ff779272f7dda89f5e7f5850c6bf6a837fc356a985cd6"
+            },
+            "alert_ai_runtime_state": {
+              "rows": 0,
+              "sha256": "f9ea2bb9f4bca1d6a744d5e7ae7f5c26e7c5f2d62000e0f5529bdbd2364ce7fc"
+            },
+            "alert_delivery_log": {
+              "rows": 0,
+              "sha256": "001f1d882cf0e91be263739eca17d8384c2f6e5b81b4d8dc55cc7c92d055f729"
+            },
+            "alert_event": {
+              "rows": 0,
+              "sha256": "411bfbe1fb7fb238951ff2771f74b9c4ac8aada27820823e5e17b21892f55f62"
+            },
+            "alert_message": {
+              "rows": 0,
+              "sha256": "ce5d5339b4582f8804a0eb7c49d2f51c07463a818d9e54e57b6bb818ae16f5d8"
+            },
+            "alert_subscription": {
+              "rows": 0,
+              "sha256": "42cc6fb603b9a06314e14ba9073cee04c82deee345e97961b5a81b34bd2a254c"
+            },
+            "alert_template": {
+              "rows": 3,
+              "sha256": "255bc4d8b762878b45247230c04267afbcf730cf7e22459b917ea565416f9596"
+            },
+            "app_user": {
+              "rows": 1,
+              "sha256": "064b2e85e32b7be9574717abb5b3450439d59859df4a86228ccc5056d11c6888"
+            },
+            "chat_channel_binding": {
+              "rows": 0,
+              "sha256": "70ad16d12637b32a4554b25c6603ce2cda8635cb4828bc8754302d38b2632122"
+            },
+            "chat_event_dedup": {
+              "rows": 0,
+              "sha256": "37868bc3a5ad99a0a18af17492b24947fd0cc9a01a6a57b267882d97257dd11d"
+            },
+            "chat_message": {
+              "rows": 5,
+              "sha256": "2d0cd66824bca59f07c53f44977e1d33ab0d52006b39b1be8cf18eb2f8facc23"
+            },
+            "datasource": {
+              "rows": 1,
+              "sha256": "408cc21c65083f498a4ac6aae55531cb9df8076a60afcb336b778055ad84d1b5"
+            },
+            "datasource_metric": {
+              "rows": 1,
+              "sha256": "41cd9f78968eccb2a8ec627e6c253857ff668ee085312a4a0f544b53274d1283"
+            },
+            "diagnosis_conclusion": {
+              "rows": 2,
+              "sha256": "1b01b356729be095c7fd3f6101c0984fa551eaa03e2db16135c54b5dcb4c76cc"
+            },
+            "diagnosis_event": {
+              "rows": 36,
+              "sha256": "4dc58aefdbc27230f849b755da69ec8bd64ce8bb37b98137fa74c418000a287e"
+            },
+            "diagnostic_session": {
+              "rows": 3,
+              "sha256": "4c9eadd7914e245a2ab72e8aae7fb29ed6961435ab013242b8ec3e4ebc60040f"
+            },
+            "doc_category": {
+              "rows": 35,
+              "sha256": "4a3852fc80bc4d6bf30216ec63190cf5dc9e91848d315d34d0a444961cbb8314"
+            },
+            "doc_document": {
+              "rows": 166,
+              "sha256": "6330796afd32157c55d5dd95a34ccd1304ea311ec112c2273b32d197937f0a2b"
+            },
+            "eval_case_result": {
+              "rows": 0,
+              "sha256": "1d550a4aa7268d55c48928e731b831799fb88800a1f198becf89116a282dc56b"
+            },
+            "eval_run": {
+              "rows": 0,
+              "sha256": "cf0e10c058acb28b0eaa9ec50553a991e62e6fbfe30c1acd44daa8c434e33312"
+            },
+            "eval_suite": {
+              "rows": 0,
+              "sha256": "456495ee062e55b00ccc15ba27b7f83a0a4da10d4dbb43f0072849b0146acdc2"
+            },
+            "host": {
+              "rows": 0,
+              "sha256": "3df91348f2663d4ef9e09fde5f1c85b4a618aa6bbf8b7e5d7bd018c470d1e1a3"
+            },
+            "host_metric": {
+              "rows": 0,
+              "sha256": "12ad9f223e84f700402776e3babe86d03479da83f3e3d13774141039ee168a2a"
+            },
+            "inspection_config": {
+              "rows": 1,
+              "sha256": "876fb241241c37777754f5b1fe61851fad959a9a9ec1347a606e7fd0c35497d3"
+            },
+            "inspection_trigger": {
+              "rows": 0,
+              "sha256": "aaa4c713ae4cec527d249779aa50d87e90f9adcc26434d021fcc7ecbffd2a9cc"
+            },
+            "integration": {
+              "rows": 10,
+              "sha256": "454f45bef4c23e19b078107278a891756b2c7e80b81311f5a7115b80ab84eff5"
+            },
+            "integration_bot_binding": {
+              "rows": 3,
+              "sha256": "fa2eedd93d1ce9f492b0a8109340bcd2b405099ba06521c5721ab28b7cd5cc4d"
+            },
+            "integration_execution_log": {
+              "rows": 0,
+              "sha256": "e69626f874b630ed9044fddcf785774ef61701a3a14db6db96337839c7a7ec37"
+            },
+            "login_log": {
+              "rows": 3,
+              "sha256": "3301960889766f09b862014a7d357e8cafb09d7a2a256623b0da999d80ba7026"
+            },
+            "metric_baseline_profile": {
+              "rows": 0,
+              "sha256": "9a4cc0853c1e469d0530ee20d9631a60d73d03b955806d6245c5892475f18874"
+            },
+            "report": {
+              "rows": 1,
+              "sha256": "6b7ad74c66ad1a9d522fc42f261d9b273de00385fb92bc4bb8593a12f1c92fbe"
+            },
+            "skill": {
+              "rows": 87,
+              "sha256": "b112c095c44c554e37884ab8f5307c1b4f8f2069a0bfbe8ad43a2c9110293fa9"
+            },
+            "skill_execution": {
+              "rows": 0,
+              "sha256": "3e66447c92382eea98e2767ca8a5d9789cdc0a535cdb3be93f8ef1c9599dd044"
+            },
+            "skill_rating": {
+              "rows": 0,
+              "sha256": "ccb3da5764ebea9913db6aebbd7271ee2270a165ef627e65902e8319574eaed5"
+            },
+            "system_config": {
+              "rows": 29,
+              "sha256": "1d8b12d28d564a7f5be86cd0bf8504db268faee1a0f85209414ce1ef7060b3a2"
+            },
+            "user_session": {
+              "rows": 3,
+              "sha256": "a60eb9940541855420f520d57733d4bd3f104315218e1c7091beb037d9c34b79"
+            },
+            "scheduled_task": {
+              "rows": 0,
+              "sha256": "5d618f5ecc3e67f47b9cb0a4a88e074da6042017c93474ed108c1c7a52f69db4"
+            },
+            "scheduled_task_run": {
+              "rows": 0,
+              "sha256": "291c3caf990411e903b38758e2d167b27a7fb063f4035def76c355477cd86028"
+            }
+          }
+        }
+      },
+      "live_apps_readiness_after_reconnect": {
+        "official": 200,
+        "local": 200
+      },
+      "uncommitted_rows_absent_after_recovery": 2,
+      "workload": "committed functional/UI data; two deliberately open transactions in crash case"
+    },
+    "server_starts": {
+      "official": [
+        {
+          "label": "initial",
+          "sql_ready_seconds": 2.0547,
+          "index_rebuild_messages": 0,
+          "recovery_log": [
+            "[2026-12-17 16:34:00.260] wodenbase recovery completed: wal_records=0, redo=0, undo=0, prepared_xa=0"
+          ],
+          "index_redo_fallback_messages": 0
+        },
+        {
+          "label": "normal_restart",
+          "sql_ready_seconds": 0.7525,
+          "index_rebuild_messages": 26,
+          "recovery_log": [
+            "[2026-12-17 16:43:29.944] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+          ],
+          "index_redo_fallback_messages": 0
+        },
+        {
+          "label": "crash_restart",
+          "sql_ready_seconds": 0.4377,
+          "index_rebuild_messages": 0,
+          "recovery_log": [
+            "[2026-12-17 16:44:36.403] wodenbase recovery completed: wal_records=1460, redo=179, undo=0, prepared_xa=0"
+          ],
+          "index_redo_fallback_messages": 0
+        }
+      ],
+      "local": [
+        {
+          "label": "initial",
+          "sql_ready_seconds": 1.3225,
+          "index_rebuild_messages": 0,
+          "recovery_log": [
+            "[2026-12-17 16:34:01.727] wodenbase recovery completed: wal_records=0, redo=0, undo=0, prepared_xa=0"
+          ],
+          "index_redo_fallback_messages": 0
+        },
+        {
+          "label": "normal_restart",
+          "sql_ready_seconds": 0.5522,
+          "index_rebuild_messages": 26,
+          "recovery_log": [
+            "[2026-12-17 16:43:30.704] wodenbase recovery completed: wal_records=1, redo=0, undo=0, prepared_xa=0"
+          ],
+          "index_redo_fallback_messages": 0
+        },
+        {
+          "label": "crash_restart",
+          "sql_ready_seconds": 0.3306,
+          "index_rebuild_messages": 0,
+          "recovery_log": [
+            "[2026-12-17 16:44:36.761] wodenbase recovery completed: wal_records=1452, redo=180, undo=0, prepared_xa=0"
+          ],
+          "index_redo_fallback_messages": 0
+        }
+      ],
+      "postgresql": [
+        {
+          "label": "initial",
+          "sql_ready_seconds": 0.134,
+          "index_rebuild_messages": 0,
+          "recovery_log": [],
+          "index_redo_fallback_messages": 0
+        }
+      ]
+    },
+    "index_rebuild_mapping": {
+      "official": {
+        "index_rebuild_log_count": 26,
+        "table_count": 20,
+        "all_tables_empty_before_restart": true,
+        "details": [
+          {
+            "table_id": 77,
+            "table": "dbclaw_poc_ui_latest_20261217/eval_run",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 43,
+            "table": "dbclaw_poc_ui_latest_20261217/host",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 55,
+            "table": "dbclaw_poc_ui_latest_20261217/host_metric",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 74,
+            "table": "dbclaw_poc_ui_latest_20261217/skill_execution",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 54,
+            "table": "dbclaw_poc_ui_latest_20261217/metric_baseline_profile",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 54,
+            "table": "dbclaw_poc_ui_latest_20261217/metric_baseline_profile",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 78,
+            "table": "dbclaw_poc_ui_latest_20261217/eval_case_result",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 72,
+            "table": "dbclaw_poc_ui_latest_20261217/inspection_trigger",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 58,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_message",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 69,
+            "table": "dbclaw_poc_ui_latest_20261217/chat_event_dedup",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 66,
+            "table": "dbclaw_poc_ui_latest_20261217/integration_execution_log",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 60,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_subscription",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 61,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_policy",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 59,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_delivery_log",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 75,
+            "table": "dbclaw_poc_ui_latest_20261217/skill_rating",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 64,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_runtime_state",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 64,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_runtime_state",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 63,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_evaluation_log",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 68,
+            "table": "dbclaw_poc_ui_latest_20261217/chat_channel_binding",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 75,
+            "table": "dbclaw_poc_ui_latest_20261217/skill_rating",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 76,
+            "table": "dbclaw_poc_ui_latest_20261217/eval_suite",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 80,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task_run",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 80,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task_run",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 79,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 79,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 79,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task",
+            "rows_before_restart": 0
+          }
+        ]
+      },
+      "local": {
+        "index_rebuild_log_count": 26,
+        "table_count": 20,
+        "all_tables_empty_before_restart": true,
+        "details": [
+          {
+            "table_id": 75,
+            "table": "dbclaw_poc_ui_latest_20261217/skill_rating",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 75,
+            "table": "dbclaw_poc_ui_latest_20261217/skill_rating",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 43,
+            "table": "dbclaw_poc_ui_latest_20261217/host",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 55,
+            "table": "dbclaw_poc_ui_latest_20261217/host_metric",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 76,
+            "table": "dbclaw_poc_ui_latest_20261217/eval_suite",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 77,
+            "table": "dbclaw_poc_ui_latest_20261217/eval_run",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 54,
+            "table": "dbclaw_poc_ui_latest_20261217/metric_baseline_profile",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 54,
+            "table": "dbclaw_poc_ui_latest_20261217/metric_baseline_profile",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 60,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_subscription",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 74,
+            "table": "dbclaw_poc_ui_latest_20261217/skill_execution",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 58,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_message",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 72,
+            "table": "dbclaw_poc_ui_latest_20261217/inspection_trigger",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 61,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_policy",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 69,
+            "table": "dbclaw_poc_ui_latest_20261217/chat_event_dedup",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 64,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_runtime_state",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 64,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_runtime_state",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 63,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_ai_evaluation_log",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 59,
+            "table": "dbclaw_poc_ui_latest_20261217/alert_delivery_log",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 68,
+            "table": "dbclaw_poc_ui_latest_20261217/chat_channel_binding",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 66,
+            "table": "dbclaw_poc_ui_latest_20261217/integration_execution_log",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 78,
+            "table": "dbclaw_poc_ui_latest_20261217/eval_case_result",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 80,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task_run",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 80,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task_run",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 79,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 79,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task",
+            "rows_before_restart": 0
+          },
+          {
+            "table_id": 79,
+            "table": "dbclaw_poc_ui_latest_20261217/scheduled_task",
+            "rows_before_restart": 0
+          }
+        ]
+      }
+    }
+  },
+  "regression": {
+    "passed": 413,
+    "skipped": 21
+  },
+  "frontend_unit": {
+    "passed": 14
+  },
+  "frontend_e2e": {
+    "passed": 29,
+    "initial_before_fix": {
+      "passed": 25,
+      "failed": 2
+    },
+    "unmodified_serial_recheck": {
+      "passed": 27
+    }
+  },
+  "defect_found": {
+    "component": "DBClaw dashboard asynchronous page lifecycle; independent of metadata store",
+    "trigger": "Navigate away before the dashboard load or refresh finishes",
+    "before": "Late success/failure can replace the inspection page and resurrect a refresh timer",
+    "fix": "Invalidate in-flight dashboard work and captured timer callbacks when leaving the page; reject stale render/refresh responses",
+    "regression_proof": {
+      "before_fix_failed": 2,
+      "after_fix_passed": 2,
+      "whole_frontend_suite_after_fix_passed": 29
+    },
+    "test_clock_fix": "Freeze virtual time before timers are scheduled, so wall-clock time cannot consume the tested interval",
+    "paths": [
+      "frontend/js/pages/dashboard.js",
+      "tests/e2e/dashboard-refresh.spec.js"
+    ]
+  },
+  "checks": {
+    "strict_i18n": "passed with zero violations",
+    "javascript_syntax": "passed",
+    "python_regression": "413 passed, 21 explicitly gated skips"
+  },
+  "external_boundaries": {
+    "database": "real Wodenbase/PostgreSQL throughout; no mocked DB access",
+    "ssh": "deterministic external SSH/OS response doubles in feature tests",
+    "ai_feature_tests": "deterministic AI responses at the external boundary; actual metadata services",
+    "live_ai": "actual OpenAI SDK and streaming engine against isolated local HTTP AI service",
+    "notifications": "local Python integrations executed; no real recipients"
+  },
+  "limitations": [
+    "Fresh database deployment; historical data/schema migration not rerun",
+    "No new million-row performance benchmark",
+    "Crash case covers committed feature data and two open transactions, not every storage fault or long-running concurrent workload",
+    "Current upstream main was observed but not separately built; local binary provenance is its SHA-256, not the source tree head"
+  ],
+  "artifact_root": "/tmp/mydb/dbclaw-latest-acceptance-20261217",
+  "test_services_stopped_cleanly": true
+}
