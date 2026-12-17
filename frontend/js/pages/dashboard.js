@@ -1,6 +1,7 @@
 /* Dashboard page - Tech Dark Theme */
 const DashboardPage = {
     _timer: null,
+    _renderVersion: 0,
     _refreshIntervalSeconds: 15,
     _datasources: [],
     _hosts: [],
@@ -132,6 +133,7 @@ const DashboardPage = {
         const content = DOM.$('#page-content');
         content.innerHTML = '<div class="loading-overlay"><div class="spinner"></div></div>';
         this._stopTimer();
+        const renderVersion = this._renderVersion;
 
         try {
             const [datasources, hosts, dashboardConfig] = await Promise.all([
@@ -139,6 +141,7 @@ const DashboardPage = {
                 API.getHosts(),
                 API.get('/api/system-configs/dashboard').catch(() => null)
             ]);
+            if (renderVersion !== this._renderVersion) return;
             const interval = dashboardConfig?.refresh_interval_seconds;
             this._refreshIntervalSeconds = Number.isInteger(interval) && interval >= 1 && interval <= 86400
                 ? interval : 15;
@@ -178,9 +181,10 @@ const DashboardPage = {
             this._renderCards();
             DOM.createIcons();
 
-            await this._refreshAll();
-            this._startTimer();
+            await this._refreshAll(renderVersion);
+            this._startTimer(renderVersion);
         } catch (err) {
+            if (renderVersion !== this._renderVersion) return;
             content.innerHTML = `<div class="empty-state"><h3>${I18n.t('dashboard.loadFailed')}</h3><p>${err.message}</p></div>`;
         }
     },
@@ -250,11 +254,13 @@ const DashboardPage = {
             ${listHtml}`;
     },
 
-    async _renderAlertPanel() {
+    async _renderAlertPanel(renderVersion = this._renderVersion) {
+        if (renderVersion !== this._renderVersion) return;
         const panel = DOM.$('#panel-alerts');
         if (!panel) return;
         try {
             const resp = await API.getAlerts({ status: 'active', limit: 5 });
+            if (renderVersion !== this._renderVersion) return;
             const alerts = resp.alerts || [];
             const total  = resp.total  || 0;
             const titleBadge = total > 0 ? `<span class="alert-count-badge">${total}</span>` : '';
@@ -277,6 +283,7 @@ const DashboardPage = {
             const titleCls = total > 10 ? ' alert-title-critical' : '';
             panel.innerHTML = `<div class="overview-panel-title${titleCls}">⚡ ${I18n.t('dashboard.activeAlerts')}${titleBadge}</div>${listHtml}${viewAllHtml}`;
         } catch {
+            if (renderVersion !== this._renderVersion) return;
             panel.innerHTML = `<div class="overview-panel-title">⚡ ${I18n.t('dashboard.activeAlerts')}</div><div style="color:rgba(255,255,255,0.3);font-size:13px">${I18n.t('dashboard.loadFailed')}</div>`;
         }
     },
@@ -472,25 +479,30 @@ const DashboardPage = {
     },
 
     // ── Metrics & refresh ────────────────────────────────────
-    async _refreshAll() {
+    async _refreshAll(renderVersion = this._renderVersion) {
+        if (renderVersion !== this._renderVersion) return;
         await Promise.all([
-            this._refreshHostPanel(),
-            this._renderAlertPanel(),
-            this._refreshMetrics()
+            this._refreshHostPanel(renderVersion),
+            this._renderAlertPanel(renderVersion),
+            this._refreshMetrics(renderVersion)
         ]);
+        if (renderVersion !== this._renderVersion) return;
         const el = DOM.$('#last-update');
         if (el) el.textContent = I18n.t('dashboard.lastUpdated', { time: I18n.formatTime(new Date(), { hour12: false }) });
     },
 
-    async _refreshHostPanel() {
+    async _refreshHostPanel(renderVersion = this._renderVersion) {
+        if (renderVersion !== this._renderVersion) return;
         try {
             const hosts = await API.getHosts();
+            if (renderVersion !== this._renderVersion) return;
             this._hosts = hosts;
             this._renderHostPanel(hosts);
         } catch { /* keep skeleton */ }
     },
 
-    async _refreshMetrics() {
+    async _refreshMetrics(renderVersion = this._renderVersion) {
+        if (renderVersion !== this._renderVersion) return;
         const filtered = this._filterDatasources();
         if (filtered.length === 0) {
             this._renderDbPanel(this._datasources, this._healthStatuses);
@@ -500,6 +512,7 @@ const DashboardPage = {
         try {
             const connIds = filtered.map(c => c.id);
             const batchResult = await API.getBatchDashboard(connIds);
+            if (renderVersion !== this._renderVersion) return;
             for (const c of filtered) {
                 const entry = batchResult[String(c.id)];
                 if (!entry) continue;
@@ -541,16 +554,20 @@ const DashboardPage = {
                 }
             }
         } catch (e) { /* keep existing values */ }
+        if (renderVersion !== this._renderVersion) return;
         this._renderDbPanel(this._datasources, this._healthStatuses);
         this._renderCards();
     },
 
-    _startTimer() {
-        this._stopTimer();
-        this._timer = setInterval(() => this._refreshAll(), this._refreshIntervalSeconds * 1000);
+    _startTimer(renderVersion = this._renderVersion) {
+        if (renderVersion !== this._renderVersion) return;
+        if (this._timer) clearInterval(this._timer);
+        this._timer = setInterval(() => this._refreshAll(renderVersion), this._refreshIntervalSeconds * 1000);
     },
 
     _stopTimer() {
+        // Invalidate in-flight work as well as the scheduled refresh callback.
+        this._renderVersion += 1;
         if (this._timer) { clearInterval(this._timer); this._timer = null; }
     }
 };
