@@ -212,6 +212,56 @@ async def test_inventory_collectors_metric_queries_and_silence(store):
 
 
 @pytest.mark.integration
+async def test_metric_history_time_order_backfills_and_custom_host_range(store):
+    s = store
+    ds_id = (await s.datasource())["id"]
+    host = await s.json("POST", "/api/hosts", json={
+        "name": f"history-{s.suffix}", "host": "127.0.0.1", "username": "poc", "password": "poc",
+    })
+    host_id = host["id"]
+    instant = datetime.now(timezone.utc).replace(microsecond=123456) - timedelta(days=2)
+    async with database.async_session() as db:
+        # A delayed insert, another metric type and duplicate collection times.
+        for seconds, kind, value in [(0, "db_status", 1), (1, "db_status", 2),
+                                      (1, "db_status", 3), (2, "other", 4), (-1, "db_status", 5)]:
+            db.add(DatasourceMetric(datasource_id=ds_id, metric_type=kind, data={"qps": value},
+                                    collected_at=instant + timedelta(seconds=seconds)))
+            await db.flush()
+        await db.execute(HostMetric.__table__.insert(), [
+            {"host_id": host_id, "collected_at": instant + timedelta(seconds=i),
+             "cpu_usage": 12, "data": {"disk_read_iops": i}} for i in range(1001)
+        ])
+        await db.commit()
+
+    path = f"/api/metrics/{ds_id}"
+    params = {"start_time": instant.astimezone(timezone(timedelta(hours=8))).isoformat(),
+              "end_time": (instant + timedelta(seconds=1)).isoformat(), "metric_type": "db_status"}
+    history = await s.json("GET", path, params=params)
+    assert [row["data"]["qps"] for row in history] == [3, 2, 1]
+    assert history[0]["id"] > history[1]["id"]
+    assert history[0]["collected_at"].endswith(".123456Z")
+    assert await s.json("GET", path, params={**params, "limit": 1}) == history[:1]
+    assert (await s.json("GET", path, params={"limit": 1}))[0]["data"]["qps"] == 4
+    assert await s.json("GET", path + "/latest") == history[0]
+    dashboard = await s.json("POST", "/api/metrics/batch/dashboard", json={"conn_ids": [ds_id, -1]})
+    assert dashboard[str(ds_id)]["metric"]["id"] == history[0]["id"]
+    assert dashboard["-1"]["metric"] is None
+
+    host_path = f"/api/host-detail/{host_id}/metrics"
+    # Creating the host collected a current sample, outside the historical range.
+    current = await s.json("GET", host_path)
+    assert [float(row["cpu_usage"]) for row in current] == [32.5]
+    samples = await s.json("GET", host_path, params={
+        "start_time": params["start_time"], "end_time": (instant + timedelta(seconds=1000)).isoformat(),
+    })
+    assert [row["data"]["disk_read_iops"] for row in samples] == list(range(1, 1001))
+    hosts = await s.json("GET", "/api/hosts")
+    assert next(row for row in hosts if row["id"] == host_id)["cpu_usage"] == 32.5
+    await s.json("DELETE", f"/api/datasources/{ds_id}")
+    await s.json("DELETE", f"/api/hosts/{host_id}")
+
+
+@pytest.mark.integration
 async def test_skills_execution_rating_knowledge_and_exports(store):
     s = store
     skill_id = f"acceptance_{s.suffix}"

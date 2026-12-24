@@ -32,6 +32,7 @@ from backend.schemas.instance import (
     TerminateSessionResponse,
 )
 from backend.services.db_connector import DBConnector, get_connector
+from backend.services.metric_queries import datasource_snapshots, latest_snapshot
 from backend.utils.encryption import decrypt_value
 from backend.utils.datetime_helper import to_utc_isoformat
 
@@ -165,8 +166,12 @@ async def _get_datasource_and_connector(datasource_id: int, db: AsyncSession) ->
     if not datasource:
         raise ApiError(404, "datasource.not_found")
 
+    return datasource, _connector_for_datasource(datasource)
+
+
+def _connector_for_datasource(datasource: Datasource):
     password = decrypt_value(datasource.password_encrypted) if datasource.password_encrypted else None
-    connector = get_connector(
+    return get_connector(
         db_type=datasource.db_type,
         host=datasource.host,
         port=datasource.port,
@@ -175,7 +180,6 @@ async def _get_datasource_and_connector(datasource_id: int, db: AsyncSession) ->
         database=datasource.database,
         extra_params=datasource.extra_params,
     )
-    return datasource, connector
 
 
 def _supports_terminate(connector: Any) -> bool:
@@ -505,11 +509,9 @@ async def get_instance_summary(datasource_id: int, db: AsyncSession = Depends(ge
     if not datasource:
         raise ApiError(404, "datasource.not_found")
 
-    from backend.routers.metrics import _get_db_status_snapshots, get_datasource_health
+    from backend.routers.metrics import snapshot_health
 
-    latest_snapshots = await _get_db_status_snapshots(db, datasource_id, 1, datasource)
-    latest_metric = latest_snapshots[0] if latest_snapshots else None
-    health = await get_datasource_health(datasource_id, db)
+    latest_metric = await latest_snapshot(db, datasource_id)
 
     active_event_count = await db.scalar(
         select(func.count()).select_from(AlertEvent).where(
@@ -529,6 +531,7 @@ async def get_instance_summary(datasource_id: int, db: AsyncSession = Depends(ge
         select(InspectionConfig).where(InspectionConfig.datasource_id == datasource_id)
     )
     inspection_config = inspection_config_result.scalar_one_or_none()
+    health = await snapshot_health(db, datasource_id, datasource, latest_metric, inspection_config)
 
     latest_report_result = await db.execute(
         select(Report)
@@ -538,7 +541,7 @@ async def get_instance_summary(datasource_id: int, db: AsyncSession = Depends(ge
     )
     latest_report = latest_report_result.scalar_one_or_none()
 
-    _, connector = await _get_datasource_and_connector(datasource_id, db)
+    connector = _connector_for_datasource(datasource)
     try:
         supports_terminate = _supports_terminate(connector)
     finally:
@@ -643,9 +646,7 @@ async def get_instance_traffic(datasource_id: int, db: AsyncSession = Depends(ge
     finally:
         await connector.close()
 
-    from backend.routers.metrics import _get_db_status_snapshots
-
-    snapshots = await _get_db_status_snapshots(db, datasource_id, 25, datasource)
+    snapshots = (await db.execute(datasource_snapshots(datasource_id, "db_status", limit=25))).all()
     latest_snapshot = snapshots[0] if snapshots else None
     previous_snapshot = snapshots[1] if len(snapshots) > 1 else None
     measured_rx_rate, measured_tx_rate, _ = _extract_network_rates_from_snapshots(latest_snapshot, previous_snapshot)

@@ -981,19 +981,33 @@ const MonitorPage = {
             const params = customRange
                 ? `start_time=${encodeURIComponent(customRange.start)}&end_time=${encodeURIComponent(customRange.end)}`
                 : `minutes=${minutes}`;
-            const metrics = await API.getMetrics(connId, `metric_type=db_status&${params}&limit=10000`);
-            if (!isCurrent()) return false;
-            if (!Array.isArray(metrics)) throw new Error(I18n.t('pageCopy.monitor.invalidHistory'));
+            // A small row goal avoids eager range preparation for short, sparse windows.
+            // Retry at the full cap if the collector produces more frequent samples.
+            const span = customRange ? Date.parse(customRange.end) - Date.parse(customRange.start) : minutes * 60000;
+            const limits = span <= 3600000 ? [256, 10000] : [10000];
+            let metrics;
+            for (const limit of limits) {
+                metrics = await API.getMetrics(connId, `metric_type=db_status&${params}&limit=${limit}`);
+                if (!isCurrent()) return false;
+                if (!Array.isArray(metrics)) throw new Error(I18n.t('pageCopy.monitor.invalidHistory'));
+                if (metrics.length < limit) break;
+            }
 
             const start = customRange ? Date.parse(customRange.start) : Date.now() - minutes * 60000;
             const end = customRange ? Date.parse(customRange.end) : Infinity;
             // Merge packets received while the HTTP request was in flight, using collection
             // time as the key so refresh and WebSocket delivery cannot duplicate a sample.
             const snapshots = new Map();
-            for (const metric of [...metrics, ...(customRange ? [] : this._liveMetrics.values())]) {
+            // History is newest first. Keep the first (highest ID) on a tie.
+            for (const metric of metrics) {
                 const timestamp = this._parseUTCDateTime(metric.collected_at).getTime();
-                if (metric.data && Number.isFinite(timestamp) && timestamp >= start && timestamp <= end) {
+                if (metric.data && timestamp >= start && timestamp <= end && !snapshots.has(timestamp)) {
                     snapshots.set(timestamp, metric);
+                }
+            }
+            if (!customRange) {
+                for (const [timestamp, metric] of this._liveMetrics) {
+                    if (timestamp >= start) snapshots.set(timestamp, metric);
                 }
             }
             const ordered = [...snapshots.entries()].sort((a, b) => a[0] - b[0]);

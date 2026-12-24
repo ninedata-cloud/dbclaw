@@ -10,6 +10,7 @@ from backend.models.user import User
 from backend.models.soft_delete import alive_filter
 from backend.services.config_service import get_config
 from backend.services.metric_collector import subscribe, unsubscribe
+from backend.services.metric_queries import latest_snapshot
 from backend.services.session_service import SessionService
 from backend.utils.datetime_helper import to_utc_isoformat
 from backend.i18n.locale import DEFAULT_LOCALE, normalize_locale, parse_accept_language, translate
@@ -73,23 +74,14 @@ async def monitor_websocket(websocket: WebSocket, conn_id: int):
     logger.info(f"WebSocket client connected for connection {conn_id}, user {user.id}")
 
     try:
-        from backend.models.datasource_metric import DatasourceMetric
-
         async with async_session() as db:
-            result = await db.execute(
-                select(DatasourceMetric)
-                .where(DatasourceMetric.datasource_id == conn_id, DatasourceMetric.metric_type == "db_status")
-                .order_by(DatasourceMetric.id.desc())
-                .limit(1)
-            )
-            latest_snapshot = result.scalar_one_or_none()
-
-            if latest_snapshot:
+            snapshot = await latest_snapshot(db, conn_id)
+            if snapshot:
                 await websocket.send_json({
                     "type": "db_status",
                     "datasource_id": conn_id,
-                    "data": latest_snapshot.data,
-                    "collected_at": to_utc_isoformat(latest_snapshot.collected_at),
+                    "data": snapshot.data,
+                    "collected_at": to_utc_isoformat(snapshot.collected_at),
                 })
                 logger.info(f"Sent latest snapshot to WebSocket client for connection {conn_id}")
     except Exception as e:

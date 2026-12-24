@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
-from typing import List
+from typing import List, Optional
 import logging
 import re
 from datetime import datetime, timedelta, timezone
@@ -19,7 +19,8 @@ from backend.schemas.host_detail import (
     HostConfigResponse
 )
 from backend.services.ssh_connection_pool import get_ssh_pool
-from backend.utils.datetime_helper import to_utc_isoformat, now
+from backend.utils.datetime_helper import normalize_local_datetime, to_utc_isoformat, now
+from backend.services.metric_queries import HOST_CHART_COLUMNS
 from backend.services.host_process_service import HostProcessService
 from backend.services.host_network_service import HostNetworkService
 from backend.i18n.locale import message_payload
@@ -124,25 +125,30 @@ async def get_host_summary(host_id: int, db: AsyncSession = Depends(get_db)):
 @router.get("/{host_id}/metrics")
 async def get_host_metric(
     host_id: int,
-    minutes: int = 60,
-    db: AsyncSession = Depends(get_db)
+    minutes: Optional[int] = None,
+    start_time: Optional[datetime] = None,
+    end_time: Optional[datetime] = None,
+    db: AsyncSession = Depends(get_db),
 ):
-    """获取主机历史指标（用于图表）"""
+    """取所选时间范围内最近 1,000 个采样点，按时间升序供图表使用。"""
     host = await get_alive_by_id(db, Host, host_id)
     if not host:
         raise ApiError(404, "host.not_found")
 
-    # 查询指定时间范围内的指标
-    start_time = now() - timedelta(minutes=minutes)
+    if minutes is not None or (start_time is None and end_time is None):
+        start_time = now() - timedelta(minutes=minutes if minutes is not None else 60)
+        end_time = None
+    else:
+        start_time = normalize_local_datetime(start_time)
+        end_time = normalize_local_datetime(end_time)
 
-    result = await db.execute(
-        select(HostMetric)
-        .where(HostMetric.host_id == host_id)
-        .where(HostMetric.collected_at >= start_time)
-        .order_by(HostMetric.collected_at)
-        .limit(1000)
-    )
-    metrics = result.scalars().all()
+    query = select(*HOST_CHART_COLUMNS, HostMetric.data).where(HostMetric.host_id == host_id)
+    if start_time is not None:
+        query = query.where(HostMetric.collected_at >= start_time)
+    if end_time is not None:
+        query = query.where(HostMetric.collected_at <= end_time)
+    result = await db.execute(query.order_by(HostMetric.collected_at.desc()).limit(1000))
+    metrics = reversed(result.all())
 
     # 转换为前端需要的格式
     return [

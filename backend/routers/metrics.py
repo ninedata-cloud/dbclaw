@@ -2,18 +2,19 @@ import logging
 
 from fastapi import APIRouter, Depends, Query, Body
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, desc
+from sqlalchemy import select, true
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timedelta
 
 from backend.database import get_db
-from backend.models.datasource_metric import DatasourceMetric
+from backend.models.datasource import Datasource
 from backend.models.soft_delete import alive_filter, get_alive_by_id
 from backend.models.inspection_config import InspectionConfig
 from backend.schemas.metrics import MetricResponse
 from backend.dependencies import get_current_user
 from backend.utils.datetime_helper import now, normalize_local_datetime, to_utc_isoformat
 from backend.services import metric_collector
+from backend.services.metric_queries import datasource_snapshots, latest_snapshot
 from backend.services.integration_scheduler import execute_integration
 from backend.services.alert_template_service import resolve_effective_inspection_config
 from backend.i18n.locale import message_payload
@@ -200,24 +201,6 @@ async def _build_effective_health(
     )
 
 
-async def _get_db_status_snapshots(
-    db: AsyncSession,
-    conn_id: int,
-    limit: int,
-    datasource=None,
-) -> List[DatasourceMetric]:
-    result = await db.execute(
-        select(DatasourceMetric)
-        .where(
-            DatasourceMetric.datasource_id == conn_id,
-            DatasourceMetric.metric_type == 'db_status',
-        )
-        .order_by(desc(DatasourceMetric.id))
-        .limit(limit)
-    )
-    return result.scalars().all()
-
-
 @router.get("/{conn_id}", response_model=List[MetricResponse])
 async def get_metrics(
     conn_id: int,
@@ -225,7 +208,7 @@ async def get_metrics(
     start_time: Optional[datetime] = None,
     end_time: Optional[datetime] = None,
     minutes: Optional[int] = None,
-    limit: int = Query(1000, le=10000),
+    limit: int = Query(1000, ge=1, le=10000),
     db: AsyncSession = Depends(get_db),
 ):
     """
@@ -237,52 +220,17 @@ async def get_metrics(
     - minutes: 最近N分钟 (优先级高于start_time/end_time)
     - limit: 最大返回数量
     """
-    start_time = normalize_local_datetime(start_time)
-    end_time = normalize_local_datetime(end_time)
-
-    # 检查数据源是否使用集成采集
-    from backend.models.datasource import Datasource
-    ds_result = await db.execute(
-        select(Datasource).where(Datasource.id == conn_id, alive_filter(Datasource))
-    )
-    datasource = ds_result.scalar_one_or_none()
-
-    query = select(DatasourceMetric).where(DatasourceMetric.datasource_id == conn_id)
-
-    if metric_type and metric_type != 'db_status':
-        query = query.where(DatasourceMetric.metric_type == metric_type)
-
-    # 时间范围过滤
     if minutes:
-        # 使用 minutes 参数
-        start = now() - timedelta(minutes=minutes)
-        query = query.where(DatasourceMetric.collected_at >= start)
-    elif start_time or end_time:
-        # 使用 start_time/end_time 参数
-        if start_time:
-            query = query.where(DatasourceMetric.collected_at >= start_time)
-        if end_time:
-            query = query.where(DatasourceMetric.collected_at <= end_time)
+        start_time = now() - timedelta(minutes=minutes)
+        end_time = None
+    else:
+        start_time = normalize_local_datetime(start_time)
+        end_time = normalize_local_datetime(end_time)
 
-    query = query.order_by(desc(DatasourceMetric.collected_at)).limit(limit)
-    result = await db.execute(query)
-    snapshots = result.scalars().all()
-
-    if metric_type == 'db_status':
-        snapshots = await _get_db_status_snapshots(db, conn_id, limit, datasource)
-
-        if minutes:
-            start = now() - timedelta(minutes=minutes)
-            snapshots = [snapshot for snapshot in snapshots if snapshot.collected_at >= start]
-        elif start_time or end_time:
-            if start_time:
-                snapshots = [snapshot for snapshot in snapshots if snapshot.collected_at >= start_time]
-            if end_time:
-                snapshots = [snapshot for snapshot in snapshots if snapshot.collected_at <= end_time]
-
-        snapshots = snapshots[:limit]
-
-    return snapshots
+    result = await db.execute(datasource_snapshots(
+        conn_id, metric_type or None, start_time=start_time, end_time=end_time, limit=limit,
+    ))
+    return result.mappings().all()
 
 
 @router.get("/{conn_id}/latest", response_model=Optional[MetricResponse])
@@ -291,27 +239,7 @@ async def get_latest_metric(
     metric_type: str = "db_status",
     db: AsyncSession = Depends(get_db),
 ):
-    # 检查数据源是否使用集成采集
-    from backend.models.datasource import Datasource
-    ds_result = await db.execute(
-        select(Datasource).where(Datasource.id == conn_id, alive_filter(Datasource))
-    )
-    datasource = ds_result.scalar_one_or_none()
-
-    if metric_type == 'db_status':
-        snapshots = await _get_db_status_snapshots(db, conn_id, 1, datasource)
-        return snapshots[0] if snapshots else None
-
-    result = await db.execute(
-        select(DatasourceMetric)
-        .where(
-            DatasourceMetric.datasource_id == conn_id,
-            DatasourceMetric.metric_type == metric_type,
-        )
-        .order_by(desc(DatasourceMetric.id))
-        .limit(1)
-    )
-    return result.scalar_one_or_none()
+    return await latest_snapshot(db, conn_id, metric_type)
 
 
 @router.post("/batch/dashboard")
@@ -326,32 +254,31 @@ async def get_batch_dashboard(
     if not conn_ids:
         return {}
 
-    from backend.models.datasource import Datasource
-
-    # 批量查询数据源配置（metric_source 字段）
-    ds_result = await db.execute(
-        select(Datasource).where(Datasource.id.in_(conn_ids), alive_filter(Datasource))
-    )
-    datasource_map = {ds.id: ds for ds in ds_result.scalars().all()}
-
     # 批量查询巡检配置
     config_result = await db.execute(
         select(InspectionConfig).where(InspectionConfig.datasource_id.in_(conn_ids))
     )
     configs = {c.datasource_id: c for c in config_result.scalars().all()}
 
-    latest_metrics: Dict[int, Any] = {}  # conn_id -> DatasourceMetric or None
-
-    for cid in conn_ids:
-        latest_snaps = await _get_db_status_snapshots(db, cid, 1, datasource_map.get(cid))
-        latest_metrics[cid] = latest_snaps[0] if latest_snaps else None
+    # One ordered index lookup per source in a single database round trip.
+    latest = (
+        datasource_snapshots(Datasource.id, "db_status", limit=1)
+        .correlate(Datasource)
+        .lateral("latest_metric")
+    )
+    snapshots = await db.execute(
+        select(Datasource.id.label("source_id"), Datasource.connection_status, Datasource.connection_error, latest)
+        .select_from(Datasource)
+        .outerjoin(latest, true())
+        .where(Datasource.id.in_(conn_ids), alive_filter(Datasource))
+    )
+    sources = {row.source_id: row for row in snapshots.all()}
 
     # 组装结果
     result = {}
-    stale_threshold = 300  # 5分钟
     for cid in conn_ids:
-        snap = latest_metrics.get(cid)
-        datasource = datasource_map.get(cid)
+        datasource = sources.get(cid)
+        snap = datasource if datasource and datasource.id is not None else None
 
         # --- 构建 metric 部分 ---
         if snap:
@@ -365,25 +292,7 @@ async def get_batch_dashboard(
         else:
             metric_data = None
 
-        # --- 构建 health 部分 ---
-        if datasource and datasource.connection_status == "failed":
-            health = _build_connection_failure_health(datasource)
-        elif not snap:
-            health = {"healthy": False, "status": "unknown", "violations": [], "message": "无监控数据"}
-        else:
-            metric_age = (now() - snap.collected_at).total_seconds()
-            if metric_age > stale_threshold:
-                health = {"healthy": False, "status": "unknown", "violations": [], "message": f"监控数据过期 ({int(metric_age/60)}分钟前)"}
-            else:
-                config = configs.get(cid)
-                effective_config = await resolve_effective_inspection_config(db, config) if config else None
-                health = await _build_effective_health(
-                    db,
-                    datasource_id=cid,
-                    config=effective_config,
-                    metrics=snap.data or {},
-                )
-
+        health = await snapshot_health(db, cid, datasource, snap, configs.get(cid))
         result[str(cid)] = {"health": health, "metric": metric_data}
 
     return result
@@ -405,18 +314,23 @@ async def get_datasource_health(
         "message": "状态描述"
     }
     """
-    # 检查数据源是否使用集成采集
-    from backend.models.datasource import Datasource
     ds_result = await db.execute(
-        select(Datasource).where(Datasource.id == conn_id, alive_filter(Datasource))
+        select(Datasource.connection_status, Datasource.connection_error)
+        .where(Datasource.id == conn_id, alive_filter(Datasource))
     )
-    datasource = ds_result.scalar_one_or_none()
-
+    datasource = ds_result.one_or_none()
     if datasource and datasource.connection_status == "failed":
         return _build_connection_failure_health(datasource)
 
-    latest_snaps = await _get_db_status_snapshots(db, conn_id, 1, datasource)
-    latest_metric = latest_snaps[0] if latest_snaps else None
+    latest_metric = await latest_snapshot(db, conn_id)
+    config = await db.scalar(select(InspectionConfig).where(InspectionConfig.datasource_id == conn_id))
+    return await snapshot_health(db, conn_id, datasource, latest_metric, config)
+
+
+async def snapshot_health(db, conn_id, datasource, latest_metric, config):
+    """Evaluate a previously loaded snapshot without repeating the latest lookup."""
+    if datasource and datasource.connection_status == "failed":
+        return _build_connection_failure_health(datasource)
 
     if not latest_metric:
         return {
@@ -436,11 +350,6 @@ async def get_datasource_health(
             "message": f"监控数据过期 ({int(metric_age/60)}分钟前)"
         }
 
-    # Get inspection config for threshold rules
-    config_result = await db.execute(
-        select(InspectionConfig).where(InspectionConfig.datasource_id == conn_id)
-    )
-    config = config_result.scalar_one_or_none()
     effective_config = await resolve_effective_inspection_config(db, config) if config else None
 
     return await _build_effective_health(
@@ -514,7 +423,6 @@ async def refresh_metrics(
     立即采集指定数据源的监控指标，不等待定时任务
     """
     # Verify datasource exists
-    from backend.models.datasource import Datasource
     datasource = await get_alive_by_id(db, Datasource, conn_id)
 
     if not datasource:

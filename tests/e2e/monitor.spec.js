@@ -283,3 +283,24 @@ test('WebSocket failure is visible and manual refresh still updates charts', asy
     await page.locator('#refresh-btn').click();
     await expect.poll(() => qpsValues(page)).toEqual([260]);
 });
+
+test('short windows keep the newest row when timestamps tie', async ({ page }) => {
+    const latest = { ...metric(42), id: 2 };
+    const state = await setup(page, { history: [latest, { ...latest, id: 1, data: { qps: 7 } }] });
+    await expect.poll(() => qpsValues(page)).toEqual([42]);
+    expect(state.historyRequests.map(url => url.searchParams.get('limit'))).toEqual(['256']);
+});
+
+test('dense short windows expand the history limit without dropping samples', async ({ page }) => {
+    const samples = Array.from({ length: 270 }, (_, i) => metric(270 - i, 1000 * (i + 1)));
+    const state = await setup(page, {
+        history: samples,
+        historyHandler: route => {
+            const limit = Number(new URL(route.request().url()).searchParams.get('limit'));
+            return route.fulfill({ json: samples.slice(0, limit) });
+        },
+    });
+    await expect.poll(async () => (await qpsValues(page)).length).toBe(270);
+    expect(state.historyRequests.map(url => url.searchParams.get('limit'))).toEqual(['256', '10000']);
+    expect((await qpsValues(page)).at(-1)).toBe(270);
+});

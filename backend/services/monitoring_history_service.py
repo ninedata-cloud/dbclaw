@@ -13,6 +13,7 @@ from backend.models.host import Host
 from backend.models.host_metric import HostMetric
 from backend.models.datasource_metric import DatasourceMetric
 from backend.models.soft_delete import alive_filter
+from backend.services.metric_queries import HOST_CHART_COLUMNS
 from backend.utils.datetime_helper import normalize_local_datetime, now
 
 
@@ -363,7 +364,7 @@ async def _load_datasource_records(
     end_time: datetime,
 ) -> list[tuple[datetime, dict[str, float]]]:
     result = await db.execute(
-        select(DatasourceMetric)
+        select(DatasourceMetric.collected_at, DatasourceMetric.data)
         .where(
             DatasourceMetric.datasource_id == datasource_id,
             DatasourceMetric.metric_type == metric_type,
@@ -372,7 +373,7 @@ async def _load_datasource_records(
         )
         .order_by(DatasourceMetric.collected_at.asc())
     )
-    snapshots = result.scalars().all()
+    snapshots = result.all()
     return [(snapshot.collected_at, _coerce_metric_dict(snapshot.data or {})) for snapshot in snapshots]
 
 
@@ -384,7 +385,7 @@ async def _load_host_records(
     end_time: datetime,
 ) -> list[tuple[datetime, dict[str, float]]]:
     result = await db.execute(
-        select(HostMetric)
+        select(*HOST_CHART_COLUMNS, HostMetric.data)
         .where(
             HostMetric.host_id == host_id,
             HostMetric.collected_at >= start_time,
@@ -392,7 +393,7 @@ async def _load_host_records(
         )
         .order_by(HostMetric.collected_at.asc())
     )
-    metrics = result.scalars().all()
+    metrics = result.all()
 
     records: list[tuple[datetime, dict[str, float]]] = []
     for metric in metrics:

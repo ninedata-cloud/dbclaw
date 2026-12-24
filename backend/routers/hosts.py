@@ -1,17 +1,19 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, true
 from typing import List
 import logging
 
 from backend.database import get_db
 from backend.models.host import Host
-from backend.models.soft_delete import alive_filter, alive_select, get_alive_by_id
+from backend.models.host_metric import HostMetric
+from backend.models.soft_delete import alive_filter, get_alive_by_id
 from backend.schemas.host import (
     HostCreate, HostUpdate, HostResponse, SSHTestResult
 )
 from backend.utils.encryption import encrypt_value, decrypt_value
 from backend.dependencies import get_current_user
+from backend.services.metric_queries import HOST_CHART_COLUMNS
 from backend.utils.datetime_helper import to_utc_isoformat, now
 from backend.i18n.locale import get_active_locale, message_payload, translate
 from backend.i18n.errors import ApiError
@@ -60,15 +62,28 @@ def _build_ssh_service(*, host: str, port: int, username: str, password: str = N
 
 @router.get("", response_model=List[HostResponse])
 async def list_host(db: AsyncSession = Depends(get_db)):
-    from backend.models.host_metric import HostMetric
-    from sqlalchemy import desc
-    from datetime import datetime, timezone
-
-    result = await db.execute(alive_select(Host).order_by(Host.id.desc()))
-    hosts = result.scalars().all()
+    latest = (
+        select(*HOST_CHART_COLUMNS)
+        .where(HostMetric.host_id == Host.id)
+        .order_by(HostMetric.collected_at.desc())
+        .limit(1)
+        .correlate(Host)
+        .lateral("latest_metric")
+    )
+    result = await db.execute(
+        select(
+            Host.id, Host.name, Host.host, Host.port, Host.username, Host.auth_type,
+            Host.os_version, Host.created_at, Host.updated_at, latest,
+        )
+        .select_from(Host)
+        .outerjoin(latest, true())
+        .where(alive_filter(Host))
+        .order_by(Host.id.desc())
+    )
 
     response = []
-    for host in hosts:
+    current_time = now()
+    for host in result.all():
         host_dict = {
             "id": host.id,
             "name": host.name,
@@ -87,26 +102,12 @@ async def list_host(db: AsyncSession = Depends(get_db)):
             "last_check_time": None
         }
 
-        # Get latest metrics from host_metric
-        metric_result = await db.execute(
-            select(HostMetric)
-            .where(HostMetric.host_id == host.id)
-            .order_by(desc(HostMetric.collected_at))
-            .limit(1)
-        )
-        metric = metric_result.scalar_one_or_none()
-
-        if metric:
-            host_dict["cpu_usage"] = metric.cpu_usage
-            host_dict["memory_usage"] = metric.memory_usage
-            host_dict["disk_usage"] = metric.disk_usage
-            host_dict["last_check_time"] = metric.collected_at
-
-            # Determine status based on metrics and freshness
-            # Use UTC to match PostgreSQL server_default=func.now() which returns UTC
-            current_time = now()
-            metric_time = metric.collected_at
-            metric_age = (current_time - metric_time).total_seconds()
+        if host.collected_at is not None:
+            host_dict["cpu_usage"] = host.cpu_usage
+            host_dict["memory_usage"] = host.memory_usage
+            host_dict["disk_usage"] = host.disk_usage
+            host_dict["last_check_time"] = host.collected_at
+            metric_age = (current_time - host.collected_at).total_seconds()
 
             # If metrics are older than 5 minutes, consider offline
             if metric_age > 300:
@@ -115,9 +116,9 @@ async def list_host(db: AsyncSession = Depends(get_db)):
             else:
                 # Check for warnings/errors
                 issues = []
-                cpu = metric.cpu_usage or 0
-                mem = metric.memory_usage or 0
-                disk = metric.disk_usage or 0
+                cpu = host.cpu_usage or 0
+                mem = host.memory_usage or 0
+                disk = host.disk_usage or 0
 
                 if cpu >= 90:
                     issues.append(f"CPU使用率过高 ({cpu:.1f}%)")
@@ -269,7 +270,6 @@ async def delete_host(
 @router.get("/{host_id}/summary")
 async def get_host_summary(host_id: int, db: AsyncSession = Depends(get_db)):
     """获取主机摘要信息，包括基本信息和最新指标"""
-    from backend.models.host_metric import HostMetric
     from sqlalchemy import desc
 
     host = await get_alive_by_id(db, Host, host_id)
@@ -319,9 +319,7 @@ async def get_host_metric(
     db: AsyncSession = Depends(get_db)
 ):
     """获取主机历史指标数据"""
-    from backend.models.host_metric import HostMetric
-    from sqlalchemy import desc
-    from datetime import datetime, timedelta
+    from datetime import timedelta
 
     host = await get_alive_by_id(db, Host, host_id)
     if not host:
@@ -330,14 +328,14 @@ async def get_host_metric(
     # 查询指定时间范围内的指标
     start_time = now() - timedelta(hours=hours)
     result = await db.execute(
-        select(HostMetric)
+        select(*HOST_CHART_COLUMNS)
         .where(
             HostMetric.host_id == host_id,
             HostMetric.collected_at >= start_time
         )
         .order_by(HostMetric.collected_at)
     )
-    metrics = result.scalars().all()
+    metrics = result.all()
 
     return {
         "host_id": host_id,
